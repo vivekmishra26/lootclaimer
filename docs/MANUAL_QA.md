@@ -30,3 +30,7 @@ Items are added as phases land. Each item is marked `MANUAL_VERIFY_NEEDED` when 
 - `MANUAL_VERIFY_NEEDED`: confirm the GraphQL query returns offers when signed in. If health reports "Store page changed: Luna response has no items list", update `LUNA_FREE_GAMES_QUERY` in `adapters/primegaming/api.ts`.
 - `MANUAL_VERIFY_NEEDED`: from a region with a regional Luna host, confirm the redirect is detected and Prime works after the host is granted.
 - `MANUAL_VERIFY_NEEDED`: remove host access for a store while it is enabled; confirm the store is skipped and the health dialog shows the problem.
+
+## Phase 9 (itch.io)
+- `MANUAL_VERIFY_NEEDED`: sign in at itch.io, enable itch.io (grant `itch.io` and `*.itch.io` when asked), press Claim now on a free game. Expected: the game page opens, "Download or claim" is clicked, then "No thanks, just take me to the downloads", and the card shows "In library".
+- `MANUAL_VERIFY_NEEDED`: confirm the itch.io store appears in Settings and as a filter chip after the first check.

@@ -6,6 +6,7 @@ import { parseSteamSearch } from '@/adapters/steam/list';
 import { parseGogGiveaway } from '@/adapters/gog/giveaway';
 import { parseIndieGalaFreebies } from '@/adapters/indiegala/list';
 import { extractLunaCsrf } from '@/adapters/primegaming/api';
+import { parseItchFree } from '@/adapters/itch/list';
 import { StoreChangedError } from '@/core/errors';
 
 const UA =
@@ -72,6 +73,12 @@ describe('live store canary (signed out)', () => {
     expect(extractLunaCsrf(res.text)).toBeTruthy();
   });
 
+  it('itch.io free games listing parses', async () => {
+    const res = await fetchText('https://itch.io/games/free');
+    if (isBlocked(res.status, res.text)) return;
+    const games = parseItchFree(res.text);
+    expect(Array.isArray(games)).toBe(true);
+  });
 });
 
 describe('canary failure mode', () => {
