@@ -1,6 +1,7 @@
 # Phase R4 report: Repository files
 
 ## What was built
+
 - Root files: `README.md` (old version kept for R4 and replaced in R5), `LICENSE` (`Copyright (c) 2026 vivekmishra26`), `CHANGELOG.md` (1.0.0 and 1.1.0), `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` (Contributor Covenant 2.1), `SECURITY.md`, `PRIVACY.md`, `.editorconfig`, `.nvmrc` (24), `.gitattributes`, `.gitignore` audit, `.markdownlint.json`.
 - `.github/`: `FUNDING.yml` (exactly `github: [vivekmishra26]` and `buy_me_a_coffee: vivek.mishra`), `ISSUE_TEMPLATE/` (`config.yml`, `problem-report.yml`, `store-changed.yml`, `feature-request.yml`, `new-store-request.yml`), `PULL_REQUEST_TEMPLATE.md`, `dependabot.yml`, `labeler.yml`, `labels.yml`.
 - Workflows: `checks.yml` (`.nvmrc`, cache, compile, test, both builds, diff-manifest, permission-diff, repo health, extensibility, canary), `canary.yml` (workflow_dispatch, opens or updates one `store-changed` issue on failure), `codeql.yml`, `labeler.yml`, `pages.yml`, `release.yml` (R6 verifies it).
@@ -9,6 +10,7 @@
 - Dev dependencies added: `js-yaml`, `markdownlint-cli2` (tooling only).
 
 ## Gate output (real)
+
 ```text
 $ npx markdownlint-cli2 "**/*.md" "#node_modules"
 Linting: 31 files
@@ -23,6 +25,7 @@ $ node scripts/assert-extensible.mjs
 ```
 
 ## Self-Diff
+
 | Requirement in this prompt | Done? | Evidence | Action taken |
 |---|---|---|---|
 | Root files (README, LICENSE with holder, CHANGELOG, CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, PRIVACY, editorconfig, nvmrc, gitattributes, gitignore) | Yes | files exist; README rewritten in R5 | Health checker requires all of them |

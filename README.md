@@ -1,126 +1,223 @@
+<p align="center">
+  <img src="assets/brand/banner.png" alt="LootClaimer: Never miss a free game again. Chrome, Firefox, open source." width="100%" />
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/github/actions/workflow/status/vivekmishra26/lootclaimer/checks.yml?branch=main&amp;label=checks" alt="checks workflow status" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT license" /></a>
+  <a href="https://github.com/vivekmishra26/lootclaimer/releases"><img src="https://img.shields.io/github/v/release/vivekmishra26/lootclaimer?include_prereleases&amp;label=release" alt="latest release" /></a>
+  <img src="https://img.shields.io/badge/browsers-Chrome%20%7C%20Firefox-2f6df6" alt="Chrome and Firefox" />
+  <img src="https://img.shields.io/badge/tracking-none-1a7f4b" alt="No tracking" />
+  <img src="https://img.shields.io/badge/PRs-welcome-ffc53d" alt="PRs welcome" />
+</p>
+
+<p align="center">
+  <a href="https://buymeacoffee.com/vivek.mishra"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-support%20LootClaimer-ffc53d" alt="Buy me a coffee" /></a>
+</p>
+
 # LootClaimer
 
-LootClaimer is a Chrome and Firefox extension. It checks selected game stores for games that are **free to keep right now**, and claims them into your own accounts in the browser you are already signed in to.
+Never miss a free game again. LootClaimer is a browser extension for Chrome and Firefox that checks the stores you choose for games that are **free to keep right now**, and claims them into the accounts you are already signed in to.
 
-Supported stores in this version:
+## Contents
 
-| Store | Free listing | Claim |
-|---|---|---|
-| Epic Games Store | public promotions API | product page tab, "Get" and checkout walk |
-| Steam | free-to-keep search page | page's own `/freelicense/` form |
-| GOG | giveaway section of the store home page | giveaway claim from the gog.com page |
-| IndieGala | freebies page | add-to-library request from the product page |
-| Prime Gaming (Amazon Luna) | Luna claims GraphQL | claims page, plus code redemption on GOG, Microsoft Store and Legacy Games |
-| itch.io | free games page | "Download or claim" on the game page |
+- [Why](#why)
+- [Screenshots](#screenshots)
+- [Features](#features)
+- [Supported stores](#supported-stores)
+- [Install](#install)
+- [Quick start](#quick-start)
+- [How it works](#how-it-works)
+- [Permissions](#permissions)
+- [Privacy](#privacy)
+- [FAQ](#faq)
+- [Troubleshooting](#troubleshooting)
+- [Roadmap](#roadmap)
+- [Contributing](#contributing)
+- [Support the project](#support-the-project)
+- [Disclaimer](#disclaimer)
+- [License](#license)
 
-> **Disclaimer:** LootClaimer is an unofficial project. It is not affiliated with Epic Games, Valve/Steam, GOG, IndieGala, Amazon, itch.io or any other store. Automated claiming may be restricted by a store's terms of service. Use it at your own risk.
+## Why
 
-## What it does
+Stores give away free-to-keep games every week, but each giveaway lasts only a few days and lives on a different store page. LootClaimer checks them on your schedule and claims what is free, using the browser session you already have. No passwords, no API keys, no developer server.
 
-- **Auto-claim on a schedule**: every hour, every 6 hours, every 12 hours, or once a day at a preferred hour. The first automatic run waits 30 minutes after install so you can log in first. Pressing **Claim now** cancels that wait.
-- **Claim now / Check now** with live progress and a badge of unclaimed free games.
-- **Games tab**: "Free now" and "Coming next" sections, store filter chips, cards with state: "In library", "Claim", "Open", "Skipped: mature content", "Skipped: review score below N%", "Not available in your region".
-- **Settings**: per-store on/off toggles (host access is asked only when you turn a store on), frequency, preferred hour, list-only mode, notifications, skip rules, per-store extras.
-- **Login state** per store (signed in / signed out / unknown) with a Log in link.
-- **List-only mode**: lists everything, claims nothing. Cards have "Open" and "Claim" buttons if you want to claim one by hand.
-- **Health panel**: per-store status, last result, "Try again", and one-click **Copy problem report** (scrubbed: no emails, tokens, cookies, URL queries or codes).
-- **Codes to redeem**: Prime Gaming codes that could not be redeemed automatically stay listed with Retry, Open and Dismiss.
-- **Activity log**: local only, last 300 lines.
+## Screenshots
 
-## Install from a zip
+Screenshots coming soon. The popup captures are generated with `npm run screenshots` on a desktop with Playwright browser libraries installed and will be added to `docs/screens/` with the next release. Nothing is shown here until real captures exist.
 
-Build or download the zips first (see Development). They are written to `dist/`:
+## Features
 
-- `dist/lootclaimer-<version>-chrome.zip`
-- `dist/lootclaimer-<version>-firefox.zip`
-- `dist/lootclaimer-<version>-sources.zip`
-
-### Chrome / Chromium / Edge (unpacked)
-
-1. Run `npm run build` (or unzip the Chrome zip to a folder).
-2. Open `chrome://extensions`.
-3. Turn on **Developer mode**.
-4. Press **Load unpacked** and choose `dist/chrome-mv3`.
-5. Open the extension popup. Turn on a store in **Settings** and allow access when the browser asks.
-6. Press **Claim now**. Keep the tab signed in to the stores you want.
-
-### Firefox (temporary add-on)
-
-1. Run `npm run build:firefox` (or unzip the Firefox zip).
-2. Open `about:debugging#/runtime/this-firefox`.
-3. Press **Load Temporary Add-on** and choose `dist/firefox-mv2/manifest.json`.
-4. Temporary add-ons stay until Firefox restarts. For a permanent install, the zip must be signed on addons.mozilla.org.
-
-## Permissions explained
-
-| Permission | Why |
+| | Feature |
 |---|---|
-| `storage` | saves your settings, game lists, claim records and the local activity log |
-| `tabs` | opens claim and redeem tabs in the background, closes them when done, brings a tab to the front for a captcha |
-| `scripting` | registers store content scripts at runtime after you grant that store's host access |
-| `alarms` | schedule automatic checks and retries |
-| `notifications` (optional) | tells you about new free games when you turn notifications on |
-| `https://store.steampowered.com/*`, `https://store-site-backend-static-ipv4.ak.epicgames.com/*` | install-time hosts: Steam listing + core Steam content script, and the public Epic promotions API |
-| Everything else (optional) | requested only when you turn on the matching store: `store.epicgames.com`, `www.gog.com`, `freebies.indiegala.com`/`www.indiegala.com`, Luna/Prime hosts, `account.microsoft.com`/`www.microsoft.com`, `legacygames.com`, `itch.io`/`*.itch.io` |
+| 1 | **Auto-claim on a schedule**: every hour, every 6 hours, every 12 hours, or once a day at your preferred hour. The first run waits 30 minutes after install so you can log in; pressing Claim now cancels the wait. |
+| 2 | **Claim now / Check now** with live progress and a badge that counts unclaimed free games. |
+| 3 | **Games tab**: "Free now" and "Coming next" sections, store filter chips, and clear states for every card. |
+| 4 | **Per-store switches**: every store starts off. Turning one on asks for that store's host access only. |
+| 5 | **Login state** per store with a Log in link, plus a Health panel with Try again and Copy problem report. |
+| 6 | **List-only mode**: list everything and claim nothing. Cards get Open and Claim buttons for manual use. |
+| 7 | **Skip rules**: skip mature content and Steam games below your review score threshold. |
+| 8 | **Optional notifications** when a new free game appears. |
+| 9 | **Codes to redeem**: Prime Gaming codes that were not redeemed automatically stay listed with Retry, Open and Dismiss. |
+| 10 | **Local activity log** of the last 300 lines. Nothing leaves your browser. |
 
-LootClaimer never asks for, reads, stores, logs or sends passwords, cookies, tokens or payment data. It uses the browser session you already have.
+## Supported stores
 
-## Safety rules the code enforces
+Status comes from [docs/STATUS.md](docs/STATUS.md). A store is "Fixture-tested" when parsers and page logic pass tests against saved store pages. It becomes "Signed-in tested" only after a real signed-in run is recorded in [docs/MANUAL_QA.md](docs/MANUAL_QA.md).
 
-- It never spends money. An Epic claim clicks a paid confirmation label ("Place Order", "Complete Order", "Pay", "Purchase") only when the order total reads exactly free ("Free" or a zero amount). Any priced or unclear total aborts the claim and reports it.
-- It never clicks "In Library", "Buy Now" or paid buttons on Epic or Steam.
-- It does not solve or bypass captchas or security checks. It brings the tab to the front, shows a notice, waits up to 10 minutes for you, then continues.
-- It makes requests only to the stores themselves. There is no telemetry, no analytics and no remote code.
+| Store | What it claims | Mechanism | Status |
+|---|---|---|---|
+| Epic Games Store | Weekly free games | Product page and checkout walk with a free-total guard | Fixture-tested; awaiting signed-in verification |
+| Steam | Free-to-keep games | The page's own `/freelicense/` form | Fixture-tested; awaiting signed-in verification |
+| GOG | Giveaway games | Claim on the gog.com page | Fixture-tested; awaiting signed-in verification |
+| IndieGala | Freebies | Add-to-library request from the product page | Fixture-tested; awaiting signed-in verification |
+| Prime Gaming (Amazon Luna) | Prime offers and codes | Claims page, code reveal, auto-redeem on GOG, Microsoft Store and Legacy Games | Fixture-tested; awaiting signed-in verification |
+| itch.io (new in v1.1.0) | Free games | "Download or claim" on the game page | Fixture-tested; awaiting signed-in verification |
 
-## FAQ and troubleshooting
+## Install
 
-**A store says "Store page changed".** The store changed its page markup. Open the store page signed in, copy the problem report from Health, and file an issue. The parser to fix is in `adapters/<store>/`.
+### From a release zip
 
-**A captcha appeared during an Epic claim.** Epic sometimes shows hCaptcha on checkout. LootClaimer brings the tab to the front with a notice. Pass the captcha and the claim continues by itself.
+1. Download `lootclaimer-1.1.0-chrome.zip` or `lootclaimer-1.1.0-firefox.zip` from the [releases page](https://github.com/vivekmishra26/lootclaimer/releases), and check `SHA256SUMS.txt`.
+2. **Chrome, Chromium or Edge**: unzip the Chrome package, open `chrome://extensions`, turn on **Developer mode**, press **Load unpacked** and choose the unzipped folder.
+3. **Firefox**: open `about:debugging#/runtime/this-firefox`, press **Load Temporary Add-on** and choose `manifest.json` inside the unzipped Firefox folder. Temporary add-ons last until Firefox restarts. A permanent Firefox install needs the package signed on addons.mozilla.org.
+4. Open the LootClaimer popup, turn on a store in **Settings**, allow access when the browser asks, then press **Claim now**.
 
-**A Cloudflare "Just a moment" check appeared.** Pass it in the open tab. The claim resumes after the page reloads. If the tab was closed or the browser restarted, the claim stops safely and is tried again later.
+### Browser stores
 
-**Why did nothing happen right after install?** Automatic claims wait 30 minutes. Press **Claim now** to start at once. Also check that the store is turned on in Settings and that you are signed in there.
+- Chrome Web Store: coming soon.
+- Firefox Add-ons (AMO): coming soon.
+- Microsoft Edge Add-ons: coming soon.
 
-**A game is listed but not claimed.** Check the card: "In library" means it is done; amber text is a skip rule; "Not available in your region" is a region block. In list-only mode nothing is claimed automatically.
+Store buttons on the [landing page](https://vivekmishra26.github.io/lootclaimer/) stay disabled with "Coming soon" until the listing URLs are added to `site/stores.json`. No link is shown before it exists.
 
-**A Prime Gaming code is in "Codes to redeem".** Either the target store is off, its access was not granted, the store is Epic/Amazon (redeem by hand), or the code could not be auto-redeemed. Press **Retry** or **Open**.
+### Build from source
 
-**A Prime offer was not found.** The Luna GraphQL query may have changed. See `docs/MANUAL_QA.md`.
-
-## Development
-
-Requirements: Node 24+, npm 10+.
+Requirements: Node 24 (see `.nvmrc`) and npm 10 or newer.
 
 ```bash
+git clone https://github.com/vivekmishra26/lootclaimer.git
+cd lootclaimer
 npm ci
-npm run dev            # Chrome dev build
-npm run dev:firefox    # Firefox dev build
-npm run compile        # TypeScript type check
-npm test               # Vitest unit and component tests
-npm run build          # Chrome MV3 build -> dist/chrome-mv3
-npm run build:firefox  # Firefox MV2 build -> dist/firefox-mv2
-npm run zip            # Chrome zip
-npm run zip:firefox    # Firefox zip
-npm run canary         # live signed-out store parser check
-node scripts/permission-diff.mjs dist/chrome-mv3/manifest.json dist/firefox-mv2/manifest.json release/permissions-snapshot.json
-node scripts/assert-extensible.mjs HEAD
-node tests/smoke/popup-smoke.mjs docs/screens/popup-phase3.png   # needs Chromium system libraries
+npm run build          # Chrome MV3 -> dist/chrome-mv3
+npm run build:firefox  # Firefox MV2 -> dist/firefox-mv2
 ```
 
-Project layout: `entrypoints/` (background, popup, one content script per store), `core/` (framework and helpers), `adapters/<store>/` (one folder per store), `components/` (React popup parts), `config/`, `public/`, `tests/fixtures/<store>/` (dated page captures), `tests/unit/`, `tests/canary/`, `docs/`.
+Load `dist/chrome-mv3` as an unpacked extension in Chrome, or `dist/firefox-mv2/manifest.json` as a temporary add-on in Firefox.
 
-Adding a store means: a new folder in `adapters/<store>/`, one line in `core/registry.ts`, an optional permission group in `core/accessGroups.ts`, a thin content script in `entrypoints/<store>.content.ts`, fixtures and tests. See `docs/ARCHITECTURE.md`.
+## Quick start
 
-## Docs
+1. Sign in to the stores you want in this browser: Epic Games Store, Steam, GOG, IndieGala, Prime Gaming, itch.io.
+2. Install LootClaimer and pin it to the toolbar.
+3. Open the popup, go to **Settings**, turn on your stores and pick a schedule.
+4. Press **Claim now**. Keep the browser open while it works; claims open in background tabs and close when done.
 
-- `docs/ARCHITECTURE.md`: how the pieces fit
-- `docs/DECISIONS.md`: one-line decisions and intentional omissions
-- `docs/MANUAL_QA.md`: signed-in checklist per store
-- `docs/PRIVACY.md`: privacy statement
-- `docs/STORE_LISTING.md`: store listing text drafts
-- `docs/phases/PHASE_<N>_REPORT.md`: per-phase build reports
+The first automatic run waits 30 minutes after install so you have time to log in. Claim now starts immediately. If a captcha or security check appears, the tab comes to the front and waits for you.
+
+## How it works
+
+```mermaid
+flowchart LR
+  S[Schedule or Claim now] --> B[Background worker]
+  B --> A[Store adapters: list free games]
+  A --> Q[Claim queue]
+  Q --> T[Background tab opens store page]
+  T --> C[Store content script claims the game]
+  C --> R[Result saved in local storage]
+  P[Popup] <--> B
+  P <--> R
+```
+
+The background worker checks each enabled store through its adapter (see [docs/ADDING_A_STORE.md](docs/ADDING_A_STORE.md)), filters games you already have, and queues new ones. The claim queue opens the store page in a background tab, where a small content script clicks the store's own free claim controls and reports back. The popup reads results from local storage and sends commands to the worker. Details are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+### Safety rails
+
+- **Never pays.** A paid confirmation button is never clicked. On Epic, the order is confirmed only when the total reads exactly free, and any price aborts the claim.
+- **No credentials.** No passwords, cookies, tokens or payment data are read, stored, logged or sent. Claims use your existing browser session.
+- **No captcha bypass.** A captcha or security check brings the tab to the front, shows a notice and waits a bounded time for you.
+- **No telemetry.** The only network requests go to the stores you turn on. The scrubbed problem report reaches GitHub only when you submit an issue.
+- **Minimal permissions.** Only two store hosts are install-time. Every other host is optional and requested when you enable its store.
+
+## Permissions
+
+| Permission or host | Why |
+|---|---|
+| `storage` | Settings, game lists, claim records, pending codes and the local activity log |
+| `tabs` | Opens and closes background claim tabs, brings a tab to the front for a captcha |
+| `scripting` | Registers store content scripts at runtime after you grant that store's host access |
+| `alarms` | Runs the schedule and retries |
+| `declarativeNetRequestWithHostAccess` | Sets the Epic request language header on the granted Epic host for the free-total check |
+| `notifications` (optional) | New free game alerts, asked only when you turn notifications on |
+| `https://store.steampowered.com/*`, `https://store-site-backend-static-ipv4.ak.epicgames.com/*` | Install-time: Steam store and the public Epic promotions API |
+| Optional store hosts | Requested only when you turn on Epic store page, Steam API, GOG, IndieGala, Prime Gaming, Microsoft Store, Legacy Games or itch.io |
+
+Full table with what breaks without each item: [docs/PERMISSIONS.md](docs/PERMISSIONS.md).
+
+## Privacy
+
+LootClaimer keeps its records in your browser and sends nothing to the developer. Requests go only to the stores you enable. The Buy Me a Coffee and GitHub links open third-party sites only when you click them. Read the full [PRIVACY.md](PRIVACY.md), including the list of every host in the shipped code.
+
+## FAQ
+
+**Does it need an API key?**
+No. There is no account, no key and no developer server. LootClaimer uses the browser session you already have with each store.
+
+**Will it buy games or spend money?**
+No. It never clicks a buy, purchase or subscribe button. On Epic it confirms an order only when the total is exactly free; any other total aborts the claim.
+
+**Why does it open tabs?**
+Store claims need the store's own page, its scripts and your session. LootClaimer opens a background tab, the content script claims the game, and the tab closes. Epic claims run one at a time with a pause; other stores are spaced 3 seconds apart.
+
+**A captcha appeared. What now?**
+Pass it in the tab that came to the front. LootClaimer does not solve captchas; it shows a notice and waits up to 10 minutes, then continues by itself.
+
+**Why did nothing happen right after install?**
+The first automatic run waits 30 minutes so you can log in first. Press **Claim now** to start at once. Also confirm the store is turned on and you are signed in there.
+
+**Is this allowed by the stores?**
+LootClaimer is unofficial. It acts only in your own browser with your own accounts, and it never bypasses security checks. Automated claiming may still be restricted by a store's terms of service. Check the terms of the stores you use and claim at your own risk.
+
+**Does it work when the browser is closed?**
+No. Scheduled checks and claims run while the browser is open. A missed run happens at the next browser start if it is due.
+
+**Does it work on Firefox for Android?**
+The manifest allows Firefox Android 120 and newer and the popup is responsive, but it has not been tested on Android yet. It is on the roadmap.
+
+**My store is not supported. How do I add it?**
+Open a "New store request" issue, or follow [docs/ADDING_A_STORE.md](docs/ADDING_A_STORE.md). The itch.io adapter is a complete worked example added in v1.1.0.
+
+**Is any data sent to you?**
+No. See [PRIVACY.md](PRIVACY.md). The problem report is scrubbed on your device, copied to your clipboard, and only posted if you submit the GitHub issue yourself.
+
+**What happens to Prime Gaming codes that cannot be redeemed automatically?**
+They stay in "Codes to redeem" with Retry, Open and Dismiss. Codes are stored locally and never appear in a problem report.
+
+## Troubleshooting
+
+Captcha waiting, Cloudflare loops, signed-out detection, slow Firefox checkout, worker sleep, reading the activity log and copying a problem report are covered in [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md). For anything else, open an issue from the popup Health panel or the [issues page](https://github.com/vivekmishra26/lootclaimer/issues).
+
+## Roadmap
+
+- [ ] Signed-in QA on all six stores, recorded in `docs/MANUAL_QA.md`
+- [ ] Popup screenshots from a real browser
+- [ ] Store listings on Chrome Web Store, Firefox Add-ons and Edge Add-ons
+- [ ] More stores (open a "New store request" issue)
+- [ ] Localization beyond English
+- [ ] Firefox for Android check
+
+## Contributing
+
+Contributions are welcome: new store adapters, parser fixes, docs and translations. Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md) first. The hard rules: no credentials handling, no captcha bypass, no tracking, no new install-time permissions. Security reports go through [SECURITY.md](SECURITY.md).
+
+## Support the project
+
+- [Buy me a coffee](https://buymeacoffee.com/vivek.mishra) if LootClaimer saved you some games. The link is optional and never shown as a popup or a store-page injection; it can be hidden with `SUPPORT.enabled = false` in `config/links.ts`.
+- Star the [repository on GitHub](https://github.com/vivekmishra26/lootclaimer) and share it with friends.
+
+## Disclaimer
+
+LootClaimer is unofficial and not affiliated with, endorsed by or sponsored by Epic Games, Valve, GOG, IndieGala, Amazon, itch.io or any other store. Store names are used only to describe what the extension works with. All trademarks belong to their owners. Automated claiming may be restricted by a store's terms of service. Use at your own risk.
 
 ## License
 
-MIT. See `LICENSE`. The code is original. A GPL-3.0 project was studied for behavior and architecture only; no source, comments or identifiers were copied.
+[MIT](LICENSE) © 2026 vivekmishra26. The code is original clean-room work.

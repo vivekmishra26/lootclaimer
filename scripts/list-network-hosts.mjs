@@ -91,6 +91,14 @@ for (const row of rows) {
   console.log(`  ${tag} ${row.host}  <- ${row.files.join(', ')}`);
   if (!row.ok) failed = true;
 }
+const permissionsDoc = readFileSync(join(root, 'docs/PERMISSIONS.md'), 'utf8');
+for (const row of rows) {
+  if (row.linkOnly) continue;
+  if (!permissionsDoc.includes(row.host)) {
+    console.error(`Host ${row.host} is not documented in docs/PERMISSIONS.md`);
+    failed = true;
+  }
+}
 if (forbiddenApis.length > 0) {
   console.error('Forbidden network APIs found:');
   for (const line of forbiddenApis) console.error('  ' + line);

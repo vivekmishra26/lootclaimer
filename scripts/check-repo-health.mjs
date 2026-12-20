@@ -21,8 +21,9 @@ const REQUIRED = [
   '.github/workflows/pages.yml', '.github/workflows/labeler.yml', '.github/workflows/release.yml',
   'docs/ARCHITECTURE.md', 'docs/ADDING_A_STORE.md', 'docs/PERMISSIONS.md', 'docs/TROUBLESHOOTING.md',
   'docs/STATUS.md', 'docs/MANUAL_QA.md', 'docs/MAINTAINER_TODO.md', 'docs/DECISIONS.md',
+  'site/index.html', 'site/style.css', 'site/stores.json',
 ];
-const CONFIG_FILES = new Set(['.editorconfig', '.nvmrc', '.gitattributes', '.gitignore']);
+const CONFIG_FILES = new Set(['.editorconfig', '.nvmrc', '.gitattributes', '.gitignore', 'site/stores.json']);
 const STATE_ONLY = new Set(['docs/STATUS.md', 'docs/MANUAL_QA.md', 'docs/MAINTAINER_TODO.md', 'docs/DECISIONS.md']);
 
 for (const rel of REQUIRED) {
@@ -33,7 +34,7 @@ for (const rel of REQUIRED) {
   }
   const text = readFileSync(file, 'utf8');
   const lines = text.split('\n').filter((l) => l.trim().length > 0).length;
-  const isConfig = CONFIG_FILES.has(rel) || rel.startsWith('.github/');
+  const isConfig = CONFIG_FILES.has(rel) || rel.startsWith('.github/') || rel.startsWith('site/assets/');
   if (!isConfig && !STATE_ONLY.has(rel) && lines < 15) fail(`too short (${lines} non-empty lines): ${rel}`);
 }
 
@@ -156,7 +157,7 @@ if (funding && typeof funding === 'object') {
 }
 
 // --- extra checks once the landing page exists ---
-for (const rel of ['site/index.html', 'site/style.css', 'site/stores.json']) {
+for (const rel of ['site/index.html', 'site/style.css', 'site/stores.json', 'site/assets/logo.svg', 'site/assets/social-preview.png', 'site/assets/icon-128.png']) {
   if (existsSync(join(root, rel)) && readFileSync(join(root, rel), 'utf8').trim().length === 0) fail(`${rel}: empty file`);
 }
 

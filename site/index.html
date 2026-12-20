@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LootClaimer: Never miss a free game again.</title>
+    <meta name="description" content="LootClaimer checks Epic Games Store, Steam, GOG, IndieGala, Prime Gaming and itch.io for games that are free to keep, and claims them in your own signed-in browser. No passwords, no tracking." />
+    <meta name="theme-color" content="#0f172a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="LootClaimer" />
+    <meta property="og:title" content="LootClaimer: Never miss a free game again." />
+    <meta property="og:description" content="Auto-claim free games on Epic Games Store, Steam, GOG, IndieGala, Prime Gaming and itch.io from your own signed-in browser." />
+    <meta property="og:url" content="https://vivekmishra26.github.io/lootclaimer/" />
+    <meta property="og:image" content="https://vivekmishra26.github.io/lootclaimer/assets/social-preview.png" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="LootClaimer: Never miss a free game again." />
+    <meta name="twitter:description" content="Auto-claim free games from your own signed-in browser. Chrome and Firefox. Open source." />
+    <meta name="twitter:image" content="https://vivekmishra26.github.io/lootclaimer/assets/social-preview.png" />
+    <link rel="icon" type="image/png" href="assets/icon-128.png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="wrap hero-inner">
+        <img class="logo" src="assets/logo.svg" width="88" height="88" alt="LootClaimer logo" />
+        <h1>LootClaimer</h1>
+        <p class="tagline">Never miss a free game again.</p>
+        <p class="lead">Checks the stores you choose for games that are free to keep, and claims them in the browser you are already signed in to. No passwords, no API keys, no tracking.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://github.com/vivekmishra26/lootclaimer">Get it on GitHub</a>
+          <a class="btn btn-secondary" href="https://buymeacoffee.com/vivek.mishra">Buy me a coffee</a>
+        </div>
+        <div class="install-row" role="group" aria-label="Browser install buttons">
+          <a class="btn btn-store" data-store="chrome" href="#" aria-disabled="true">Chrome: Coming soon</a>
+          <a class="btn btn-store" data-store="firefox" href="#" aria-disabled="true">Firefox: Coming soon</a>
+          <a class="btn btn-store" data-store="edge" href="#" aria-disabled="true">Edge: Coming soon</a>
+        </div>
+        <p class="hint">Store links appear here only after the listings are published. Until then, use the release zip from GitHub.</p>
+      </div>
+    </header>
+
+    <main>
+      <section class="section" aria-labelledby="features-title">
+        <div class="wrap">
+          <h2 id="features-title">What it does</h2>
+          <div class="grid">
+            <article class="card">
+              <h3>Auto-claim schedule</h3>
+              <p>Every hour, every 6 hours, every 12 hours or once a day at your preferred hour. The first run waits 30 minutes so you can log in first.</p>
+            </article>
+            <article class="card">
+              <h3>See what is free</h3>
+              <p>A clear Games tab with Free now and Coming next sections, store filters, and states like In library, Claim, Skipped or region blocked.</p>
+            </article>
+            <article class="card">
+              <h3>You stay in control</h3>
+              <p>Every store starts off. Turning one on asks only for that store's host access. List-only mode claims nothing and just shows you the games.</p>
+            </article>
+            <article class="card">
+              <h3>Never pays</h3>
+              <p>A paid button is never clicked. On Epic, the order is confirmed only when the total reads exactly free. Any price aborts the claim.</p>
+            </article>
+            <article class="card">
+              <h3>No credentials</h3>
+              <p>LootClaimer never asks for, reads or stores passwords, cookies, tokens or card data. It uses the browser session you already have.</p>
+            </article>
+            <article class="card">
+              <h3>Honest diagnostics</h3>
+              <p>A Health panel shows the last result per store. Copy problem report removes emails, tokens, URL queries and codes before anything is copied.</p>
+            </article>
+            <article class="card">
+              <h3>Skip rules</h3>
+              <p>Skip mature content and Steam games below your review score threshold. Your library stays clean.</p>
+            </article>
+            <article class="card">
+              <h3>Codes to redeem</h3>
+              <p>Prime Gaming codes that could not be redeemed automatically stay listed with Retry, Open and Dismiss. Codes never appear in reports.</p>
+            </article>
+            <article class="card">
+              <h3>Local only</h3>
+              <p>Settings, game lists, claim records and the activity log stay in your browser. There is no developer server and no analytics.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt" aria-labelledby="stores-title">
+        <div class="wrap">
+          <h2 id="stores-title">Supported stores</h2>
+          <ul class="stores">
+            <li><strong>Epic Games Store</strong> weekly free games, with a free-total guard at checkout</li>
+            <li><strong>Steam</strong> free-to-keep games through the store's own page form</li>
+            <li><strong>GOG</strong> giveaway games claimed on the gog.com page</li>
+            <li><strong>IndieGala</strong> freebies added to your library</li>
+            <li><strong>Prime Gaming (Amazon Luna)</strong> offers, code reveal and auto-redeem on GOG, Microsoft Store and Legacy Games</li>
+            <li><strong>itch.io</strong> free games through the game page's Download or claim button</li>
+          </ul>
+          <p class="note">All six are fixture-tested. Signed-in claiming still awaits manual verification on each store; see the status table in the repository.</p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="how-title">
+        <div class="wrap">
+          <h2 id="how-title">How it works</h2>
+          <ol class="steps">
+            <li><strong>Sign in</strong> to the stores you use in your browser, as usual.</li>
+            <li><strong>Turn on stores</strong> in the popup Settings. The browser asks for that store's host access only.</li>
+            <li><strong>LootClaimer checks</strong> the free listings on your schedule and skips games you already have.</li>
+            <li><strong>Claims run in a background tab</strong> on the store's own page, then the tab closes. A captcha brings the tab to the front and waits for you.</li>
+          </ol>
+          <p class="note">Only two store hosts (Steam store and the public Epic promotions API) are requested at install. Every other store host is optional and asked for when you turn that store on.</p>
+        </div>
+      </section>
+
+      <section class="section alt" aria-labelledby="faq-title">
+        <div class="wrap narrow">
+          <h2 id="faq-title">Questions</h2>
+          <details>
+            <summary>Does it need an API key or an account?</summary>
+            <p>No. There is no account, no key and no developer server. It uses the store sessions in your own browser.</p>
+          </details>
+          <details>
+            <summary>Will it buy games?</summary>
+            <p>No. It never clicks buy or subscribe buttons, and on Epic it confirms only an order whose total is exactly free.</p>
+          </details>
+          <details>
+            <summary>Is my data sent anywhere?</summary>
+            <p>No. Records stay in your browser storage. Requests go only to the stores you turn on. Donation and GitHub links open only when you click them.</p>
+          </details>
+          <details>
+            <summary>What about captchas?</summary>
+            <p>LootClaimer does not solve or bypass captchas. The tab comes to the front with a notice, and the claim continues after you pass it.</p>
+          </details>
+          <details>
+            <summary>Is this allowed by the stores?</summary>
+            <p>LootClaimer is unofficial and acts only in your own browser with your own accounts. Automated claiming may be restricted by store terms of service. Use at your own risk.</p>
+          </details>
+          <details>
+            <summary>Does it work when the browser is closed?</summary>
+            <p>No. Checks run while the browser is open. A run that became due while the browser was closed starts at the next browser start.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <p class="footer-brand">LootClaimer · MIT License · <a href="https://github.com/vivekmishra26/lootclaimer">Source on GitHub</a> · <a href="https://github.com/vivekmishra26/lootclaimer/blob/main/PRIVACY.md">Privacy</a> · <a href="https://github.com/vivekmishra26/lootclaimer/issues">Issues</a></p>
+        <p class="disclaimer">LootClaimer is unofficial and not affiliated with, endorsed by or sponsored by Epic Games, Valve, GOG, IndieGala, Amazon, itch.io or any other store. Store names are used only to describe what the extension works with. Automated claiming may be restricted by store terms of service.</p>
+      </div>
+    </footer>
+
+    <script>
+      // Store buttons stay disabled with "Coming soon" until site/stores.json has a URL for that browser.
+      (function () {
+        var labels = { chrome: 'Chrome', firefox: 'Firefox', edge: 'Edge' };
+        fetch('stores.json')
+          .then(function (res) { return res.ok ? res.json() : null; })
+          .then(function (stores) {
+            if (!stores) return;
+            document.querySelectorAll('[data-store]').forEach(function (link) {
+              var key = link.getAttribute('data-store');
+              var url = stores[key];
+              if (typeof url === 'string' && /^https:\/\//.test(url)) {
+                link.setAttribute('href', url);
+                link.removeAttribute('aria-disabled');
+                link.classList.add('btn-primary');
+                link.textContent = 'Get it on ' + labels[key];
+              }
+            });
+          })
+          .catch(function () { /* keep Coming soon buttons */ });
+      })();
+    </script>
+  </body>
+</html>
