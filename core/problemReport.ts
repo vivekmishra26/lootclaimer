@@ -19,14 +19,17 @@ export function scrubText(input: string): string {
   // Email addresses.
   out = out.replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, '[email]');
 
+  // Header-style values first, so "Authorization: Bearer x" keeps its scheme word.
+  out = out.replace(/\b(Bearer|Basic)\s+[A-Za-z0-9._~+/=-]{8,}/gi, '$1 [redacted]');
+
   // key=value or key: value for secret-looking names.
   out = out.replace(
-    /\b(cookie|cookies|token|access_token|refresh_token|session|sessionid|auth|authorization|password|passwd|secret|csrf|csrfmiddlewaretoken|api[_-]?key|code|redeem[_-]?code|email)\b(\s*[=:]\s*)("[^"]*"|'[^']*'|\S+)/gi,
+    /\b(cookie|cookies|token|access_token|refresh_token|session|sessionid|auth|authorization|password|passwd|secret|csrf|csrfmiddlewaretoken|api[_-]?key|code|redeem[_-]?code|email)\b(\s*[=:]\s*)(?!Bearer\b|Basic\b)("[^"]*"|'[^']*'|\S+)/gi,
     (_m, name: string, sep: string) => `${name}${sep}[redacted]`,
   );
 
-  // Header-style values.
-  out = out.replace(/\b(Bearer|Basic)\s+[A-Za-z0-9._~+/=-]{8,}/gi, '$1 [redacted]');
+  // Redeem-style codes such as ABCD-1234-EFGH.
+  out = out.replace(/\b(?=[A-Z0-9-]*\d)[A-Z0-9]{4,6}(?:-[A-Z0-9]{4,6}){1,4}\b/g, '[code]');
 
   // Long opaque strings (tokens, session ids, codes).
   out = out.replace(/\b[A-Za-z0-9_-]{28,}\b/g, '[redacted]');
@@ -89,6 +92,6 @@ export function containsSecret(text: string): boolean {
   return (
     /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/.test(text) ||
     /\?[A-Za-z0-9_]+=/.test(text) ||
-    /\b(token|password|cookie|session)\s*[=:]\s*(?!\[redacted\])/i.test(text)
+    /\b(token|password|cookie|session)[ \t]*[=:][ \t]*(?!\s*\[redacted\])/i.test(text)
   );
 }

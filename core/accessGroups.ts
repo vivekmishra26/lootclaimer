@@ -15,7 +15,7 @@ export const ACCESS_GROUP_ORIGINS: Record<AccessGroupId, readonly string[]> = {
   primeGaming: ['https://luna.amazon.com/*', 'https://gaming.amazon.com/*', 'https://www.amazon.com/*'],
   microsoft: ['https://account.microsoft.com/*', 'https://www.microsoft.com/*'],
   legacyGames: ['https://promo.legacygames.com/*', 'https://legacygames.com/*'],
-  itch: ['https://itch.io/*'],
+  itch: ['https://itch.io/*', 'https://*.itch.io/*'],
   steamApi: ['https://api.steampowered.com/*'],
 };
 
@@ -72,7 +72,7 @@ export const RUNTIME_CONTENT_SCRIPTS: Record<RuntimeScriptId, RuntimeScriptDef> 
     runAt: 'document_idle',
     allFrames: false,
   },
-  itch: { group: 'itch', matches: ['https://itch.io/*'], runAt: 'document_idle', allFrames: false },
+  itch: { group: 'itch', matches: ['https://itch.io/*', 'https://*.itch.io/*'], runAt: 'document_idle', allFrames: false },
 };
 
 export const RUNTIME_SCRIPT_IDS = Object.keys(RUNTIME_CONTENT_SCRIPTS) as RuntimeScriptId[];

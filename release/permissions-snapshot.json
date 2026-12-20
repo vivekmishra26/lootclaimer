@@ -1,0 +1,64 @@
+{
+  "chrome": {
+    "manifestVersion": 3,
+    "installHosts": [
+      "https://store-site-backend-static-ipv4.ak.epicgames.com/*",
+      "https://store.steampowered.com/*"
+    ],
+    "apiPermissions": [
+      "alarms",
+      "declarativeNetRequestWithHostAccess",
+      "notifications",
+      "scripting",
+      "storage",
+      "tabs"
+    ],
+    "optionalHosts": [
+      "https://*.itch.io/*",
+      "https://account.microsoft.com/*",
+      "https://api.steampowered.com/*",
+      "https://freebies.indiegala.com/*",
+      "https://gaming.amazon.com/*",
+      "https://itch.io/*",
+      "https://legacygames.com/*",
+      "https://luna.amazon.com/*",
+      "https://promo.legacygames.com/*",
+      "https://store.epicgames.com/*",
+      "https://www.amazon.com/*",
+      "https://www.gog.com/*",
+      "https://www.indiegala.com/*",
+      "https://www.microsoft.com/*"
+    ]
+  },
+  "firefox": {
+    "manifestVersion": 2,
+    "installHosts": [
+      "https://store-site-backend-static-ipv4.ak.epicgames.com/*",
+      "https://store.steampowered.com/*"
+    ],
+    "apiPermissions": [
+      "alarms",
+      "declarativeNetRequestWithHostAccess",
+      "notifications",
+      "scripting",
+      "storage",
+      "tabs"
+    ],
+    "optionalHosts": [
+      "https://*.itch.io/*",
+      "https://account.microsoft.com/*",
+      "https://api.steampowered.com/*",
+      "https://freebies.indiegala.com/*",
+      "https://gaming.amazon.com/*",
+      "https://itch.io/*",
+      "https://legacygames.com/*",
+      "https://luna.amazon.com/*",
+      "https://promo.legacygames.com/*",
+      "https://store.epicgames.com/*",
+      "https://www.amazon.com/*",
+      "https://www.gog.com/*",
+      "https://www.indiegala.com/*",
+      "https://www.microsoft.com/*"
+    ]
+  }
+}

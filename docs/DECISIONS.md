@@ -17,3 +17,5 @@ One line per decision: decision, reason.
 - Prime regional hosts: when Luna geo-redirects, the host is stored in `primeHost` and the request is refused with a clear message until the host is granted; the user re-toggles Prime Gaming after the redirect is detected. The popup does not yet show a dedicated "Allow regional host" button.
 - Prime fallback tab check on Thursday/Friday is not implemented; the regular schedule covers Prime.
 - Prime "no Prime membership" returns an empty list with loginState true and health OK; no tabs open.
+- Steam review scores are fetched on each list run (no daily cache record); free-to-keep lists are short, so this stays polite.
+- The live canary skips stores that answer 401/403/429 or a Cloudflare challenge instead of failing, per Section 8.
