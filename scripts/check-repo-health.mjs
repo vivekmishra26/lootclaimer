@@ -20,7 +20,7 @@ const REQUIRED = [
   '.github/workflows/checks.yml', '.github/workflows/canary.yml', '.github/workflows/codeql.yml',
   '.github/workflows/pages.yml', '.github/workflows/labeler.yml', '.github/workflows/release.yml',
   'docs/ARCHITECTURE.md', 'docs/ADDING_A_STORE.md', 'docs/PERMISSIONS.md', 'docs/TROUBLESHOOTING.md',
-  'docs/STATUS.md', 'docs/MANUAL_QA.md', 'docs/MAINTAINER_TODO.md', 'docs/DECISIONS.md',
+  'docs/STATUS.md', 'docs/MANUAL_QA.md', 'docs/MAINTAINER_TODO.md', 'docs/DECISIONS.md', 'docs/BUILDING.md',
   'site/index.html', 'site/style.css', 'site/stores.json',
 ];
 const CONFIG_FILES = new Set(['.editorconfig', '.nvmrc', '.gitattributes', '.gitignore', 'site/stores.json']);

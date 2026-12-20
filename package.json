@@ -19,7 +19,9 @@
     "postinstall": "wxt prepare",
     "screenshots": "node scripts/screenshots.mjs",
     "build:icons": "node scripts/build-icons.mjs",
-    "build:brand": "node scripts/build-brand-images.mjs"
+    "build:brand": "node scripts/build-brand-images.mjs",
+    "release": "node scripts/release.mjs",
+    "bump-version": "node scripts/bump-version.mjs"
   },
   "dependencies": {
     "node-html-parser": "^9.0.22",
