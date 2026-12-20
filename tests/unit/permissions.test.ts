@@ -1,6 +1,7 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { fakeBrowser } from 'wxt/testing';
-import { isStoreRunnable, setStoreEnabled } from '@/core/permissions';
+import { browser } from 'wxt/browser';
+import { completePendingPermission, isStoreRunnable, markPendingPermission, setStoreEnabled } from '@/core/permissions';
 import { getValue } from '@/core/storage';
 import { isDefinitelySignedOut, normalizeLoginState, recordLoginState } from '@/core/loginState';
 import type { AccessGroupId } from '@/core/types';
@@ -36,6 +37,23 @@ describe('permission gating', () => {
     await setStoreEnabled({ id: 'gog', accessGroup: 'gog' }, true, async () => true);
     await setStoreEnabled({ id: 'gog', accessGroup: 'gog' }, false);
     expect((await getValue('enabled')).gog).toBe(false);
+  });
+
+  it('Firefox quirk: a pending request completed after the popup closed enables the store in the background', async () => {
+    await markPendingPermission('gog', 'gog');
+    expect((await getValue('pendingPermission'))?.platform).toBe('gog');
+    vi.spyOn(browser.permissions, 'contains').mockImplementation(async () => true as unknown as void);
+    await completePendingPermission();
+    expect((await getValue('enabled')).gog).toBe(true);
+    expect(await getValue('pendingPermission')).toBeNull();
+  });
+
+  it('Firefox quirk: a pending request that was denied does not enable the store and clears the marker', async () => {
+    await markPendingPermission('itch', 'itch');
+    vi.spyOn(browser.permissions, 'contains').mockImplementation(async () => false as unknown as void);
+    await completePendingPermission();
+    expect((await getValue('enabled')).itch).toBeUndefined();
+    expect(await getValue('pendingPermission')).toBeNull();
   });
 
   it('core stores need no permission prompt', async () => {

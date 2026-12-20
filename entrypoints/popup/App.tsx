@@ -302,7 +302,8 @@ export default function App() {
         ))}
       </nav>
 
-      <main className="panel" id={`panel-${tab}`} role="tabpanel" aria-labelledby={`tab-${tab}`}>
+      <main>
+        <div className="panel" id={`panel-${tab}`} role="tabpanel" aria-labelledby={`tab-${tab}`}>
         {tab === 'games' ? (
           <>
             <PendingRedemptions items={pendingRedemptions} onRetry={retryPending} onDismiss={dismissPending} />
@@ -321,6 +322,7 @@ export default function App() {
           />
         ) : null}
         {tab === 'activity' ? <ActivityLog log={activityLog} onClear={clearActivity} /> : null}
+        </div>
       </main>
 
       {healthOpen ? (
