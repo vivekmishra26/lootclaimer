@@ -1,0 +1,2 @@
+export const PRODUCT_NAME = 'LootClaimer';
+export const PRODUCT_VERSION = '1.0.0';

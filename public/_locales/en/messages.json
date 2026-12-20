@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "LootClaimer: Free Game Claimer",
+    "description": "Extension name shown in the browser."
+  },
+  "extDescription": {
+    "message": "Automatically claim free games from Epic, Steam, GOG, IndieGala, Prime Gaming and itch.io. Just stay signed in.",
+    "description": "Extension description shown in the browser and stores."
+  }
+}
