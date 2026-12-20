@@ -16,7 +16,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "canary": "vitest run --config vitest.canary.config.ts",
-    "postinstall": "wxt prepare"
+    "postinstall": "wxt prepare",
+    "screenshots": "node scripts/screenshots.mjs"
   },
   "dependencies": {
     "node-html-parser": "^9.0.22",
