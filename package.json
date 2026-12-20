@@ -75,7 +75,7 @@
     "playwright": "^1.64.1",
     "typescript": "^5.8.3",
     "vitest": "^4.1.10",
-    "wxt": "^0.20.6"
+    "wxt": "^0.21.5"
   },
   "overrides": {
     "adm-zip": "^0.6.1",
