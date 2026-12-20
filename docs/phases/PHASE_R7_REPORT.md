@@ -1,6 +1,7 @@
 # Phase R7 report: Store submission kit
 
 ## What was built
+
 - `store/chrome/listing.md`: name, summary, detailed description, category, single-purpose statement, remote-code declaration ("No"), data-usage statement, privacy URL, justification for all 6 API permissions and 16 host patterns (2 install-time + 14 optional), review notes.
 - `store/firefox/listing.md`: same facts adapted to MV2 permission lists; `store/firefox/reviewer-notes.md`: build from sources, content-script table (which are manifest vs runtime-registered), runtime registration and optional permissions, test accounts ("not provided") with signed-out behavior and which flows need a login, safety checks reviewers can confirm.
 - `store/edge/listing.md`: Chrome text with Edge fields and asset notes.
@@ -9,6 +10,7 @@
 - `scripts/check-permission-justifications.mjs`: parses both built manifests and asserts every permission and host pattern is named in the matching listing; checks name, summary and description limits and the privacy URL.
 
 ## Gate output (real)
+
 ```text
 $ node scripts/check-permission-justifications.mjs
 store/chrome/listing.md: 6 permissions, 16 host patterns justified; name 30/45, summary 113/132
@@ -21,6 +23,7 @@ $ npx markdownlint-cli2 "**/*.md" "#node_modules" -> 0 issues
 ```
 
 ## Self-Diff
+
 | Requirement in this prompt | Done? | Evidence | Action taken |
 |---|---|---|---|
 | `store/chrome/listing.md` with name, summary <= 132, description, category, single purpose, every permission/host justification, remote code, data usage, privacy URL | Yes | file; checker output | - |
