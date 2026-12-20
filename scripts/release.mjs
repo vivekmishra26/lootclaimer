@@ -59,8 +59,19 @@ const outputs = [
 
 for (const out of outputs) {
   const zipPath = join(dist, out.name);
-  // -X drops extra file attributes for reproducible archives; -r walks the built folder.
-  run('zip', ['-r', '-X', '-q', zipPath, '.'], { cwd: out.dir });
+  // Deterministic archive: fixed mtime for every file, sorted entry names, no extra attributes, no directory entries.
+  run('find', [out.dir, '-exec', 'touch', '-t', '202601010000.00', '{}', '+']);
+  const relFiles = execFileSync('find', [out.dir, '-type', 'f'], { encoding: 'utf8' })
+    .split('\n')
+    .filter(Boolean)
+    .map((f) => f.slice(out.dir.length + 1))
+    .sort();
+  console.log(`\n$ zip -X -q -D ${zipPath} -@ (${relFiles.length} sorted files)`);
+  execFileSync('zip', ['-X', '-q', '-D', zipPath, '-@'], {
+    cwd: out.dir,
+    input: relFiles.join('\n') + '\n',
+    stdio: ['pipe', 'inherit', 'inherit'],
+  });
 }
 
 const sourcesName = `lootclaimer-${version}-sources.zip`;
