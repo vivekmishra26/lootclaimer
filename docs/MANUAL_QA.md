@@ -14,3 +14,12 @@ Items are added as phases land. Each item is marked `MANUAL_VERIFY_NEEDED` when 
 - `MANUAL_VERIFY_NEEDED`: with a paid (not free) game page, confirm no claim is made and health shows "Store page changed: ... buy button".
 - `MANUAL_VERIFY_NEEDED`: when hCaptcha appears on checkout, confirm the tab comes to the front with the in-page notice and the order completes after you pass it.
 - `MANUAL_VERIFY_NEEDED`: when Cloudflare "Just a moment" shows, pass it and confirm the claim continues after the reload.
+
+## Phase 5 (Steam)
+- `MANUAL_VERIFY_NEEDED`: sign in at store.steampowered.com, enable Steam, press Claim now on a free-to-keep game. Expected: "Add to Account" is posted through `/freelicense/` and the card shows "In library".
+- `MANUAL_VERIFY_NEEDED`: visit an age-gated free game; confirm the age gate is answered once and the claim completes, and that a second age gate is reported as a store change.
+- `MANUAL_VERIFY_NEEDED`: set a Steam review threshold (for example 70) and confirm a game below it shows "Skipped: review score below 70%".
+
+## Phase 6 (GOG, IndieGala)
+- `MANUAL_VERIFY_NEEDED`: signed in on gog.com, enable GOG and press Claim now. Expected: the giveaway game (Circle Empires at capture time) is claimed and shows "In library".
+- `MANUAL_VERIFY_NEEDED`: signed in on freebies.indiegala.com, enable IndieGala and claim a freebie. Expected: "claimed" or "already owned" and the card shows "In library".

@@ -11,3 +11,5 @@ One line per decision: decision, reason.
 - Epic slug resolution adds `urlSlug` as a last fallback because the live API returns `productSlug: "[]"` for the mystery offer.
 - Epic mobile giveaways and 100% off sales extras are stored as settings only; they need signed-in store search and could not be verified live here.
 - Steam free-license POST runs from the content script's isolated world. It is the same page origin with the same session cookies; injecting an inline MAIN-world script would be blocked by the store CSP.
+- GOG live store state (Dec 2026) uses `sections.gog/v1/pages/...` keys with `body.sections[].sectionType` and a separate section payload key; the parser reads that shape and the documented `page.sections` shape. Live site wins.
+- IndieGala daily wheel is not implemented; its toggle is stored but inert. Reason: opt-in flow needs a signed-in session that could not be verified here.
