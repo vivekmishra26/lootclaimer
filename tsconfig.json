@@ -11,6 +11,5 @@
     "paths": {
       "@/*": ["./*"]
     }
-  },
-  "include": [".wxt/tsconfig.json", "entrypoints", "core", "adapters", "components", "config", "tests", "hooks"]
+  }
 }
