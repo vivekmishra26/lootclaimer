@@ -59,7 +59,7 @@ for (const target of TARGETS) {
     problems.push(`${target.listing}: missing description section`);
   }
 
-  if (!/privacy policy URL:\s*https:\/\/github\.com\/vivekmishra26\/lootclaimer\/blob\/main\/PRIVACY\.md/i.test(listing)) {
+  if (!/privacy policy URL:\s*<?https:\/\/github\.com\/vivekmishra26\/lootclaimer\/blob\/main\/PRIVACY\.md>?/i.test(listing)) {
     problems.push(`${target.listing}: privacy policy URL is missing or not the repository PRIVACY.md`);
   }
   console.log(`${target.listing}: ${apiPerms.size} permissions, ${hostPatterns.size} host patterns justified; name ${name.length}/${target.nameMax}, summary ${summary.length}/${target.summaryMax}`);
