@@ -10,7 +10,7 @@ LootClaimer asks for the smallest set of permissions it can. Only two store host
 | `tabs` | Opens claim and redeem tabs in the background, closes them when done, cares the tab to the front for a captcha, and keeps the worker alive while waiting. | Install time | No automatic claims. List-only mode still works. |
 | `scripting` | Registers and unregisters store content scripts at runtime after you grant that store's host access. | Install time | No store page script can be injected; no claims. |
 | `alarms` | Schedules automatic checks, the first-install 30-minute wait, offline retries and the daily Prime fallback. | Install time | No scheduled runs; only manual "Claim now" works. |
-| `declarativeNetRequestWithHostAccess` | Lets the Epic content script set the `Accept-Language` request header for store.epicgames.com so prices and totals show in English for the free-total check. Only works on hosts you granted. | Install time | Epic price check may fail on non-English pages; other stores are unaffected. |
+| `declarativeNetRequestWithHostAccess` | Lets the Epic content script set the `Accept-Language` request header for store.epicgames.com so prices and totals show in English for the free-total check. Applies only to hosts you granted. | Install time | Epic price check may fail on non-English pages; other stores are unaffected. |
 | `notifications` | Shows a browser notification when a new free game appears. | Optional, asked only when you turn on "Notify me about new free games" | No notifications; everything else works. |
 
 ## Install-time host permissions

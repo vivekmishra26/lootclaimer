@@ -8,7 +8,7 @@ Claim free games from Epic, Steam, GOG, IndieGala, Prime Gaming and itch.io. Sta
 
 LootClaimer checks the stores you choose for games that are free to keep right now, and claims them into your own signed-in accounts.
 
-- Works with Epic Games Store, Steam, GOG, IndieGala, Prime Gaming (Amazon Luna) and itch.io.
+- Supports Epic Games Store, Steam, GOG, IndieGala, Prime Gaming (Amazon Luna) and itch.io. Listing and claim flows are fixture-tested; signed-in verification is still pending.
 - Automatic checks every hour, every 6 hours, every 12 hours or once a day.
 - List-only mode if you only want to see what is free.
 - Skip rules for mature content and low Steam review scores.

@@ -2,7 +2,7 @@
 
 ## What was built
 
-- `adapters/primegaming/api.ts`: csrf-key extraction (verified on the live signed-out claims page fixture `tests/fixtures/primegaming/claims-home-2026-12-20.html`), GraphQL `currentUser { isSignedIn isAmazonPrime }` + FREE_GAMES items parser (unknown eligibility stays `unknownEligibility`, never unclaimed), external link store detection (GOG, Microsoft, Legacy Games, Epic, Amazon, other), redeem URL builder, regional host redirect handling with single-host optional permission stored in `primeHost`.
+- `adapters/primegaming/api.ts`: csrf-key extraction (tested on the live signed-out claims page fixture `tests/fixtures/primegaming/claims-home-2026-12-20.html`), GraphQL `currentUser { isSignedIn isAmazonPrime }` + FREE_GAMES items parser (unknown eligibility stays `unknownEligibility`, never unclaimed), external link store detection (GOG, Microsoft, Legacy Games, Epic, Amazon, other), redeem URL builder, regional host redirect handling with single-host optional permission stored in `primeHost`.
 - `adapters/primegaming/claim.content.ts`: claims-page card lookup, "Get game" click, code extraction from a visible dialog, code sent to background before the claim is reported; login state reader.
 - Background (`entrypoints/background.ts`): full wiring of runner, claim queue, tab assignments, outcome recording, pending redemptions (code saved first, then auto-redeem when the target store is on and allowed), redeem reports, retry/dismiss, badges, alarms, first-install grace, permissions sync, login reports.
 - Redeem content scripts: GOG (`adapters/gog/redeem.ts`), Microsoft and Legacy Games (`core/redeemGeneric.ts`); Epic/Amazon handoff keeps the code in the pending list.

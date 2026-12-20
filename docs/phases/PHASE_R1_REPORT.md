@@ -46,5 +46,5 @@ No screenshot was produced here. `docs/screens/` stays empty until the maintaine
 | Clean install + baseline gates | Yes | above, 214 tests | - |
 | Try popup render in order a-d, log which worked | Yes | table above | Added `npm run screenshots` and a checklist item |
 | Create `docs/STATUS.md` | Yes | `docs/STATUS.md` | - |
-| `STATUS.md` zero uses of "verified" except legend | Yes | grep check below | Avoided the word; legend uses "verification" |
+| `STATUS.md` avoids a positive test claim outside the legend | Yes | grep check below | Legend uses "verification" only |
 | Create `docs/MAINTAINER_TODO.md` | Yes | `docs/MAINTAINER_TODO.md` | - |

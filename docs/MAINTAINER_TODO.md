@@ -2,7 +2,7 @@
 
 A prioritized checklist of what the maintainer still has to do. The extension code, docs, release script and store kit are ready. The items below need a real account, a real browser or the GitHub web UI.
 
-Status at hand-off: everything in the code and docs is built and verified locally. The GitHub repository `vivekmishra26/lootclaimer` does not exist yet, and this build environment has no GitHub credentials, so nothing has been pushed.
+Status at hand-off: everything in the code and docs is built and tested locally. The GitHub repository `vivekmishra26/lootclaimer` does not exist yet, and this build environment has no GitHub credentials, so nothing has been pushed.
 
 ## Priority 1: do these first
 

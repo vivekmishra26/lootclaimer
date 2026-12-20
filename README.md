@@ -44,7 +44,7 @@ Stores give away free-to-keep games every week, but each giveaway lasts only a f
 
 ## Screenshots
 
-Screenshots coming soon. The popup captures are generated with `npm run screenshots` on a desktop with Playwright browser libraries installed and will be added to `docs/screens/` with the next release. Nothing is shown here until real captures exist.
+Screenshots coming soon. The popup captures are generated with `npm run screenshots` on a desktop with Playwright browser libraries installed and will be added to `docs/screens/` with the next release. Nothing is shown here until real captures exist. A human visual check of the popup in a real browser is still pending; see [docs/MAINTAINER_TODO.md](docs/MAINTAINER_TODO.md).
 
 ## Features
 
@@ -72,7 +72,7 @@ Status comes from [docs/STATUS.md](docs/STATUS.md). A store is "Fixture-tested" 
 | GOG | Giveaway games | Claim on the gog.com page | Fixture-tested; awaiting signed-in verification |
 | IndieGala | Freebies | Add-to-library request from the product page | Fixture-tested; awaiting signed-in verification |
 | Prime Gaming (Amazon Luna) | Prime offers and codes | Claims page, code reveal, auto-redeem on GOG, Microsoft Store and Legacy Games | Fixture-tested; awaiting signed-in verification |
-| itch.io (new in v1.1.0) | Free games | "Download or claim" on the game page | Fixture-tested; awaiting signed-in verification |
+| itch.io | Free games | "Download or claim" on the game page | Fixture-tested; awaiting signed-in verification |
 
 ## Install
 
@@ -184,7 +184,7 @@ No. Scheduled checks and claims run while the browser is open. A missed run happ
 The manifest allows Firefox Android 120 and newer and the popup is responsive, but it has not been tested on Android yet. It is on the roadmap.
 
 **My store is not supported. How do I add it?**
-Open a "New store request" issue, or follow [docs/ADDING_A_STORE.md](docs/ADDING_A_STORE.md). The itch.io adapter is a complete worked example added in v1.1.0.
+Open a "New store request" issue, or follow [docs/ADDING_A_STORE.md](docs/ADDING_A_STORE.md). The itch.io adapter is a complete worked example of a store adapter.
 
 **Is any data sent to you?**
 No. See [PRIVACY.md](PRIVACY.md). The problem report is scrubbed on your device, copied to your clipboard, and only posted if you submit the GitHub issue yourself.
@@ -216,7 +216,7 @@ Contributions are welcome: new store adapters, parser fixes, docs and translatio
 
 ## Disclaimer
 
-LootClaimer is unofficial and not affiliated with, endorsed by or sponsored by Epic Games, Valve, GOG, IndieGala, Amazon, itch.io or any other store. Store names are used only to describe what the extension works with. All trademarks belong to their owners. Automated claiming may be restricted by a store's terms of service. Use at your own risk.
+LootClaimer is unofficial and not affiliated with, endorsed by or sponsored by Epic Games, Valve, GOG, IndieGala, Amazon, itch.io or any other store. Store names are used only to describe which stores LootClaimer supports. All trademarks belong to their owners. Automated claiming may be restricted by a store's terms of service. Use at your own risk.
 
 ## License
 

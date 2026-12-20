@@ -24,8 +24,8 @@
 |---|---|---|
 | adding a store = adapter folder + registry line + fixtures + tests + optional group | Yes | `assert-extensible.mjs` |
 | popup shows new store without component edits | Yes | registry-driven `ADAPTERS` |
-| live list parser verified on live page | Yes | `tests/fixtures/itch/free-2026-12-20.html`, canary |
-| signed-in claim verified | No | `MANUAL_VERIFY_NEEDED` |
+| live list parser tested on live page | Yes | `tests/fixtures/itch/free-2026-12-20.html`, canary |
+| signed-in claim tested | No | `MANUAL_VERIFY_NEEDED` |
 
 ## Why itch.io
 

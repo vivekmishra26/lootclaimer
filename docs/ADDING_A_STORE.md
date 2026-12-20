@@ -1,6 +1,6 @@
 # Adding a store adapter
 
-A store adapter is self-contained. The runner, claim queue, popup, settings and background never name a store; they read the adapter registry. This guide uses the itch.io adapter (added in 1.1.0) as a worked example.
+A store adapter is self-contained. The runner, claim queue, popup, settings and background never name a store; they read the adapter registry. This guide uses the itch.io adapter (shipped in 1.0.0) as a worked example.
 
 ## The short path
 

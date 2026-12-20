@@ -1,6 +1,33 @@
 {
   "name": "lootclaimer",
   "description": "Automatically claim free games from Epic Games Store, Steam, GOG, IndieGala, Prime Gaming and itch.io. Stay signed in in your browser.",
+  "author": "vivekmishra26",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vivekmishra26/lootclaimer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/vivekmishra26/lootclaimer/issues"
+  },
+  "homepage": "https://github.com/vivekmishra26/lootclaimer#readme",
+  "keywords": [
+    "browser-extension",
+    "chrome-extension",
+    "firefox-extension",
+    "free-games",
+    "epic-games",
+    "steam",
+    "gog",
+    "indiegala",
+    "prime-gaming",
+    "itch-io",
+    "wxt",
+    "react",
+    "typescript"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
   "private": true,
   "version": "1.1.0",
   "type": "module",

@@ -41,4 +41,4 @@ This builds the Chrome extension, loads it in Chromium with a demo state seeded 
 - `docs/screens/popup-activity.png`
 - `docs/screens/popup-games-dark.png`
 
-Review the images before uploading. They contain only demo game titles, not real account data. For wider 1280 x 800 store screenshots, capture the popup on a 1280 x 800 page with the same seeded state, or compose several popup captures side by side on the brand navy background. Do not add fake store logos, ratings, download counts or "verified" badges.
+Review the images before uploading. They contain only demo game titles, not real account data. For wider 1280 x 800 store screenshots, capture the popup on a 1280 x 800 page with the same seeded state, or compose several popup captures side by side on the brand navy background. Do not add fake store logos, ratings, download counts or verification badges.

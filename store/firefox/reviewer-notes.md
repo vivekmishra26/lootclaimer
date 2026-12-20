@@ -46,7 +46,7 @@ Signed-out behavior:
 What needs a login:
 
 - Claiming on every store requires a signed-in session in the same Firefox profile. Epic checkout, Steam free license, GOG giveaway, IndieGala, Prime Gaming and itch.io claims cannot complete without a store login.
-- Listing works signed out for Steam, GOG, IndieGala, itch.io and Epic (public API). Prime Gaming needs a signed-in Prime session for its claims request.
+- Signed-out listing is fixture-tested for Steam, GOG, IndieGala, itch.io and Epic (public API). Prime Gaming needs a signed-in Prime session for its claims request. Signed-in claiming is still pending for every store.
 
 ## Safety checks a reviewer can confirm in the code
 

@@ -8,7 +8,6 @@ All notable changes to LootClaimer are recorded here. The format follows [Keep a
 
 ### Added
 
-- itch.io store adapter: free games listing and "Download or claim" page flow.
 - Brand assets: new logo, icons (16, 32, 48, 96, 128), README banner and social preview.
 - Popup footer with links: GitHub, Report a problem, Star on GitHub, and an optional Buy Me a Coffee link.
 - Settings "About" section with version, license, project links and the disclaimer.
@@ -21,7 +20,7 @@ All notable changes to LootClaimer are recorded here. The format follows [Keep a
 
 ### Changed
 
-- Extension version is now 1.1.0.
+- Extension version is now 1.1.0. The 1.1.0 package adds no permissions, no optional hosts and no content scripts compared with 1.0.0.
 - Manifest gained `homepage_url` (the repository URL). Permissions are unchanged from 1.0.0.
 - Public privacy statement, permissions table, troubleshooting guide, architecture notes and "Adding a store" guide.
 
@@ -36,6 +35,7 @@ All notable changes to LootClaimer are recorded here. The format follows [Keep a
 
 - First release. Auto-claim schedule (hourly, every 6 hours, every 12 hours, once a day, plus a 30-minute grace after install).
 - Stores: Epic Games Store, Steam, GOG, IndieGala, Prime Gaming (Amazon Luna) with pending-redemption list, and itch.io.
+- itch.io store adapter: free games listing and "Download or claim" page flow.
 - Popup with Games, Settings and Activity tabs, store filter chips, skip rules (mature content, Steam review threshold), list-only mode, notifications, health panel and scrubbed problem report.
 - Minimal permissions: only the Steam store host and the Epic promotions API host are install-time; every other host is optional and requested when its store is turned on.
 - Tests: unit and component tests, live signed-out canary, manifest guard and permission snapshot.

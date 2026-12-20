@@ -24,7 +24,7 @@ describe('release notes extractor', () => {
     expect(b.status).toBe(0);
     expect(a.stdout).toBe(b.stdout);
     expect(a.stdout).toContain('### Added');
-    expect(a.stdout).toContain('itch.io store adapter');
+    expect(a.stdout).toContain('Brand assets');
     expect(a.stdout).not.toContain('## [1.0.0]');
     expect(a.stdout).not.toContain('## [Unreleased]');
   });
@@ -33,6 +33,7 @@ describe('release notes extractor', () => {
     const r = run(['v1.0.0']);
     expect(r.status).toBe(0);
     expect(r.stdout).toContain('First release');
+    expect(r.stdout).toContain('itch.io');
     expect(r.stdout).not.toContain('## [1.1.0]');
   });
 

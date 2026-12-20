@@ -14,7 +14,7 @@ Status values used here:
 | GOG | Giveaway section of the GOG home store state, tested against a live capture from 2026-12-20 | Giveaway claim from the gog.com page | Awaiting signed-in verification | Fixture-tested; signed-in claim not yet run |
 | IndieGala | Freebies listing page, tested against a live capture from 2026-12-20 | Add-to-library request from the product page | Awaiting signed-in verification | Fixture-tested; signed-in claim not yet run |
 | Prime Gaming (Amazon Luna) | Luna claims GraphQL query written from the documented shape | Claims page, then code reveal and auto-redeem on GOG, Microsoft Store or Legacy Games | Awaiting signed-in verification | Query shape itself is unconfirmed (see MANUAL_QA); listing not yet run against a signed-in Luna response |
-| itch.io | Free games page, tested against a live capture from 2026-12-20 | "Download or claim" on the game page | Awaiting signed-in verification | Added in v1.1.0; signed-in claim not yet run |
+| itch.io | Free games page, tested against a live capture from 2026-12-20 | "Download or claim" on the game page | Awaiting signed-in verification | Shipped in v1.0.0; signed-in claim not yet run |
 
 ## What is tested in CI
 
@@ -25,4 +25,4 @@ Status values used here:
 ## What is not tested in CI
 
 - Signed-in claiming on any store.
-- Popup rendering in a real browser (this build environment has no browser system libraries). Run `npm run screenshots` locally to capture the popup.
+- Popup rendering in a real browser (this build environment has no browser system libraries). A headless DOM render test covers the four main popup states, but a human visual check is still pending. Run `npm run screenshots` locally to capture the popup.

@@ -11,7 +11,7 @@ Package: use `lootclaimer-1.1.0-chrome.zip` (Chromium MV3 build).
 
 LootClaimer checks the stores you choose for games that are free to keep right now, and claims them into your own signed-in accounts.
 
-- Works with Epic Games Store, Steam, GOG, IndieGala, Prime Gaming (Amazon Luna) and itch.io.
+- Supports Epic Games Store, Steam, GOG, IndieGala, Prime Gaming (Amazon Luna) and itch.io. Listing and claim flows are fixture-tested; signed-in verification is still pending.
 - Automatic checks every hour, every 6 hours, every 12 hours or once a day at your preferred hour.
 - List-only mode, skip rules for mature content and Steam review scores, optional notifications.
 - Clear states for every card, a Codes to redeem list for Prime Gaming codes, a Health panel with a scrubbed problem report and a local activity log.
