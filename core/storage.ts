@@ -1,8 +1,9 @@
 import { browser } from 'wxt/browser';
 import type { AccessGroupId, FreeGame, PlatformId } from './types.ts';
 import type { Frequency } from './constants.ts';
+import { DEFAULT_SUPPORT_PROMPT, type SupportPromptState } from './supportPrompt.ts';
 
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 
 export type HealthStatus = 'ok' | 'changed' | 'network' | 'refused' | 'auth' | 'unknown';
 export type RedemptionStore = 'gog' | 'microsoft' | 'legacyGames' | 'epic' | 'amazon' | 'other';
@@ -107,6 +108,7 @@ export interface StorageSchema {
   lastPrimeFallback: number | null;
   gracePending: boolean;
   welcomeDismissed: boolean;
+  supportPrompt: SupportPromptState;
 }
 
 export function createDefaults(now = Date.now()): StorageSchema {
@@ -133,6 +135,7 @@ export function createDefaults(now = Date.now()): StorageSchema {
     lastPrimeFallback: null,
     gracePending: false,
     welcomeDismissed: false,
+    supportPrompt: structuredCloneSafe(DEFAULT_SUPPORT_PROMPT),
   };
 }
 
@@ -176,6 +179,12 @@ export function migrateState(raw: Record<string, unknown>, now = Date.now()): St
       merged.claimed = fixed;
     }
   }
+
+  // v1 -> v2: the optional support prompt gained local state. Defaults are merged in.
+  merged.supportPrompt = {
+    ...DEFAULT_SUPPORT_PROMPT,
+    ...((raw.supportPrompt ?? {}) as Partial<SupportPromptState>),
+  };
 
   merged.schemaVersion = SCHEMA_VERSION;
   return merged as unknown as StorageSchema;

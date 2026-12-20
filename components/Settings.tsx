@@ -2,6 +2,10 @@ import type { StoreAdapter } from '@/core/adapter';
 import { FREQUENCIES, type Frequency } from '@/core/constants';
 import type { Settings as SettingsType, StorageSchema } from '@/core/storage';
 import type { PlatformId } from '@/core/types';
+import { PRODUCT_NAME } from '@/config/brand';
+import { CHANGELOG_URL, ISSUES_URL, PRIVACY_URL, RELEASES_URL, REPO_URL } from '@/config/links';
+import { manifestVersion } from '@/core/version';
+import { t } from '@/core/i18n';
 
 interface SettingsProps {
   adapters: StoreAdapter[];
@@ -207,6 +211,27 @@ export function Settings({
             aria-label="Steam review score threshold"
           />
         </label>
+      </div>
+
+      <div className="setting-group about">
+        <h2 className="section-title">{t('aboutTitle', 'About')}</h2>
+        <p className="about-line">
+          <strong>{PRODUCT_NAME}</strong> <span className="about-version">v{manifestVersion()}</span>
+          <span className="about-license">MIT License</span>
+        </p>
+        <nav className="about-links" aria-label="Project links">
+          <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className="link">Source code</a>
+          <a href={ISSUES_URL} target="_blank" rel="noopener noreferrer" className="link">Issues</a>
+          <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer" className="link">Releases</a>
+          <a href={PRIVACY_URL} target="_blank" rel="noopener noreferrer" className="link">Privacy policy</a>
+          <a href={CHANGELOG_URL} target="_blank" rel="noopener noreferrer" className="link">Changelog</a>
+        </nav>
+        <p className="about-disclaimer">
+          {t(
+            'disclaimer',
+            'LootClaimer is unofficial and not affiliated with any store. Automated claiming may be restricted by store terms. No data leaves your browser.',
+          )}
+        </p>
       </div>
     </section>
   );

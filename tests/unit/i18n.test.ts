@@ -18,7 +18,7 @@ describe('i18n catalog parity', () => {
 
   it('English catalog exists and covers the manifest keys', () => {
     expect(locales).toContain('en');
-    expect(Object.keys(en).sort()).toEqual(['extDescription', 'extName']);
+    expect(Object.keys(en)).toEqual(expect.arrayContaining(['extDescription', 'extName', 'supportPromptTitle', 'supportPromptBody', 'supportBuyCoffee', 'supportMaybeLater', 'supportDontShowAgain']));
     expect(en.extName!.message.length).toBeLessThanOrEqual(45);
     expect(en.extDescription!.message.length).toBeLessThanOrEqual(132);
   });

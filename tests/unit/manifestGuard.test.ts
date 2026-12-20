@@ -3,6 +3,7 @@ import config from '@/wxt.config';
 import { CORE_HOST_PERMISSIONS, OPTIONAL_HOST_ORIGINS, RUNTIME_CONTENT_SCRIPT_MATCHES } from '@/core/accessGroups';
 import { withOptionalHostAccess } from '@/core/manifest';
 import { ADAPTERS } from '@/core/registry';
+import { REPO_URL } from '@/config/links';
 
 const manifest = (config as unknown as { manifest: Record<string, unknown> }).manifest;
 
@@ -18,10 +19,16 @@ describe('manifest guard', () => {
     expect(manifest.optional_permissions).toEqual(['notifications']);
   });
 
-  it('declares the expected core permissions', () => {
-    expect(manifest.permissions).toEqual(
-      expect.arrayContaining(['storage', 'tabs', 'scripting', 'alarms']),
-    );
+  it('declares the exact 1.0.0 core permissions (no additions in 1.1.0)', () => {
+    expect(manifest.permissions).toEqual(['storage', 'tabs', 'scripting', 'alarms', 'declarativeNetRequestWithHostAccess']);
+  });
+
+  it('sets homepage_url to the repository and keeps install-time hosts unchanged', () => {
+    expect(manifest.homepage_url).toBe(REPO_URL);
+    expect(manifest.host_permissions).toEqual([
+      'https://store.steampowered.com/*',
+      'https://store-site-backend-static-ipv4.ak.epicgames.com/*',
+    ]);
   });
 
   it('has a fixed gecko id and reports no data collection', () => {

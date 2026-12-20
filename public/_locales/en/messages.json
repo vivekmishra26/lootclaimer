@@ -6,5 +6,49 @@
   "extDescription": {
     "message": "Automatically claim free games from Epic, Steam, GOG, IndieGala, Prime Gaming and itch.io. Just stay signed in.",
     "description": "Extension description shown in the browser and stores."
+  },
+  "supportPromptTitle": {
+    "message": "LootClaimer saved you some games",
+    "description": "Title of the optional support card."
+  },
+  "supportPromptBody": {
+    "message": "It is free and stays free. If you like it, you can buy me a coffee.",
+    "description": "Body of the optional support card."
+  },
+  "supportBuyCoffee": {
+    "message": "Buy me a coffee",
+    "description": "Support prompt primary button."
+  },
+  "supportMaybeLater": {
+    "message": "Maybe later",
+    "description": "Support prompt snooze button."
+  },
+  "supportDontShowAgain": {
+    "message": "Don't show again",
+    "description": "Support prompt permanent dismiss button."
+  },
+  "footerSupport": {
+    "message": "Support on Buy Me a Coffee",
+    "description": "Footer donation link label."
+  },
+  "footerGitHub": {
+    "message": "GitHub",
+    "description": "Footer GitHub link label."
+  },
+  "footerReportProblem": {
+    "message": "Report a problem",
+    "description": "Footer issue link label."
+  },
+  "footerStarGitHub": {
+    "message": "Star on GitHub",
+    "description": "Footer star link label."
+  },
+  "aboutTitle": {
+    "message": "About",
+    "description": "About section heading."
+  },
+  "disclaimer": {
+    "message": "LootClaimer is unofficial and not affiliated with any store. Automated claiming may be restricted by store terms. No data leaves your browser.",
+    "description": "Short disclaimer shown in the About section."
   }
 }

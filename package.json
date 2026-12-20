@@ -2,7 +2,7 @@
   "name": "lootclaimer",
   "description": "Automatically claim free games from Epic Games Store, Steam, GOG, IndieGala, Prime Gaming and itch.io. Stay signed in in your browser.",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
   "license": "MIT",
   "scripts": {

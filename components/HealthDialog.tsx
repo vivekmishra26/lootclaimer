@@ -2,6 +2,8 @@ import { useState } from 'react';
 import type { StoreAdapter } from '@/core/adapter';
 import type { HealthRecord, StorageSchema } from '@/core/storage';
 import type { PlatformId } from '@/core/types';
+import { buildProblemIssueUrl } from '@/config/links';
+import { t } from '@/core/i18n';
 import { Icon } from './Icon.tsx';
 
 interface HealthDialogProps {
@@ -12,6 +14,8 @@ interface HealthDialogProps {
   onClose: () => void;
   onRetry: (platform: PlatformId) => void;
   onCopyReport: () => Promise<void> | void;
+  /** Already-scrubbed diagnostics text. */
+  report: string;
 }
 
 function statusLabel(record: HealthRecord | undefined): string {
@@ -40,6 +44,7 @@ export function HealthDialog({
   onClose,
   onRetry,
   onCopyReport,
+  report,
 }: HealthDialogProps) {
   const [copied, setCopied] = useState(false);
 
@@ -95,6 +100,15 @@ export function HealthDialog({
           <button type="button" className="btn btn-primary" onClick={copy}>
             <Icon name="copy" /> {copied ? 'Copied' : 'Copy problem report'}
           </button>
+          <a
+            className="btn"
+            href={buildProblemIssueUrl(report)}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Report a problem on GitHub"
+          >
+            <Icon name="external" /> {t('footerReportProblem', 'Report a problem')}
+          </a>
         </footer>
       </div>
     </div>

@@ -26,6 +26,9 @@ import { ActivityLog } from '@/components/ActivityLog.tsx';
 import { PendingRedemptions } from '@/components/PendingRedemptions.tsx';
 import { WelcomeCard } from '@/components/WelcomeCard.tsx';
 import { Icon } from '@/components/Icon.tsx';
+import { Footer } from '@/components/Footer.tsx';
+import { SupportPrompt } from '@/components/SupportPrompt.tsx';
+import type { SupportPromptState } from '@/core/supportPrompt';
 
 type TabId = 'games' | 'settings' | 'activity';
 
@@ -44,6 +47,8 @@ export default function App() {
   const [activityLog, setActivityLog] = useStorageValue('activityLog', defaults.activityLog);
   const [pendingRedemptions, setPendingRedemptions] = useStorageValue('pendingRedemptions', defaults.pendingRedemptions);
   const [welcomeDismissed, setWelcomeDismissed] = useStorageValue('welcomeDismissed', defaults.welcomeDismissed);
+  const [totalClaimed] = useStorageValue('totalClaimed', defaults.totalClaimed);
+  const [supportPrompt, setSupportPromptState] = useStorageValue('supportPrompt', defaults.supportPrompt);
 
   const [tab, setTab] = useState<TabId>('games');
   const [healthOpen, setHealthOpen] = useState(false);
@@ -64,6 +69,8 @@ export default function App() {
       activityLog,
       pendingRedemptions,
       welcomeDismissed,
+      totalClaimed,
+      supportPrompt,
     }),
     [
       defaults,
@@ -80,6 +87,8 @@ export default function App() {
       activityLog,
       pendingRedemptions,
       welcomeDismissed,
+      totalClaimed,
+      supportPrompt,
     ],
   );
 
@@ -152,12 +161,18 @@ export default function App() {
     void sendMessage({ target: 'background', action: 'retryStore', data: { platform } });
   }, []);
 
+  const reportText = useMemo(
+    () =>
+      buildProblemReport({
+        state,
+        now: Date.now(),
+        userAgent: typeof navigator !== 'undefined' ? navigator.userAgent : undefined,
+      }),
+    [state],
+  );
+
   const copyReport = useCallback(async () => {
-    const text = buildProblemReport({
-      state,
-      now: Date.now(),
-      userAgent: typeof navigator !== 'undefined' ? navigator.userAgent : undefined,
-    });
+    const text = reportText;
     try {
       await navigator.clipboard.writeText(text);
     } catch {
@@ -167,7 +182,15 @@ export default function App() {
         { at: Date.now(), level: 'info', message: 'Problem report could not reach the clipboard.' },
       ]);
     }
-  }, [state]);
+  }, [reportText]);
+
+  const updateSupportPrompt = useCallback(
+    (next: SupportPromptState) => {
+      setSupportPromptState(next);
+      void setValue('supportPrompt', next);
+    },
+    [setSupportPromptState],
+  );
 
   const dismissWelcome = useCallback(() => {
     setWelcomeDismissed(true);
@@ -254,6 +277,8 @@ export default function App() {
 
       {showWelcome ? <WelcomeCard onDismiss={dismissWelcome} /> : null}
 
+      <SupportPrompt totalClaimed={totalClaimed} prompt={supportPrompt} onUpdate={updateSupportPrompt} />
+
       <nav className="tabs" role="tablist" aria-label="Sections">
         {(
           [
@@ -307,8 +332,11 @@ export default function App() {
           onClose={() => setHealthOpen(false)}
           onRetry={retryStore}
           onCopyReport={copyReport}
+          report={reportText}
         />
       ) : null}
+
+      <Footer />
     </div>
   );
 }

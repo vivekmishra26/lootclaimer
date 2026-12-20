@@ -60,6 +60,38 @@ describe('storage wrapper', () => {
     expect((await readAll()).somethingElse).toBe(42);
   });
 
+  it('migrates a 1.0.0 (schema 1) state to schema 2 and keeps every field', () => {
+    const v1 = {
+      schemaVersion: 1,
+      totalClaimed: 6,
+      welcomeDismissed: true,
+      settings: { claimHour: 8, frequency: 'hourly' },
+      claimed: { steam: { abc: 123 } },
+      enabled: { steam: true },
+      activityLog: [{ at: 1, level: 'info', message: 'old entry' }],
+    };
+    const migrated = migrateState(v1, 9000);
+    expect(migrated.schemaVersion).toBe(SCHEMA_VERSION);
+    expect(SCHEMA_VERSION).toBe(2);
+    expect(migrated.supportPrompt).toEqual({ snoozedUntil: null, dismissed: false, lastShownAt: null });
+    expect(migrated.totalClaimed).toBe(6);
+    expect(migrated.welcomeDismissed).toBe(true);
+    expect(migrated.settings.claimHour).toBe(8);
+    expect(migrated.settings.frequency).toBe('hourly');
+    expect(migrated.settings.skipMature).toBe(false);
+    expect(migrated.claimed.steam).toEqual({ abc: 123 });
+    expect(migrated.enabled.steam).toBe(true);
+    expect(migrated.activityLog[0]!.message).toBe('old entry');
+  });
+
+  it('keeps existing support prompt state during migration', () => {
+    const migrated = migrateState(
+      { schemaVersion: 1, supportPrompt: { dismissed: true, snoozedUntil: 42, lastShownAt: 10 } },
+      9000,
+    );
+    expect(migrated.supportPrompt).toEqual({ dismissed: true, snoozedUntil: 42, lastShownAt: 10 });
+  });
+
   it('createDefaults returns independent copies', () => {
     const a = createDefaults();
     const b = createDefaults();

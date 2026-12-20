@@ -1,6 +1,7 @@
 import { defineConfig } from 'wxt';
 import { CORE_HOST_PERMISSIONS } from './core/accessGroups.ts';
 import { withOptionalHostAccess } from './core/manifest.ts';
+import { REPO_URL } from './config/links.ts';
 
 const GECKO_SETTINGS = {
   id: '{7c8a6e21-3d1f-4b60-9b2e-5f0d4c8a1e77}',
@@ -21,6 +22,7 @@ export default defineConfig({
     default_locale: 'en',
     name: '__MSG_extName__',
     description: '__MSG_extDescription__',
+    homepage_url: REPO_URL,
     permissions: ['storage', 'tabs', 'scripting', 'alarms', 'declarativeNetRequestWithHostAccess'],
     optional_permissions: ['notifications'],
     host_permissions: [...CORE_HOST_PERMISSIONS],
