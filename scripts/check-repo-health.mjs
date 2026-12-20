@@ -22,6 +22,8 @@ const REQUIRED = [
   'docs/ARCHITECTURE.md', 'docs/ADDING_A_STORE.md', 'docs/PERMISSIONS.md', 'docs/TROUBLESHOOTING.md',
   'docs/STATUS.md', 'docs/MANUAL_QA.md', 'docs/MAINTAINER_TODO.md', 'docs/DECISIONS.md', 'docs/BUILDING.md',
   'site/index.html', 'site/style.css', 'site/stores.json',
+  'store/chrome/listing.md', 'store/firefox/listing.md', 'store/firefox/reviewer-notes.md', 'store/edge/listing.md',
+  'store/assets/CHECKLIST.md', 'store/SUBMISSION_STEPS.md',
 ];
 const CONFIG_FILES = new Set(['.editorconfig', '.nvmrc', '.gitattributes', '.gitignore', 'site/stores.json']);
 const STATE_ONLY = new Set(['docs/STATUS.md', 'docs/MANUAL_QA.md', 'docs/MAINTAINER_TODO.md', 'docs/DECISIONS.md']);
@@ -97,7 +99,8 @@ const EXTRA_ALLOWED_HOSTS = new Set([
   'img.shields.io', 'shields.io', 'www.contributor-covenant.org', 'contributor-covenant.org',
   'keepachangelog.com', 'semver.org', 'opensource.org', 'www.w3.org', 'www.apache.org',
   'developer.chrome.com', 'developer.mozilla.org', 'docs.github.com', 'github.com', 'buymeacoffee.com',
-  'vivekmishra26.github.io', 'raw.githubusercontent.com',
+  'vivekmishra26.github.io', 'raw.githubusercontent.com', 'addons.mozilla.org', 'chromewebstore.google.com',
+  'partner.microsoft.com', 'developer.chrome.com',
 ]);
 const urlFiles = scannable.filter((rel) => /\.(md|yml|yaml|html|json)$/.test(rel));
 const seenUrls = new Set();

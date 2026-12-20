@@ -1,6 +1,7 @@
 # Phase R6 report: Release engineering
 
 ## What was built
+
 - `scripts/release.mjs` (`npm run release`): refuses a dirty git tree; runs compile, tests and both builds; copies `LICENSE` into both built folders; removes older `lootclaimer-*.zip` and `SHA256SUMS.txt`; writes `-chrome.zip`, `-firefox.zip` and `-sources.zip` (from `git archive` of `HEAD`); writes `SHA256SUMS.txt`; prints sizes and hashes.
 - `scripts/verify-release.mjs`: unpacks each package to a temp dir and asserts version, icons, LICENSE, no source maps, no test or fixture files, size under 2 MB, sources content and checksums.
 - `scripts/bump-version.mjs` (`npm run bump-version <patch|minor|major>`): refuses a dirty tree; updates `package.json`, `config/brand.ts` and inserts a CHANGELOG skeleton.
@@ -9,6 +10,7 @@
 - `.github/workflows/release.yml`: on tag `v*`, runs `npm run release`, extracts notes, attests provenance (`actions/attest-build-provenance`), creates the GitHub Release with the three zips and `SHA256SUMS.txt`.
 
 ## Gate output (real)
+
 ```text
 $ npm run release            (clean tree, exit 0)
 [release] packages:
@@ -28,9 +30,11 @@ lootclaimer-1.1.0-firefox.zip: OK
 lootclaimer-1.1.0-sources.zip: OK
 $ npx vitest run tests/unit/releaseNotes.test.ts -> Tests 5 passed (5)
 ```
+
 Workflow YAML files are parsed by `scripts/check-repo-health.mjs` (js-yaml), all valid. Local annotated tag `v1.1.0` created; not pushed.
 
 ## Self-Diff
+
 | Requirement in this prompt | Done? | Evidence | Action taken |
 |---|---|---|---|
 | `scripts/release.mjs` clean-tree check, gates, three zips, checksums, sizes, remove old zips | Yes | output above | - |
