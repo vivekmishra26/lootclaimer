@@ -52,6 +52,8 @@ export interface RunSummary {
 }
 
 export interface Settings {
+  /** Master switch for automatic runs. Manual "Claim now" still works when off. */
+  autoClaim: boolean;
   frequency: Frequency;
   claimHour: number;
   listOnly: boolean;
@@ -67,6 +69,7 @@ export interface Settings {
 }
 
 export const DEFAULT_SETTINGS: Settings = {
+  autoClaim: true,
   frequency: '6h',
   claimHour: 10,
   listOnly: false,
@@ -103,6 +106,7 @@ export interface StorageSchema {
   runState: RunState;
   lastPrimeFallback: number | null;
   gracePending: boolean;
+  welcomeDismissed: boolean;
 }
 
 export function createDefaults(now = Date.now()): StorageSchema {
@@ -128,6 +132,7 @@ export function createDefaults(now = Date.now()): StorageSchema {
     runState: { running: false, startedAt: null, current: null, message: null },
     lastPrimeFallback: null,
     gracePending: false,
+    welcomeDismissed: false,
   };
 }
 

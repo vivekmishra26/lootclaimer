@@ -1,11 +1,12 @@
 import type { StoreAdapter } from './adapter.ts';
 import type { PlatformId } from './types.ts';
+import { epicAdapter } from '@/adapters/epic/index.ts';
 
 /**
  * The ONLY place adapters are listed. Order = display order and run order.
- * Phase 1 has no adapters yet; later phases add one line each.
+ * Adding a store = one adapter folder + one line here.
  */
-export const ADAPTERS: StoreAdapter[] = [];
+export const ADAPTERS: StoreAdapter[] = [epicAdapter];
 
 export function getAdapter(id: PlatformId): StoreAdapter | undefined {
   return ADAPTERS.find((a) => a.id === id);

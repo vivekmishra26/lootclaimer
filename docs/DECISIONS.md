@@ -7,3 +7,7 @@ One line per decision: decision, reason.
 - Adapters live in `adapters/<store>/`; thin WXT content-script entrypoints live in `entrypoints/<store>.content.ts` because WXT discovers entrypoints there.
 - All stores start disabled; the user enables each store and grants its optional host access. Reason: least surprise and no install-time host sprawl.
 - `docs/DECISIONS.md` entries for later phases are appended as they are made.
+- Playwright smoke test cannot run in this VM (missing Chromium system libraries, no root). Marked MANUAL_VERIFY_NEEDED; scripts are in `tests/smoke/`.
+- Epic slug resolution adds `urlSlug` as a last fallback because the live API returns `productSlug: "[]"` for the mystery offer.
+- Epic mobile giveaways and 100% off sales extras are stored as settings only; they need signed-in store search and could not be verified live here.
+- Steam free-license POST runs from the content script's isolated world. It is the same page origin with the same session cookies; injecting an inline MAIN-world script would be blocked by the store CSP.

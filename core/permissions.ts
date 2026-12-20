@@ -38,19 +38,19 @@ export async function setStoreEnabled(
   on: boolean,
   request: (origins: readonly string[]) => Promise<boolean> = requestOrigins,
 ): Promise<boolean> {
-  const enabled = { ...(await getValue('enabled')) };
   if (on) {
+    // Ask first, while the click still counts as a user gesture.
     const granted = adapter.accessGroup === null
       ? true
       : await request(ACCESS_GROUP_ORIGINS[adapter.accessGroup]);
     if (!granted) return false;
-    enabled[adapter.id] = true;
+    const enabled = { ...(await getValue('enabled')), [adapter.id]: true };
     await setValue('enabled', enabled);
     await syncRuntimeContentScripts();
     return true;
   }
-  enabled[adapter.id] = false;
-  await setValue('enabled', enabled);
+  const disabled = { ...(await getValue('enabled')), [adapter.id]: false };
+  await setValue('enabled', disabled);
   await syncRuntimeContentScripts();
   return false;
 }

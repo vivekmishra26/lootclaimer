@@ -61,7 +61,7 @@ export interface AdapterCtx {
 }
 
 export interface ContentCtx {
-  now: number;
+  now: () => number;
   /** The game the background asked this tab to claim, if any. */
   game?: FreeGame;
   bringToFront: () => Promise<void>;
