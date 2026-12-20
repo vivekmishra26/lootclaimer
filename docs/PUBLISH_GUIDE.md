@@ -95,3 +95,22 @@ gh release create v1.1.0 dist/lootclaimer-1.1.0-chrome.zip dist/lootclaimer-1.1.
 - Run the `live canary` workflow once with **Run workflow** to confirm it works from GitHub's runners.
 - Check that the README badges resolve (checks, license, latest release).
 - Add the live store listing URLs to `site/stores.json` after the stores approve the extension (see `store/SUBMISSION_STEPS.md`).
+
+## 7. Commit identity before you push
+
+The commits in this workspace use the placeholder identity `Freebuff <buffly@freebuff.local>` (two early commits use `Freebuff <cloud@freebuff.local>`). Before you push, set the identity you want in public history:
+
+```bash
+git config user.name  "Your Name"
+git config user.email "123456+vivekmishra26@users.noreply.github.com"
+```
+
+GitHub gives every account a private no-reply address of the form `ID+vivekmishra26@users.noreply.github.com` (find `ID` under GitHub Settings -> Emails). Using it avoids exposing a personal email in the commit log.
+
+The existing commits were made with the placeholder identity. To rewrite all of them to your name and email, run this once, **before** the first push:
+
+```bash
+NEW_NAME="Your Name" NEW_EMAIL="123456+vivekmishra26@users.noreply.github.com" scripts/set-author.sh
+```
+
+The script rewrites every commit from the root, moves the local tag `v1.1.0` to the rewritten commit and prints the result. Never run it after the repository is public and cloned, because it replaces every commit hash.

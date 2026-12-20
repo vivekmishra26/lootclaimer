@@ -4,6 +4,8 @@ dist/
 .wxt/
 coverage/
 *.log
+.env
+.env.*
 .DS_Store
 test-results/
 playwright-report/
