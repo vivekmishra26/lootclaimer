@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="LootClaimer logo">
+  <title>LootClaimer logo</title>
+  <!-- Rounded square: blue tile, gold download arrow into a white gift box -->
+  <rect x="0" y="0" width="128" height="128" rx="28" fill="#2f6df6"/>
+  <!-- Download arrow -->
+  <rect x="57" y="12" width="14" height="22" rx="4" fill="#ffc53d"/>
+  <path d="M46 31 L82 31 L64 52 Z" fill="#ffc53d"/>
+  <!-- Gift box lid -->
+  <rect x="20" y="54" width="88" height="20" rx="7" fill="#ffffff"/>
+  <!-- Gift box body -->
+  <rect x="27" y="78" width="74" height="34" rx="8" fill="#ffffff"/>
+  <!-- Ribbon -->
+  <rect x="57" y="54" width="14" height="58" fill="#ffc53d"/>
+  <!-- Ribbon cut on the body bottom -->
+  <rect x="57" y="104" width="14" height="8" rx="4" fill="#ffc53d"/>
+</svg>

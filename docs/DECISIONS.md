@@ -19,3 +19,5 @@ One line per decision: decision, reason.
 - Prime "no Prime membership" returns an empty list with loginState true and health OK; no tabs open.
 - Steam review scores are fetched on each list run (no daily cache record); free-to-keep lists are short, so this stays polite.
 - The live canary skips stores that answer 401/403/429 or a Cloudflare challenge instead of failing, per Section 8.
+- Second-project layout: the project keeps its existing root folders (`config/`, `components/`, `core/`, `adapters/`) instead of a new `src/` tree. `config/brand.ts` and `config/links.ts` are the single source files the prompt calls `src/config/brand.ts` and `src/config/links.ts`.
+- Brand banner and social preview text is rasterized with the Inter font from dev-only `@expo-google-fonts/inter` (OFL) because this VM has no system fonts. The font is not shipped in the extension.
