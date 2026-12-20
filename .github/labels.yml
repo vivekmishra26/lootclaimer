@@ -1,0 +1,30 @@
+- name: problem-report
+  color: "d93f0b"
+  description: A problem report from the extension health dialog
+- name: store-changed
+  color: "fbca04"
+  description: A store page or API changed and a parser needs an update
+- name: "store:epic"
+  color: "1d76db"
+  description: Epic Games Store adapter
+- name: "store:steam"
+  color: "1d76db"
+  description: Steam adapter
+- name: "store:gog"
+  color: "1d76db"
+  description: GOG adapter
+- name: "store:indiegala"
+  color: "1d76db"
+  description: IndieGala adapter
+- name: "store:prime"
+  color: "1d76db"
+  description: Prime Gaming adapter
+- name: "store:itch"
+  color: "1d76db"
+  description: itch.io adapter
+- name: "good first issue"
+  color: "7057ff"
+  description: Good for a first contribution
+- name: "help wanted"
+  color: "008672"
+  description: Extra help welcome

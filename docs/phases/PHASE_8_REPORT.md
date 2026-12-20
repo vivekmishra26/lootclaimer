@@ -1,6 +1,7 @@
 # Phase 8 report: Quality layer
 
 ## What was built
+
 - Skip rules (`core/skipRules.ts`, mature from Steam descriptors, Steam review score threshold with per-run review lookup), applied in `filterClaimable` and shown as amber reasons in cards.
 - Optional notifications (`core/notify.ts`): permission asked on enable, silent start (current games marked seen), capped seen record (300), title/message builder.
 - Scrubbed problem report (`core/problemReport.ts`): strips emails, URL query/hash, cookies/tokens/password values, Bearer/Basic headers, redeem-style codes, long opaque tokens and long digit ids; pending codes are never included.
@@ -10,7 +11,8 @@
 - i18n parity test `tests/unit/i18n.test.ts`.
 
 ## Commands run (real output tails)
-```
+
+```text
 > npm run compile        -> tsc --noEmit (exit 0)
 > npm test               -> Test Files 18 passed (18) / Tests 214 passed (214)  [after itch too]
 > npm run build          -> Built extension
@@ -26,9 +28,11 @@ $ npm run canary
  Test Files  1 passed (1)
       Tests  6 passed (6)
 ```
+
 Note: stores that answer 403/Cloudflare in this VM are skipped by the canary's `isBlocked` guard; the canary still proves the parsers run and the live endpoints answer.
 
 ## Self-Diff (reference `skipRules.ts`, `steamReviews.ts`, `newGameNotice.ts`, `problemReport.ts`, `canary/stores.canary.ts`, workflows)
+
 | Behavior | Mine | Evidence |
 |---|---|---|
 | mature content skip + Steam review threshold | Yes | `filterClaimable`, `steam.test.ts` helpers, popup test |

@@ -1,0 +1,53 @@
+name: release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Build and package
+        run: npm run release
+      - name: Extract release notes from CHANGELOG.md
+        run: node scripts/extract-release-notes.mjs "${GITHUB_REF_NAME}" > release-notes.md
+      - name: Attest build provenance for the packages
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            dist/lootclaimer-*-chrome.zip
+            dist/lootclaimer-*-firefox.zip
+            dist/lootclaimer-*-sources.zip
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          gh release create "$tag" \
+            dist/lootclaimer-*-chrome.zip \
+            dist/lootclaimer-*-firefox.zip \
+            dist/lootclaimer-*-sources.zip \
+            dist/SHA256SUMS.txt \
+            --title "LootClaimer ${tag#v}" \
+            --notes-file release-notes.md \
+            --verify-tag
+      - name: Upload package checksums as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-packages
+          path: dist/lootclaimer-*

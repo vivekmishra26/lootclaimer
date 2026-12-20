@@ -2,7 +2,7 @@
 
 ## Shape
 
-```
+```text
 entrypoints/
   background.ts            thin wiring: alarms, messages, claim queue, tab lifecycle
   popup/                   React popup (index.html, main.tsx, App.tsx, style.css)
@@ -104,3 +104,36 @@ Parsers are pure functions over strings and are reused by the live canary. Adapt
 - `scripts/permission-diff.mjs`: built manifests vs `release/permissions-snapshot.json`.
 - `scripts/assert-extensible.mjs`: checks the Phase 9 commit stayed inside adapter paths.
 - `tests/smoke/popup-smoke.mjs`: loads the built Chrome extension and screenshots the popup (needs Chromium system libs).
+
+## Diagram
+
+```mermaid
+flowchart LR
+  subgraph Browser["Browser (Chrome MV3 / Firefox MV2)"]
+    Alarm[alarms / browser start] --> BG[Background service worker<br/>entrypoints/background.ts]
+    BG --> Runner[core/runner.ts<br/>runChecks]
+    Runner --> Registry[core/registry.ts<br/>ADAPTERS]
+    Registry --> Adapters[adapters/&lt;store&gt;/list.ts<br/>listing parsers]
+    Runner --> Queue[core/claimQueue.ts<br/>sequential claims]
+    Queue --> Tabs[browser.tabs<br/>background claim tab]
+    Tabs --> Bridge[core/contentBridge.ts]
+    Bridge --> Claim[adapters/&lt;store&gt;/claim.content.ts]
+    Claim --> Tabs
+    Tabs --> Storage[(browser.storage.local<br/>core/storage.ts)]
+    Runner --> Storage
+    Popup[entrypoints/popup/App.tsx<br/>React popup] <-->|typed messages| BG
+    Popup <-->|storage.onChanged| Storage
+    BG --> Notify[core/notify.ts<br/>optional notifications]
+  end
+  Adapters -->|public listing endpoints| Stores[(Store hosts)]
+  Claim -->|own session, store pages| Stores
+```
+
+## Safety rails
+
+- **Never pays.** Epic checkout clicks a confirmation label only when the order total reads exactly free. Any price or unclear total aborts. Other stores never have a paid button in their claim path.
+- **No credentials.** Nothing reads cookies, passwords or tokens. Claims use the existing browser session. The popup only asks for optional host access.
+- **No captcha bypass.** A captcha or security check brings the tab to the front, shows a notice, and waits a bounded time. The user solves it.
+- **No telemetry.** No network call goes anywhere except the enabled store hosts. The problem report is scrubbed locally and only reaches GitHub when the user submits the issue form. `PRIVACY.md` lists every host.
+- **Minimal permissions.** Two install-time store hosts. Every other host is optional and requested when its store is turned on. `manifestGuard`, `permission-diff.mjs` and `diff-manifest.mjs` enforce this.
+- **Bounded work.** Sequential claim queue, Epic one at a time with a 30 to 90 second pause, other stores 3 seconds apart, per-tab timeouts, retry backoff.

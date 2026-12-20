@@ -7,3 +7,8 @@ coverage/
 .DS_Store
 test-results/
 playwright-report/
+*.tsbuildinfo
+*.zip
+.idea/
+.vscode/
+site/stores.local.json

@@ -1,6 +1,7 @@
 # Phase 10 report: Hardening, packaging, docs
 
 ## What was built
+
 - README (install from zip for Chrome and Firefox, usage, permissions table, FAQ, captcha/Cloudflare troubleshooting, disclaimer, MIT license, dev scripts).
 - `docs/ARCHITECTURE.md`, `docs/PRIVACY.md`, `docs/STORE_LISTING.md`, updated `docs/DECISIONS.md`, `docs/MANUAL_QA.md`.
 - Final packages in `dist/`:
@@ -9,7 +10,8 @@
   - `dist/lootclaimer-1.0.0-sources.zip` (506.7 kB)
 
 ## Clean-install verification (real output)
-```
+
+```text
 $ rm -rf node_modules dist .wxt && npm ci
 $ npm run compile            -> tsc --noEmit (exit 0)
 $ npm test                   -> Test Files 18 passed (18) / Tests 214 passed (214)
@@ -45,5 +47,6 @@ $ node scripts/assert-extensible.mjs HEAD -> OK: 10 files changed, all inside al
 | Minimum permissions, optional hosts, manifest guard | Yes | `core/manifest.ts`, `tests/unit/manifestGuard.test.ts`, permission-diff |
 
 ## Known limits at hand-off
+
 - Signed-in claims could not be run in this VM: no store sessions and no Chromium system libraries. Every claim flow is built against live signed-out fixtures and synthetic page fixtures and is listed in `docs/MANUAL_QA.md`.
 - Epic mobile/sales extras and the IndieGala wheel are settings-only (inert). Prime's regional-host permission uses a re-toggle instead of a dedicated button. These are recorded in `docs/DECISIONS.md`.

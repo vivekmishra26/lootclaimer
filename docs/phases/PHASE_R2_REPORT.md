@@ -1,6 +1,7 @@
 # Phase R2 report: Branding and visual assets
 
 ## What was built
+
 - `config/brand.ts`: product name, tagline, version, `BRAND_COLORS`, `LIGHT_TOKENS`, `DARK_TOKENS`. Popup `style.css` now carries the two new tokens (`--accent-2`, `--accent-2-soft`); a test compares every token with `config/brand.ts`.
 - `assets/brand/logo.svg`, `logo-mono.svg`, `wordmark.svg`: original art (gold download arrow into a white gift box on a blue tile). No store logos or brand art.
 - `scripts/build-icons.mjs` (`npm run build:icons`) renders `public/icon/{16,32,48,96,128}.png` with `@resvg/resvg-js`.
@@ -9,7 +10,8 @@
 - `assets/brand/README.md`; `tests/unit/brand.test.ts` (7 tests).
 
 ## Gate output (real)
-```
+
+```text
 $ node scripts/build-icons.mjs
 wrote public/icon/16.png (425 bytes) ... wrote public/icon/128.png (2289 bytes)
 $ node scripts/build-brand-images.mjs
@@ -24,9 +26,11 @@ $ npm run compile -> exit 0
 $ npm test -> Test Files 19 passed (19) / Tests 221 passed (221)
 $ npm run build / build:firefox -> pass; manifest icons: {"16":"icon/16.png","32":"icon/32.png","48":"icon/48.png","96":"icon/96.png","128":"icon/128.png"} in both dist/chrome-mv3 and dist/firefox-mv2
 ```
+
 The rendered `social-preview.png` and `public/icon/128.png` were viewed and look correct (text visible, mark legible).
 
 ## Self-Diff
+
 | Requirement in this prompt | Done? | Evidence | Action taken |
 |---|---|---|---|
 | Brand in `config/brand.ts` (name, tagline, 2 accents, neutrals, light/dark) | Yes | `config/brand.ts`; prompt path mapped, see DECISIONS | - |

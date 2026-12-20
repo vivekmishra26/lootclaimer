@@ -1,6 +1,7 @@
 # Phase R3 report: Extension changes (links, about, support prompt, version)
 
 ## What was built
+
 - `config/links.ts`: author, repo, issues, new issue, releases, BMC and privacy/changelog URLs; `SUPPORT` flag; `buildIssueUrl`, `REPORT_PROBLEM_URL`, `buildProblemIssueUrl` (limit 6000 chars, falls back to a "paste the copied report" body).
 - `scripts/lib/project-facts.mjs`: tooling mirror of the facts.
 - Popup footer on every tab (`components/Footer.tsx`): Support on Buy Me a Coffee (heart icon), GitHub, Report a problem, Star on GitHub, version. All links `target="_blank" rel="noopener noreferrer"`, accessible names. Donation link hidden when `SUPPORT.enabled === false`.
@@ -11,7 +12,8 @@
 - `scripts/diff-manifest.mjs` and baseline `release/manifest-baseline-1.0.0.json`.
 
 ## Gate output (real)
-```
+
+```text
 $ npm run compile -> exit 0
 $ npm test        -> Test Files 22 passed (22) / Tests 249 passed (249)
 $ npm run build / build:firefox -> pass (version 1.1.0, homepage_url set, icons 16/32/48/96/128)
@@ -30,6 +32,7 @@ config/links.ts
 ```
 
 ## Self-Diff
+
 | Requirement in this prompt | Done? | Evidence | Action taken |
 |---|---|---|---|
 | `links.ts` constants + `SUPPORT` + `buildIssueUrl` + `buildProblemIssueUrl` (<= 6000, fallback) | Yes | `config/links.ts`, `tests/unit/links.test.ts` | Uses `config/links.ts` (prompt path mapped; DECISIONS) |

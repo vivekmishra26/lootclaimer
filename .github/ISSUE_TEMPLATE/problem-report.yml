@@ -1,0 +1,70 @@
+name: Problem report
+description: A store check or claim did not work. Use "Copy problem report" in the Health panel first.
+title: "Problem report: "
+labels: ["problem-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The problem report from the extension is already scrubbed: it has no emails, tokens, cookies, URL queries or redeem codes. Please do not add passwords or codes here.
+  - type: dropdown
+    id: store
+    attributes:
+      label: Store
+      options:
+        - Epic Games Store
+        - Steam
+        - GOG
+        - IndieGala
+        - Prime Gaming
+        - itch.io
+        - Redeem target store
+        - Several stores / not store specific
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: Chrome 131 on Windows 11
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Extension version
+      placeholder: 1.1.0 (shown in the popup footer)
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what the card or health panel showed.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Pasted problem report
+      description: From the popup Health panel, press "Copy problem report" and paste it here.
+      render: text
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I was signed in to the store in this browser.
+          required: true
+        - label: No captcha or security check was waiting when the problem happened.
+          required: true
+        - label: I did not paste passwords, tokens or redeem codes.
+          required: true

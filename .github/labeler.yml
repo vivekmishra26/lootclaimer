@@ -1,0 +1,33 @@
+store:epic:
+  - changed-files:
+      - any-glob-to-any-file: adapters/epic/**
+store:steam:
+  - changed-files:
+      - any-glob-to-any-file: adapters/steam/**
+store:gog:
+  - changed-files:
+      - any-glob-to-any-file: adapters/gog/**
+store:indiegala:
+  - changed-files:
+      - any-glob-to-any-file: adapters/indiegala/**
+store:prime:
+  - changed-files:
+      - any-glob-to-any-file: adapters/primegaming/**
+store:itch:
+  - changed-files:
+      - any-glob-to-any-file: adapters/itch/**
+ui:
+  - changed-files:
+      - any-glob-to-any-file:
+          - components/**
+          - entrypoints/popup/**
+docs:
+  - changed-files:
+      - any-glob-to-any-file:
+          - docs/**
+          - "*.md"
+ci:
+  - changed-files:
+      - any-glob-to-any-file:
+          - .github/**
+          - scripts/**

@@ -1,6 +1,7 @@
 # Phase 1 report: Scaffold, tooling, core types
 
 ## What was built
+
 - WXT 0.20 + React 19 + TypeScript strict + Vitest project with scripts: dev, dev:firefox, build, build:firefox, compile, test, zip, zip:firefox, canary.
 - `core/`: `types.ts`, `errors.ts`, `constants.ts`, `storage.ts` (typed schema + `migrateState`/`runMigrations`), `log.ts` (ring buffer), `messaging.ts` (typed message union), `attempts.ts` (retry interval math), `accessGroups.ts`, `manifest.ts`, `runtimeScripts.ts`, `adapter.ts`, `registry.ts`.
 - `config/brand.ts` with `PRODUCT_NAME`.
@@ -9,7 +10,7 @@
 
 ## Commands run (real tails)
 
-```
+```text
 > lootclaimer@1.0.0 compile
 > tsc --noEmit
 (exit 0, no output)
@@ -45,4 +46,5 @@ Generated `dist/chrome-mv3/manifest.json` has `host_permissions` = `["https://st
 | Canary vitest config | Yes | `vitest.canary.config.ts` (suite added in Phase 8) | - |
 
 ## Open risks
+
 - WXT resolved to 0.20.27; Vite 8 ignores `esbuild.legalComments`; harmless.

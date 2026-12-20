@@ -1,6 +1,7 @@
 # Phase R1 report: Baseline audit and honesty fixes
 
 ## Environment
+
 - Project dir: `/workspace/chats/f6d762119e250dcffba3fbd2`
 - Node v24.22.1, npm 11.19.1
 - `git log --oneline -3` at start:
@@ -10,15 +11,17 @@
 - Working tree at start: clean.
 
 ## Baseline gate (real output)
-```
-$ rm -rf node_modules dist .output .wxt && npm ci      -> exit 0
-$ npm run compile                                      -> exit 0
-$ npm test                                             -> Test Files 18 passed (18) / Tests 214 passed (214)
-$ npm run build                                        -> exit 0
-$ npm run build:firefox                                -> exit 0
+
+```text
+rm -rf node_modules dist .output .wxt && npm ci      -> exit 0
+npm run compile                                      -> exit 0
+npm test                                             -> Test Files 18 passed (18) / Tests 214 passed (214)
+npm run build                                        -> exit 0
+npm run build:firefox                                -> exit 0
 ```
 
 ## Popup render check
+
 | Step | Tried | Result |
 |---|---|---|
 | a. `node tests/smoke/popup-smoke.mjs docs/screens/popup-phase3.png` | Yes | Failed: Chromium cannot start (`error while loading shared libraries: libglib-2.0.so.0`) |
@@ -30,16 +33,18 @@ $ npm run build:firefox                                -> exit 0
 No screenshot was produced here. `docs/screens/` stays empty until the maintainer runs `npm run screenshots`. Nothing was fabricated.
 
 ## Deliverables
+
 - `docs/STATUS.md`: truth table per store with only "Fixture-tested" and "Awaiting signed-in verification".
 - `docs/MAINTAINER_TODO.md`: prioritized checklist.
 - `scripts/screenshots.mjs` + `npm run screenshots`.
 
 ## Self-Diff
+
 | Requirement in this prompt | Done? | Evidence | Action taken |
 |---|---|---|---|
 | Record git log, status, Node version | Yes | above | - |
 | Clean install + baseline gates | Yes | above, 214 tests | - |
-| Try popup render in order a-d, log which worked | Yes | table above | Added `npm run screenshots` and TODO item |
+| Try popup render in order a-d, log which worked | Yes | table above | Added `npm run screenshots` and a checklist item |
 | Create `docs/STATUS.md` | Yes | `docs/STATUS.md` | - |
 | `STATUS.md` zero uses of "verified" except legend | Yes | grep check below | Avoided the word; legend uses "verification" |
 | Create `docs/MAINTAINER_TODO.md` | Yes | `docs/MAINTAINER_TODO.md` | - |

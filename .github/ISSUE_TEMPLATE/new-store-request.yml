@@ -1,0 +1,43 @@
+name: New store request
+description: Ask for support for another store that gives away games free to keep.
+title: "New store: "
+labels: ["enhancement", "help wanted"]
+body:
+  - type: input
+    id: store-url
+    attributes:
+      label: Store URL
+      placeholder: The URL of the store free games page
+    validations:
+      required: true
+  - type: input
+    id: free-offers
+    attributes:
+      label: Where free offers appear
+      description: The page or public API that lists the current free games.
+    validations:
+      required: true
+  - type: dropdown
+    id: free-to-keep
+    attributes:
+      label: Are the games free to keep permanently?
+      options:
+        - "Yes, free to keep"
+        - "No, free to play for a limited time"
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: login-type
+    attributes:
+      label: Login type
+      description: Store account, platform account (for example Steam or Epic login), email only, none.
+    validations:
+      required: true
+  - type: textarea
+    id: safety
+    attributes:
+      label: Why is it safe and allowed to automate
+      description: Does the store allow signed-in claiming in a browser tab? Does it need a payment step, captcha or third-party login?
+    validations:
+      required: true

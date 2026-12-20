@@ -4,21 +4,32 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   checks:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version-file: .nvmrc
           cache: npm
       - run: npm ci
       - run: npm run compile
       - run: npm test
       - run: npm run build
       - run: npm run build:firefox
+      - name: Manifest diff (only version, homepage_url and icons may differ from 1.0.0)
+        run: node scripts/diff-manifest.mjs
       - name: Permission diff (must match the reviewed snapshot)
         run: node scripts/permission-diff.mjs dist/chrome-mv3/manifest.json dist/firefox-mv2/manifest.json release/permissions-snapshot.json
+      - name: Repository health
+        run: node scripts/check-repo-health.mjs
+      - name: Extensibility check
+        run: node scripts/assert-extensible.mjs
       - name: Store-parser canary (best effort, signed out)
         run: npm run canary

@@ -1,0 +1,40 @@
+name: Store page changed
+description: The canary or a store check reports "Store page changed".
+title: "Store changed: "
+labels: ["store-changed"]
+body:
+  - type: dropdown
+    id: store
+    attributes:
+      label: Store
+      options:
+        - Epic Games Store
+        - Steam
+        - GOG
+        - IndieGala
+        - Prime Gaming
+        - itch.io
+    validations:
+      required: true
+  - type: textarea
+    id: message
+    attributes:
+      label: Health message
+      description: The exact text shown in the popup Health panel or the canary log.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Date first seen
+      placeholder: 2026-12-20
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Fixture or canary run link, and anything that changed on the store page.
+    validations:
+      required: false
