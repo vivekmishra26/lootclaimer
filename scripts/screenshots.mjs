@@ -73,7 +73,7 @@ const seed = {
     { at: NOW - 800_000, level: 'warn', platform: 'itch', message: 'Sign in to itch.io' },
   ],
   welcomeDismissed: true,
-  installedVersion: '1.1.0',
+  installedVersion: '1.1.1',
 };
 
 const userDataDir = mkdtempSync(join(tmpdir(), 'lootclaimer-shots-'));

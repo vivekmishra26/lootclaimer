@@ -33,7 +33,7 @@ body:
     id: version
     attributes:
       label: Extension version
-      placeholder: 1.1.0 (shown in the popup footer)
+      placeholder: 1.1.1 (shown in the popup footer)
     validations:
       required: true
   - type: textarea

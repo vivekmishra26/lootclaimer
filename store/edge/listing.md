@@ -5,7 +5,7 @@ Summary: Claim free games from Epic, Steam, GOG, IndieGala, Prime Gaming and itc
 Category: Productivity
 Language: English
 Privacy policy URL: <https://github.com/vivekmishra26/lootclaimer/blob/main/PRIVACY.md>
-Package: use `lootclaimer-1.1.0-chrome.zip` (Chromium MV3 build).
+Package: use `lootclaimer-1.1.1-chrome.zip` (Chromium MV3 build).
 
 ## Description
 

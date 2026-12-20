@@ -1,5 +1,5 @@
 // Prints the CHANGELOG.md section for a tag or version.
-// Usage: node scripts/extract-release-notes.mjs v1.1.0   (or 1.1.0)
+// Usage: node scripts/extract-release-notes.mjs v1.1.1   (or 1.1.1)
 import { readFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';

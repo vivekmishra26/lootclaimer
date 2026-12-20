@@ -78,7 +78,7 @@ Status comes from [docs/STATUS.md](docs/STATUS.md). A store is "Fixture-tested" 
 
 ### From a release zip
 
-1. Download `lootclaimer-1.1.0-chrome.zip` or `lootclaimer-1.1.0-firefox.zip` from the [releases page](https://github.com/vivekmishra26/lootclaimer/releases), and check `SHA256SUMS.txt`.
+1. Download `lootclaimer-1.1.1-chrome.zip` or `lootclaimer-1.1.1-firefox.zip` from the [releases page](https://github.com/vivekmishra26/lootclaimer/releases), and check `SHA256SUMS.txt`.
 2. **Chrome, Chromium or Edge**: unzip the Chrome package, open `chrome://extensions`, turn on **Developer mode**, press **Load unpacked** and choose the unzipped folder.
 3. **Firefox**: open `about:debugging#/runtime/this-firefox`, press **Load Temporary Add-on** and choose `manifest.json` inside the unzipped Firefox folder. Temporary add-ons last until Firefox restarts. A permanent Firefox install needs the package signed on addons.mozilla.org.
 4. Open the LootClaimer popup, turn on a store in **Settings**, allow access when the browser asks, then press **Claim now**.

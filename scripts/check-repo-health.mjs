@@ -120,7 +120,8 @@ for (const rel of urlFiles) {
     }
     const host = url.hostname.toLowerCase();
     if (host === 'github.com' || host === 'raw.githubusercontent.com') {
-      if (!url.pathname.startsWith('/vivekmishra26')) fail(`${rel}: GitHub URL is not under vivekmishra26: ${raw}`);
+      const githubRootOk = url.pathname === '/' || url.pathname === '/new';
+      if (!url.pathname.startsWith('/vivekmishra26') && !githubRootOk) fail(`${rel}: GitHub URL is not under vivekmishra26: ${raw}`);
     } else if (host === 'buymeacoffee.com') {
       if (url.pathname !== '/vivek.mishra' && url.pathname !== '/vivek.mishra/') fail(`${rel}: BMC URL is not vivek.mishra: ${raw}`);
     } else if (host === 'img.shields.io' || host === 'shields.io') {

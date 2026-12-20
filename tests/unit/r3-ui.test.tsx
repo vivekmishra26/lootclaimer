@@ -145,7 +145,7 @@ describe('SupportPrompt card', () => {
 
 describe('HealthDialog report link', () => {
   it('has Copy problem report and a Report a problem link with the scrubbed report prefilled', async () => {
-    const report = 'LootClaimer problem report\nVersion: 1.1.0\nhealth=ok';
+    const report = 'LootClaimer problem report\nVersion: 1.1.1\nhealth=ok';
     const { container } = await render(
       <HealthDialog
         adapters={ADAPTERS}

@@ -29,6 +29,14 @@ describe('release notes extractor', () => {
     expect(a.stdout).not.toContain('## [Unreleased]');
   });
 
+  it('extracts the 1.1.1 section and stops at the 1.1.0 heading', () => {
+    const r = run(['v1.1.1']);
+    expect(r.status).toBe(0);
+    expect(r.stdout).toContain('Version bumped to 1.1.1');
+    expect(r.stdout).not.toContain('## [1.1.0]');
+    expect(r.stdout).not.toContain('Brand assets');
+  });
+
   it('extracts the 1.0.0 section and stops at the next heading', () => {
     const r = run(['v1.0.0']);
     expect(r.status).toBe(0);
@@ -51,7 +59,7 @@ describe('release notes extractor', () => {
 
   it('CHANGELOG.md has the expected top-level sections', () => {
     const changelog = readFileSync(join(root, 'CHANGELOG.md'), 'utf8');
-    for (const heading of ['## [Unreleased]', '## [1.1.0]', '## [1.0.0]']) {
+    for (const heading of ['## [Unreleased]', '## [1.1.1]', '## [1.1.0]', '## [1.0.0]']) {
       expect(changelog).toContain(heading);
     }
   });

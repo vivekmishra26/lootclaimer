@@ -2,7 +2,7 @@
 
 export const PRODUCT_NAME = 'LootClaimer';
 export const PRODUCT_TAGLINE = 'Never miss a free game again.';
-export const PRODUCT_VERSION = '1.1.0';
+export const PRODUCT_VERSION = '1.1.1';
 
 export const BRAND_COLORS = {
   accent: '#2f6df6',

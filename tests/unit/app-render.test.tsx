@@ -22,7 +22,7 @@ function game(platform: PlatformId, key: string, title: string): FreeGame {
 }
 
 function seed(over: Partial<StorageSchema>): Promise<void> {
-  const state: StorageSchema = { ...createDefaults(NOW), installedAt: NOW, installedVersion: '1.1.0', ...over };
+  const state: StorageSchema = { ...createDefaults(NOW), installedAt: NOW, installedVersion: '1.1.1', ...over };
   return fakeBrowser.storage.local.set(state as unknown as Record<string, unknown>);
 }
 
@@ -113,7 +113,7 @@ describe('popup App headless render', () => {
     const about = container.querySelector('.about');
     expect(about).toBeTruthy();
     expect(about!.textContent).toContain('LootClaimer');
-    expect(about!.textContent).toContain('v1.1.0');
+    expect(about!.textContent).toContain('v1.1.1');
     expect(about!.textContent).toContain('MIT License');
     const aboutLinks = [...about!.querySelectorAll('a')];
     expect(aboutLinks.length).toBe(5);

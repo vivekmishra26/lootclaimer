@@ -1,4 +1,4 @@
-// Compare the freshly built 1.1.0 manifests with the saved 1.0.0 baseline.
+// Compare the freshly built manifests with the saved 1.0.0 baseline.
 // Allowed differences: version, homepage_url, icons. Everything else must match.
 // Usage: node scripts/diff-manifest.mjs [baseline.json]
 import { readFileSync, existsSync } from 'node:fs';
@@ -6,7 +6,7 @@ import { readFileSync, existsSync } from 'node:fs';
 const baselinePath = process.argv[2] ?? 'release/manifest-baseline-1.0.0.json';
 const currentPaths = { chrome: 'dist/chrome-mv3/manifest.json', firefox: 'dist/firefox-mv2/manifest.json' };
 const ALLOWED = new Set(['version', 'homepage_url', 'icons']);
-const EXPECTED_VERSION = '1.1.0';
+const EXPECTED_VERSION = JSON.parse(readFileSync('package.json', 'utf8')).version;
 
 if (!existsSync(baselinePath)) {
   console.error(`[diff-manifest] missing baseline ${baselinePath}`);

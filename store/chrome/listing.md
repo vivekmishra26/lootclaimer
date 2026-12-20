@@ -89,4 +89,4 @@ Required by Chrome Web Store: 128x128 icon (included in the package), at least o
 - No account or test credentials are provided. Signed-out behavior: every store starts off; the popup shows "Not checked yet" until the user enables a store and allows its host, then "Sign in needed" with a Log in link if the store session is missing.
 - Claims run only after the user enables a store and presses Claim now or a scheduled run is due.
 - To verify without a store account: enable a store, press Claim now, and observe that the listing is fetched and the Health panel shows the sign-in state.
-- Permissions stay unchanged from version 1.0.0; 1.1.0 adds only `homepage_url`, icons and popup links.
+- Permissions stay unchanged from version 1.0.0; 1.1.0 and 1.1.1 add only `homepage_url`, icons and popup links.

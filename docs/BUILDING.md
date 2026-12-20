@@ -16,7 +16,7 @@ No system browser is needed to build. The build does not download anything excep
 ```bash
 git clone https://github.com/vivekmishra26/lootclaimer.git
 cd lootclaimer
-git checkout v1.1.0
+git checkout v1.1.1
 npm ci
 npm run compile
 npm test
@@ -31,9 +31,9 @@ npm run release         # zips + SHA256SUMS.txt in dist/
 
 In `dist/`:
 
-- `lootclaimer-1.1.0-chrome.zip` (Chrome, Edge and other Chromium browsers)
-- `lootclaimer-1.1.0-firefox.zip` (Firefox, signed or temporary add-on)
-- `lootclaimer-1.1.0-sources.zip` (source tree, created with `git archive` from the release tag)
+- `lootclaimer-1.1.1-chrome.zip` (Chrome, Edge and other Chromium browsers)
+- `lootclaimer-1.1.1-firefox.zip` (Firefox, signed or temporary add-on)
+- `lootclaimer-1.1.1-sources.zip` (source tree, created with `git archive` from the release tag)
 - `SHA256SUMS.txt`
 
 Verify the checksums:
@@ -45,7 +45,7 @@ sha256sum -c SHA256SUMS.txt
 
 ## What is inside the Firefox package
 
-- `manifest.json` (MV2, version 1.1.0, icons 16 to 128, `homepage_url`)
+- `manifest.json` (MV2, version 1.1.1, icons 16 to 128, `homepage_url`)
 - `background.js`, `popup.html`, `content-scripts/`, `chunks/`, `_locales/`, `icon/`, `assets/`
 - `LICENSE`
 
@@ -72,6 +72,6 @@ The package contains no source maps and no test fixtures. The content script `co
 | `npm run screenshots` | Capture popup screens with Playwright (needs browser system libraries) |
 | `npm run canary` | Signed-out live parser canary |
 | `npm run bump-version minor` | Bump version, brand constant and changelog skeleton (needs clean git) |
-| `node scripts/extract-release-notes.mjs v1.1.0` | Print the changelog section for a tag |
+| `node scripts/extract-release-notes.mjs v1.1.1` | Print the changelog section for a tag |
 | `node scripts/check-repo-health.mjs` | Repository file and link checks |
 | `node scripts/list-network-hosts.mjs` | List every network host in shipped code |

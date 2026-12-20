@@ -56,4 +56,4 @@ The extension never fetches these hosts. `node scripts/list-network-hosts.mjs` l
 - `core/manifest.ts` (`withOptionalHostAccess`) keeps `host_permissions` at the two core hosts and moves all runtime content-script matches into optional hosts.
 - `tests/unit/manifestGuard.test.ts` asserts the exact API permissions and the two install-time hosts.
 - `scripts/permission-diff.mjs` compares both built manifests with `release/permissions-snapshot.json`.
-- `scripts/diff-manifest.mjs` compares the 1.1.0 manifests with the 1.0.0 baseline and fails on any permission change.
+- `scripts/diff-manifest.mjs` compares the built manifests with the 1.0.0 baseline and fails on any permission change.

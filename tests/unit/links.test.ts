@@ -55,7 +55,7 @@ describe('project facts', () => {
     expect(facts).toContain(`BMC_USERNAME = '${BMC_USERNAME}'`);
     expect(facts).toContain('/new/choose');
     expect(facts).toContain('/releases');
-    expect(facts).toContain("TARGET_VERSION = '1.1.0'");
+    expect(facts).toContain("TARGET_VERSION = '1.1.1'");
   });
 });
 
@@ -110,7 +110,7 @@ describe('buildIssueUrl', () => {
 
 describe('buildProblemIssueUrl', () => {
   it('includes a short scrubbed report as the prefilled body', () => {
-    const report = 'LootClaimer problem report\nVersion: 1.1.0\nhealth=ok';
+    const report = 'LootClaimer problem report\nVersion: 1.1.1\nhealth=ok';
     const url = buildProblemIssueUrl(report);
     expect(url.length).toBeLessThanOrEqual(MAX_ISSUE_URL_LENGTH);
     expect(new URL(url).searchParams.get('body')).toBe(report);

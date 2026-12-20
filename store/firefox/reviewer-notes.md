@@ -5,9 +5,9 @@
 Full instructions are in `docs/BUILDING.md` inside the sources package. Short version:
 
 1. Use Node.js 24.22.1 and npm 11.19.1.
-2. Unzip `lootclaimer-1.1.0-sources.zip` and run `npm ci`.
+2. Unzip `lootclaimer-1.1.1-sources.zip` and run `npm ci`.
 3. Run `npm run build:firefox`. The unsigned MV2 add-on is written to `dist/firefox-mv2/`.
-4. Run `npm run release` to create `lootclaimer-1.1.0-firefox.zip` and `SHA256SUMS.txt` again.
+4. Run `npm run release` to create `lootclaimer-1.1.1-firefox.zip` and `SHA256SUMS.txt` again.
 
 The build is offline after `npm ci`. No remote code is downloaded at build time or at runtime. Dev-only packages (tests, icon rendering, brand image rendering) are not part of the add-on package.
 

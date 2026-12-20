@@ -4,6 +4,18 @@ All notable changes to LootClaimer are recorded here. The format follows [Keep a
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-20
+
+### Changed
+
+- Version bumped to 1.1.1. No permission, optional host or content script changed from 1.1.0.
+- The popup tab panel is now a `<div role="tabpanel">` inside `<main>` instead of a `<main>` element with the tab panel role.
+
+### Fixed
+
+- Accessibility: removed the `aria-allowed-role` finding on the popup main landmark.
+- Release tooling: extension zips now use a fixed mtime and sorted entries, so a clean clone builds byte-identical packages.
+
 ## [1.1.0] - 2026-12-20
 
 ### Added
@@ -40,6 +52,7 @@ All notable changes to LootClaimer are recorded here. The format follows [Keep a
 - Minimal permissions: only the Steam store host and the Epic promotions API host are install-time; every other host is optional and requested when its store is turned on.
 - Tests: unit and component tests, live signed-out canary, manifest guard and permission snapshot.
 
-[Unreleased]: https://github.com/vivekmishra26/lootclaimer/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/vivekmishra26/lootclaimer/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/vivekmishra26/lootclaimer/releases/tag/v1.1.1
 [1.1.0]: https://github.com/vivekmishra26/lootclaimer/releases/tag/v1.1.0
 [1.0.0]: https://github.com/vivekmishra26/lootclaimer/releases/tag/v1.0.0
