@@ -52,7 +52,8 @@
     "check:claims": "node scripts/check-claims.mjs",
     "check:workflows": "node scripts/check-workflows.mjs",
     "check:css": "node scripts/check-css.mjs",
-    "check:site": "node scripts/check-site.mjs"
+    "check:site": "node scripts/check-site.mjs",
+    "post-push": "node scripts/post-push-check.mjs"
   },
   "dependencies": {
     "node-html-parser": "^9.0.22",
