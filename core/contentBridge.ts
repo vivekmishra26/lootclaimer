@@ -2,10 +2,19 @@ import { browser } from 'wxt/browser';
 import { sendMessage, type AppMessage, type ClaimTabAssignment } from './messaging.ts';
 import type { ClaimOutcome, ContentCtx, PlatformId } from './types.ts';
 
+export interface RedeemAssignment {
+  id: string;
+  code: string;
+  title: string;
+  store: string;
+}
+
 export interface ContentBridgeOptions {
   platform: PlatformId;
   readLoginState?: () => boolean | null;
   claim: (ctx: ContentCtx) => Promise<ClaimOutcome>;
+  /** Optional redeem handler for tabs that were opened with a code. */
+  redeem?: (ctx: ContentCtx, redeem: RedeemAssignment) => Promise<{ ok: boolean; note?: string }>;
 }
 
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
@@ -20,9 +29,9 @@ async function bringToFront(): Promise<void> {
 
 /**
  * Shared content-script handshake:
- * 1. Tell the background the tab is ready and ask what to claim.
- * 2. Run the store's claim function when the background assigned a game.
- * 3. Report the outcome, then close the tab when the background asks.
+ * 1. Tell the background the tab is ready and ask what to do.
+ * 2. Run the store's claim (or redeem) function when the background assigned work.
+ * 3. Report the outcome.
  */
 export function runStoreContentScript(options: ContentBridgeOptions): void {
   let started = false;
@@ -52,18 +61,30 @@ export function runStoreContentScript(options: ContentBridgeOptions): void {
       assignment = null;
     }
 
-    if (!assignment || !assignment.game) {
-      // Not a claim tab: stay quiet so normal browsing is not disturbed.
-      return;
-    }
-
     const ctx: ContentCtx = {
       now: () => Date.now(),
-      game: assignment.game,
+      game: assignment?.game ?? undefined,
       bringToFront,
       sleep,
       language: navigator.language,
     };
+
+    if (assignment?.redeem) {
+      if (!options.redeem) return;
+      let result: { ok: boolean; note?: string };
+      try {
+        result = await options.redeem(ctx, assignment.redeem);
+      } catch (err) {
+        result = { ok: false, note: err instanceof Error ? err.message : String(err) };
+      }
+      await sendMessage({ target: 'background', action: 'redeemReport', data: { id: assignment.redeem.id, ...result } });
+      return;
+    }
+
+    if (!assignment || !assignment.game) {
+      // Not a claim tab: stay quiet so normal browsing is not disturbed.
+      return;
+    }
 
     let outcome: ClaimOutcome;
     try {

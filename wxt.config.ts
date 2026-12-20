@@ -31,7 +31,12 @@ export default defineConfig({
   },
   hooks: {
     'build:manifestGenerated': (_wxt, manifest) => {
-      Object.assign(manifest, withOptionalHostAccess(manifest as unknown as Record<string, unknown>));
+      const patched = withOptionalHostAccess(manifest as unknown as Record<string, unknown>);
+      if ((manifest as { manifest_version?: number }).manifest_version === 2) {
+        delete (manifest as Record<string, unknown>).host_permissions;
+        delete (manifest as Record<string, unknown>).optional_host_permissions;
+      }
+      Object.assign(manifest, patched);
     },
   },
 });

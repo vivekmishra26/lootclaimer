@@ -23,3 +23,10 @@ Items are added as phases land. Each item is marked `MANUAL_VERIFY_NEEDED` when 
 ## Phase 6 (GOG, IndieGala)
 - `MANUAL_VERIFY_NEEDED`: signed in on gog.com, enable GOG and press Claim now. Expected: the giveaway game (Circle Empires at capture time) is claimed and shows "In library".
 - `MANUAL_VERIFY_NEEDED`: signed in on freebies.indiegala.com, enable IndieGala and claim a freebie. Expected: "claimed" or "already owned" and the card shows "In library".
+
+## Phase 7 (Prime Gaming + redemptions)
+- `MANUAL_VERIFY_NEEDED`: sign in with Prime, enable Prime Gaming, press Claim now. Expected: the claims page opens in a background tab, the offer card's "Get game" is clicked, an internal offer shows "In library".
+- `MANUAL_VERIFY_NEEDED`: claim an external offer (GOG, Microsoft Store, Legacy Games). Expected: the code is revealed, saved in "Codes to redeem", and auto-redeemed on the target store when it is enabled and allowed; otherwise the code stays listed with Retry/Open/Dismiss.
+- `MANUAL_VERIFY_NEEDED`: confirm the GraphQL query returns offers when signed in. If health reports "Store page changed: Luna response has no items list", update `LUNA_FREE_GAMES_QUERY` in `adapters/primegaming/api.ts`.
+- `MANUAL_VERIFY_NEEDED`: from a region with a regional Luna host, confirm the redirect is detected and Prime works after the host is granted.
+- `MANUAL_VERIFY_NEEDED`: remove host access for a store while it is enabled; confirm the store is skipped and the health dialog shows the problem.

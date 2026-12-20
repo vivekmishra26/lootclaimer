@@ -16,7 +16,7 @@ export interface RunOptions {
 
 export interface SkippedGame {
   game: FreeGame;
-  reason: 'claimed' | 'attempted' | 'unavailable' | 'mature' | 'review';
+  reason: 'claimed' | 'attempted' | 'unavailable' | 'mature' | 'review' | 'eligibility';
 }
 
 export interface FilterResult {
@@ -40,6 +40,11 @@ export function filterClaimable(
     }
     if (isRegionUnavailable(state.unavailable, platform, game.key)) {
       skipped.push({ game, reason: 'unavailable' });
+      continue;
+    }
+    // Unknown eligibility (for example Luna) is never treated as unclaimed.
+    if (game.extra?.unknownEligibility === true || game.extra?.claimedInLuna === true) {
+      skipped.push({ game, reason: game.extra?.claimedInLuna === true ? 'claimed' : 'eligibility' });
       continue;
     }
     const lastAttempt = state.attempts[platform]?.[game.key] ?? null;

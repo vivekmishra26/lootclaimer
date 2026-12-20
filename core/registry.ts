@@ -4,12 +4,13 @@ import { epicAdapter } from '@/adapters/epic/index.ts';
 import { steamAdapter } from '@/adapters/steam/index.ts';
 import { gogAdapter } from '@/adapters/gog/index.ts';
 import { indieGalaAdapter } from '@/adapters/indiegala/index.ts';
+import { primeGamingAdapter } from '@/adapters/primegaming/index.ts';
 
 /**
  * The ONLY place adapters are listed. Order = display order and run order.
  * Adding a store = one adapter folder + one line here.
  */
-export const ADAPTERS: StoreAdapter[] = [epicAdapter, steamAdapter, gogAdapter, indieGalaAdapter];
+export const ADAPTERS: StoreAdapter[] = [epicAdapter, steamAdapter, gogAdapter, indieGalaAdapter, primeGamingAdapter];
 
 export function getAdapter(id: PlatformId): StoreAdapter | undefined {
   return ADAPTERS.find((a) => a.id === id);
