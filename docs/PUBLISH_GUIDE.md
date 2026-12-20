@@ -58,14 +58,14 @@ The same list with colors and descriptions lives in `.github/labels.yml` for ref
 
 ## 4. Release
 
-Pushing the tag `v1.1.0` starts `.github/workflows/release.yml`. It runs `npm run release`, extracts the release notes from `CHANGELOG.md`, attests provenance and creates the GitHub Release with:
+Pushing the tag `v1.1.0` starts `.github/workflows/release.yml`. It runs `npm run release`, extracts the release notes from `CHANGELOG.md` and creates the GitHub Release with:
 
 - `lootclaimer-1.1.0-chrome.zip`
 - `lootclaimer-1.1.0-firefox.zip`
 - `lootclaimer-1.1.0-sources.zip`
 - `SHA256SUMS.txt`
 
-Watch it with `gh run watch` or the Actions tab. If provenance attestation fails because of repository settings, remove the "Attest build provenance" step from the workflow and log the change in `docs/DECISIONS.md`.
+Watch it with `gh run watch` or the Actions tab. The workflow permission is `contents: write` only.
 
 You can also create the release by hand with the files from `dist/`:
 

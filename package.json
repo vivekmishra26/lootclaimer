@@ -48,7 +48,11 @@
     "build:icons": "node scripts/build-icons.mjs",
     "build:brand": "node scripts/build-brand-images.mjs",
     "release": "node scripts/release.mjs",
-    "bump-version": "node scripts/bump-version.mjs"
+    "bump-version": "node scripts/bump-version.mjs",
+    "check:claims": "node scripts/check-claims.mjs",
+    "check:workflows": "node scripts/check-workflows.mjs",
+    "check:css": "node scripts/check-css.mjs",
+    "check:site": "node scripts/check-site.mjs"
   },
   "dependencies": {
     "node-html-parser": "^9.0.22",
