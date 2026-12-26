@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://buymeacoffee.com/vivek.mishra"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-support%20LootClaimer-ffc53d" alt="Buy me a coffee" /></a>
+  <a href="https://buymeacoffee.com/vivek.x"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-support%20LootClaimer-ffc53d" alt="Buy me a coffee" /></a>
 </p>
 
 # LootClaimer
