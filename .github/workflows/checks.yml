@@ -33,4 +33,6 @@ jobs:
       - name: Extensibility check
         run: node scripts/assert-extensible.mjs
       - name: Store-parser canary (best effort, signed out)
+        env:
+          LC_CHROMIUM: /usr/bin/google-chrome
         run: npm run canary
