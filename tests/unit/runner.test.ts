@@ -116,14 +116,14 @@ describe('runChecks', () => {
     const failing = fakeAdapter('epic', 'epicStore', async () => {
       throw new StoreChangedError('markup moved');
     });
-    const working = fakeAdapter('gog', 'gog', okList([game('gog', 'g1')]));
-    const h = harness([failing, working], {}, { enabled: { epic: true, gog: true } });
+    const working = fakeAdapter('indiegala', 'indieGala', okList([game('indiegala', 'g1')]));
+    const h = harness([failing, working], {}, { enabled: { epic: true, indiegala: true } });
     const result = await runChecks(opts, h.deps);
     expect(result.ok).toBe(1);
     expect(result.failed).toBe(1);
     expect(h.state.health.epic?.status).toBe('changed');
-    expect(h.state.health.gog?.status).toBe('ok');
-    expect(h.queued).toEqual([{ platform: 'gog', keys: ['g1'] }]);
+    expect(h.state.health.indiegala?.status).toBe('ok');
+    expect(h.queued).toEqual([{ platform: 'indiegala', keys: ['g1'] }]);
   });
 
   it('opens a fallback tab for a changed store but not for a network error', async () => {
@@ -239,4 +239,32 @@ describe('filterClaimable', () => {
     const state = { ...base, attempts: { steam: { g: NOW - 3 * 3600_000 } } };
     expect(filterClaimable('steam', state, [g], NOW).claimable).toEqual([g]);
   });
+});
+
+it('scheduled listing respects per-store automatic claim switches and actual accepted counts', async () => {
+  const h = harness([
+    fakeAdapter('steam', null, okList([game('steam', '1')])),
+    fakeAdapter('indiegala', 'indieGala', okList([game('indiegala', '2')])),
+  ], {}, {
+    enabled: { steam: true, indiegala: true },
+    settings: { ...createDefaults().settings, autoClaim: true, storeAutoClaim: { steam: false, indiegala: true } },
+  });
+  const enqueue = vi.fn(async () => 0);
+  h.deps.onClaimable = enqueue;
+  const run = await runChecks({ automatic: true }, h.deps);
+  expect(h.saved).toHaveLength(2);
+  expect(enqueue).toHaveBeenCalledTimes(1);
+  expect(enqueue.mock.calls[0]).toContain('indiegala');
+  expect(run.claimed).toBe(0);
+});
+
+it('keeps signed-out stores out of the scheduled queue while listing their offers', async () => {
+  const h = harness([
+    fakeAdapter('steam', null, async () => ({current:[game('steam','1')],upcoming:[],loginState:false})),
+    fakeAdapter('indiegala', 'indieGala', okList([game('indiegala','2')])),
+  ], {}, {enabled:{steam:true,indiegala:true}, settings:{...createDefaults().settings,autoClaim:true}});
+  await runChecks({automatic:true}, h.deps);
+  expect(h.saved).toHaveLength(2);
+  expect(h.queued).toEqual([{platform:'indiegala',keys:['2']}]);
+  expect(h.state.health.steam?.status).toBe('auth');
 });

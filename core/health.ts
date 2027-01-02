@@ -1,8 +1,9 @@
-import { classifyError, errorMessage } from './errors.ts';
-import { getValue, setValue, type HealthRecord, type HealthStatus } from './storage.ts';
+import { StoreTabNeededError, classifyError, errorMessage } from './errors.ts';
+import { updateValue, type HealthRecord, type HealthStatus } from './storage.ts';
 import type { PlatformId } from './types.ts';
 
 export function statusFromError(err: unknown): HealthStatus {
+  if (err instanceof StoreTabNeededError) return 'tab-needed';
   const kind = classifyError(err);
   if (kind === 'changed') return 'changed';
   if (kind === 'network') return 'network';
@@ -24,8 +25,7 @@ export function healthRecord(status: HealthStatus, message: string, now = Date.n
 }
 
 export async function recordHealth(platform: PlatformId, record: HealthRecord): Promise<void> {
-  const health = { ...(await getValue('health')), [platform]: record };
-  await setValue('health', health);
+  await updateValue('health', health => ({ ...health, [platform]: record }));
 }
 
 export async function recordOk(platform: PlatformId, message = 'Last check worked.', now = Date.now()): Promise<void> {

@@ -4,7 +4,7 @@ import { redeemGenericCode } from '@/core/redeemGeneric.ts';
 export default defineContentScript({
   matches: ['https://account.microsoft.com/*', 'https://www.microsoft.com/*'],
   runAt: 'document_idle',
-  allFrames: true,
+  allFrames: false,
   registration: 'runtime',
   main() {
     runStoreContentScript({

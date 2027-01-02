@@ -40,8 +40,8 @@ describe('project facts', () => {
     expect(ISSUES_URL).toBe('https://github.com/vivekmishra26/lootclaimer/issues');
     expect(NEW_ISSUE_URL).toBe('https://github.com/vivekmishra26/lootclaimer/issues/new/choose');
     expect(RELEASES_URL).toBe('https://github.com/vivekmishra26/lootclaimer/releases');
-    expect(BMC_USERNAME).toBe('vivek.mishra');
-    expect(BMC_URL).toBe('https://buymeacoffee.com/vivek.mishra');
+    expect(BMC_USERNAME).toBe('vivek.x');
+    expect(BMC_URL).toBe('https://buymeacoffee.com/vivek.x');
   });
 
   it('SUPPORT mirrors the facts', () => {

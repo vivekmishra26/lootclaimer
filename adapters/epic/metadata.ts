@@ -13,11 +13,11 @@ export const epicMetadata: Omit<StoreAdapter, 'parsers'> = {
   list: listEpic,
   claimMode: 'tab',
   listFallbackUrl: `${EPIC_STORE_BASE}/free-games`,
-  claimUrl: (game) => `${game.url}?lang=en-US`,
+  claimUrl: (game) => { const url = new URL(game.url); url.searchParams.set('lang','en-US'); return url.href; },
   loginStateFromDocument: readEpicLoginState,
   extraFlags: [
-    { path: 'epicMobile', label: 'Include mobile giveaways' },
-    { path: 'epicSales', label: 'Include 100% off sales' },
+    { path: 'epicMobile', label: 'Check Android and iOS discounts' },
+    { path: 'epicSales', label: 'Check 100% off PC sales' },
   ],
 };
 

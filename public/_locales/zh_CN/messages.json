@@ -1,0 +1,101 @@
+{
+  "games": {
+    "message": "游戏"
+  },
+  "library": {
+    "message": "游戏库"
+  },
+  "settings": {
+    "message": "设置"
+  },
+  "activity": {
+    "message": "活动"
+  },
+  "checkNow": {
+    "message": "立即检查"
+  },
+  "claim": {
+    "message": "领取"
+  },
+  "claimAll": {
+    "message": "全部领取"
+  },
+  "openOffer": {
+    "message": "打开"
+  },
+  "hideOffer": {
+    "message": "隐藏"
+  },
+  "restoreOffer": {
+    "message": "恢复"
+  },
+  "freeNow": {
+    "message": "当前免费"
+  },
+  "comingNext": {
+    "message": "即将推出"
+  },
+  "searchGames": {
+    "message": "搜索游戏"
+  },
+  "searchLibrary": {
+    "message": "搜索游戏库"
+  },
+  "allowAccess": {
+    "message": "允许访问"
+  },
+  "back": {
+    "message": "返回"
+  },
+  "next": {
+    "message": "下一步"
+  },
+  "copyCode": {
+    "message": "复制代码"
+  },
+  "retry": {
+    "message": "重试"
+  },
+  "allOffers": {
+    "message": "全部优惠"
+  },
+  "extName": {
+    "message": "LootClaimer: 免费游戏"
+  },
+  "extDescription": {
+    "message": "在所选商店查找并领取免费游戏。"
+  },
+  "supportPromptTitle": {
+    "message": "游戏已领取"
+  },
+  "supportPromptBody": {
+    "message": "LootClaimer 将一直免费。你可以自愿支持本项目。"
+  },
+  "supportBuyCoffee": {
+    "message": "请我喝杯咖啡"
+  },
+  "supportMaybeLater": {
+    "message": "以后再说"
+  },
+  "supportDontShowAgain": {
+    "message": "不再显示"
+  },
+  "footerSupport": {
+    "message": "支持"
+  },
+  "footerGitHub": {
+    "message": "GitHub"
+  },
+  "footerReportProblem": {
+    "message": "报告问题"
+  },
+  "footerStarGitHub": {
+    "message": "在 GitHub 上加星"
+  },
+  "aboutTitle": {
+    "message": "关于"
+  },
+  "disclaimer": {
+    "message": "本扩展为独立的非官方项目。部分商店限制自动操作。"
+  }
+}

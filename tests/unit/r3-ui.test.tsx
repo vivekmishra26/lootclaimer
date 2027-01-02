@@ -215,7 +215,7 @@ describe('Settings About section', () => {
     expect(hrefs).toContain(`${REPO_URL}/blob/main/PRIVACY.md`);
     expect(hrefs).toContain(`${REPO_URL}/blob/main/CHANGELOG.md`);
     expect(about.textContent).toMatch(/not affiliated with any store/i);
-    expect(about.textContent).toMatch(/No data leaves your browser/i);
+    expect(about.textContent).toMatch(/Store requests go directly to those stores/i);
     for (const a of [...about.querySelectorAll('a')]) {
       expect(a.getAttribute('rel')).toBe('noopener noreferrer');
     }

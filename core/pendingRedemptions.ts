@@ -1,13 +1,15 @@
 import type { PendingRedemption, RedemptionStore } from './storage.ts';
 
 export function pendingId(store: RedemptionStore, code: string): string {
-  return `${store}:${code.trim().toUpperCase()}`;
+  void store; void code;
+  return crypto.randomUUID();
 }
 
 /** Add a code to the pending list (deduped by store + code). */
 export function addPending(list: PendingRedemption[], item: PendingRedemption): PendingRedemption[] {
-  if (list.some((p) => p.id === item.id)) {
-    return list.map((p) => (p.id === item.id ? { ...p, ...item, addedAt: p.addedAt } : p));
+  const existing = list.find(p => p.id === item.id || (p.store === item.store && p.code.toUpperCase() === item.code.toUpperCase()));
+  if (existing) {
+    return list.map((p) => (p.id === existing.id ? { ...p, ...item, id: p.id, addedAt: p.addedAt } : p));
   }
   return [...list, item];
 }

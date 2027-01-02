@@ -17,8 +17,8 @@ export function Footer() {
             rel="noopener noreferrer"
             aria-label={`Support ${PRODUCT_NAME} on Buy Me a Coffee`}
           >
-            <Icon name="heart" size={13} />
-            <span>{t('footerSupport', 'Support on Buy Me a Coffee')}</span>
+            <Icon name="coffee" size={14} />
+            <span className="footer-text">{t('footerSupportShort', 'Buy Me a Coffee')}</span>
           </a>
         ) : null}
         <a
@@ -28,8 +28,8 @@ export function Footer() {
           rel="noopener noreferrer"
           aria-label={`${PRODUCT_NAME} on GitHub`}
         >
-          <Icon name="github" size={13} />
-          <span>{t('footerGitHub', 'GitHub')}</span>
+          <Icon name="github" size={15} />
+          <span className="sr-only">{t('footerGitHub', 'GitHub')}</span>
         </a>
         <a
           className="footer-link"
@@ -38,8 +38,8 @@ export function Footer() {
           rel="noopener noreferrer"
           aria-label={`Report a problem with ${PRODUCT_NAME}`}
         >
-          <Icon name="alert" size={13} />
-          <span>{t('footerReportProblem', 'Report a problem')}</span>
+          <Icon name="alert" size={15} />
+          <span className="sr-only">{t('footerReportProblem', 'Report a problem')}</span>
         </a>
         <a
           className="footer-link"
@@ -48,8 +48,8 @@ export function Footer() {
           rel="noopener noreferrer"
           aria-label={`Star ${PRODUCT_NAME} on GitHub`}
         >
-          <Icon name="star" size={13} />
-          <span>{t('footerStarGitHub', 'Star on GitHub')}</span>
+          <Icon name="star" size={15} />
+          <span className="sr-only">{t('footerStarGitHub', 'Star on GitHub')}</span>
         </a>
       </div>
       <p className="footer-version">v{version}</p>

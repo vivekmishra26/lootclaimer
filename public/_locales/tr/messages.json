@@ -1,0 +1,101 @@
+{
+  "games": {
+    "message": "Oyunlar"
+  },
+  "library": {
+    "message": "Kütüphane"
+  },
+  "settings": {
+    "message": "Ayarlar"
+  },
+  "activity": {
+    "message": "Etkinlik"
+  },
+  "checkNow": {
+    "message": "Şimdi kontrol et"
+  },
+  "claim": {
+    "message": "Al"
+  },
+  "claimAll": {
+    "message": "Tümünü al"
+  },
+  "openOffer": {
+    "message": "Aç"
+  },
+  "hideOffer": {
+    "message": "Gizle"
+  },
+  "restoreOffer": {
+    "message": "Göster"
+  },
+  "freeNow": {
+    "message": "Şimdi ücretsiz"
+  },
+  "comingNext": {
+    "message": "Yakında"
+  },
+  "searchGames": {
+    "message": "Oyun ara"
+  },
+  "searchLibrary": {
+    "message": "Kütüphanede ara"
+  },
+  "allowAccess": {
+    "message": "Erişime izin ver"
+  },
+  "back": {
+    "message": "Geri"
+  },
+  "next": {
+    "message": "İleri"
+  },
+  "copyCode": {
+    "message": "Kodu kopyala"
+  },
+  "retry": {
+    "message": "Tekrar dene"
+  },
+  "allOffers": {
+    "message": "Tüm fırsatlar"
+  },
+  "extName": {
+    "message": "LootClaimer: Ücretsiz oyunlar"
+  },
+  "extDescription": {
+    "message": "Seçtiğiniz mağazalardaki ücretsiz oyunları bulun ve alın."
+  },
+  "supportPromptTitle": {
+    "message": "Oyunlar alındı"
+  },
+  "supportPromptBody": {
+    "message": "LootClaimer ücretsiz kalacak. İsterseniz projeye destek olabilirsiniz."
+  },
+  "supportBuyCoffee": {
+    "message": "Kahve ısmarla"
+  },
+  "supportMaybeLater": {
+    "message": "Belki sonra"
+  },
+  "supportDontShowAgain": {
+    "message": "Bir daha gösterme"
+  },
+  "footerSupport": {
+    "message": "Destekle"
+  },
+  "footerGitHub": {
+    "message": "GitHub"
+  },
+  "footerReportProblem": {
+    "message": "Sorun bildir"
+  },
+  "footerStarGitHub": {
+    "message": "GitHub’da yıldız ver"
+  },
+  "aboutTitle": {
+    "message": "Hakkında"
+  },
+  "disclaimer": {
+    "message": "Bağımsız ve resmî olmayan bir eklentidir. Bazı mağazalar otomatik işlemleri kısıtlar."
+  }
+}

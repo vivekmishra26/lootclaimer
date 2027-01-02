@@ -1,0 +1,101 @@
+{
+  "games": {
+    "message": "Ігри"
+  },
+  "library": {
+    "message": "Бібліотека"
+  },
+  "settings": {
+    "message": "Налаштування"
+  },
+  "activity": {
+    "message": "Журнал"
+  },
+  "checkNow": {
+    "message": "Перевірити"
+  },
+  "claim": {
+    "message": "Отримати"
+  },
+  "claimAll": {
+    "message": "Отримати все"
+  },
+  "openOffer": {
+    "message": "Відкрити"
+  },
+  "hideOffer": {
+    "message": "Сховати"
+  },
+  "restoreOffer": {
+    "message": "Показати"
+  },
+  "freeNow": {
+    "message": "Зараз безкоштовно"
+  },
+  "comingNext": {
+    "message": "Незабаром"
+  },
+  "searchGames": {
+    "message": "Пошук ігор"
+  },
+  "searchLibrary": {
+    "message": "Пошук у бібліотеці"
+  },
+  "allowAccess": {
+    "message": "Дозволити доступ"
+  },
+  "back": {
+    "message": "Назад"
+  },
+  "next": {
+    "message": "Далі"
+  },
+  "copyCode": {
+    "message": "Копіювати код"
+  },
+  "retry": {
+    "message": "Повторити"
+  },
+  "allOffers": {
+    "message": "Усі пропозиції"
+  },
+  "extName": {
+    "message": "LootClaimer: Безкоштовні ігри"
+  },
+  "extDescription": {
+    "message": "Знаходьте та отримуйте безкоштовні ігри у вибраних магазинах."
+  },
+  "supportPromptTitle": {
+    "message": "Ігри отримано"
+  },
+  "supportPromptBody": {
+    "message": "LootClaimer залишиться безкоштовним. За бажанням ви можете підтримати проєкт."
+  },
+  "supportBuyCoffee": {
+    "message": "Пригостити кавою"
+  },
+  "supportMaybeLater": {
+    "message": "Можливо, пізніше"
+  },
+  "supportDontShowAgain": {
+    "message": "Більше не показувати"
+  },
+  "footerSupport": {
+    "message": "Підтримати"
+  },
+  "footerGitHub": {
+    "message": "GitHub"
+  },
+  "footerReportProblem": {
+    "message": "Повідомити про проблему"
+  },
+  "footerStarGitHub": {
+    "message": "Поставити зірку на GitHub"
+  },
+  "aboutTitle": {
+    "message": "Про розширення"
+  },
+  "disclaimer": {
+    "message": "Незалежне неофіційне розширення. Деякі магазини обмежують автоматичні дії."
+  }
+}

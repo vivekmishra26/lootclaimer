@@ -1,0 +1,101 @@
+{
+  "games": {
+    "message": "게임"
+  },
+  "library": {
+    "message": "라이브러리"
+  },
+  "settings": {
+    "message": "설정"
+  },
+  "activity": {
+    "message": "활동"
+  },
+  "checkNow": {
+    "message": "지금 확인"
+  },
+  "claim": {
+    "message": "받기"
+  },
+  "claimAll": {
+    "message": "모두 받기"
+  },
+  "openOffer": {
+    "message": "열기"
+  },
+  "hideOffer": {
+    "message": "숨기기"
+  },
+  "restoreOffer": {
+    "message": "다시 표시"
+  },
+  "freeNow": {
+    "message": "현재 무료"
+  },
+  "comingNext": {
+    "message": "출시 예정"
+  },
+  "searchGames": {
+    "message": "게임 검색"
+  },
+  "searchLibrary": {
+    "message": "라이브러리 검색"
+  },
+  "allowAccess": {
+    "message": "접근 허용"
+  },
+  "back": {
+    "message": "뒤로"
+  },
+  "next": {
+    "message": "다음"
+  },
+  "copyCode": {
+    "message": "코드 복사"
+  },
+  "retry": {
+    "message": "다시 시도"
+  },
+  "allOffers": {
+    "message": "모든 혜택"
+  },
+  "extName": {
+    "message": "LootClaimer: 무료 게임"
+  },
+  "extDescription": {
+    "message": "선택한 스토어에서 무료 게임을 찾고 받으세요."
+  },
+  "supportPromptTitle": {
+    "message": "게임을 받았습니다"
+  },
+  "supportPromptBody": {
+    "message": "LootClaimer는 앞으로도 무료입니다. 원하시면 프로젝트를 후원할 수 있습니다."
+  },
+  "supportBuyCoffee": {
+    "message": "커피 한 잔 후원"
+  },
+  "supportMaybeLater": {
+    "message": "나중에"
+  },
+  "supportDontShowAgain": {
+    "message": "다시 표시하지 않기"
+  },
+  "footerSupport": {
+    "message": "후원"
+  },
+  "footerGitHub": {
+    "message": "GitHub"
+  },
+  "footerReportProblem": {
+    "message": "문제 신고"
+  },
+  "footerStarGitHub": {
+    "message": "GitHub에서 별표 추가"
+  },
+  "aboutTitle": {
+    "message": "정보"
+  },
+  "disclaimer": {
+    "message": "스토어와 제휴하지 않은 비공식 확장 프로그램입니다. 일부 스토어는 자동 작업을 제한합니다."
+  }
+}

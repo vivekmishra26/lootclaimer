@@ -1,0 +1,101 @@
+{
+  "games": {
+    "message": "ゲーム"
+  },
+  "library": {
+    "message": "ライブラリ"
+  },
+  "settings": {
+    "message": "設定"
+  },
+  "activity": {
+    "message": "履歴"
+  },
+  "checkNow": {
+    "message": "今すぐ確認"
+  },
+  "claim": {
+    "message": "入手"
+  },
+  "claimAll": {
+    "message": "すべて入手"
+  },
+  "openOffer": {
+    "message": "開く"
+  },
+  "hideOffer": {
+    "message": "非表示"
+  },
+  "restoreOffer": {
+    "message": "再表示"
+  },
+  "freeNow": {
+    "message": "現在無料"
+  },
+  "comingNext": {
+    "message": "近日公開"
+  },
+  "searchGames": {
+    "message": "ゲームを検索"
+  },
+  "searchLibrary": {
+    "message": "ライブラリを検索"
+  },
+  "allowAccess": {
+    "message": "アクセスを許可"
+  },
+  "back": {
+    "message": "戻る"
+  },
+  "next": {
+    "message": "次へ"
+  },
+  "copyCode": {
+    "message": "コードをコピー"
+  },
+  "retry": {
+    "message": "再試行"
+  },
+  "allOffers": {
+    "message": "すべてのオファー"
+  },
+  "extName": {
+    "message": "LootClaimer: 無料ゲーム"
+  },
+  "extDescription": {
+    "message": "選択したストアで無料ゲームを見つけて入手できます。"
+  },
+  "supportPromptTitle": {
+    "message": "ゲームを入手しました"
+  },
+  "supportPromptBody": {
+    "message": "LootClaimer は今後も無料です。ご希望の方はプロジェクトを支援できます。"
+  },
+  "supportBuyCoffee": {
+    "message": "コーヒーをおごる"
+  },
+  "supportMaybeLater": {
+    "message": "後で"
+  },
+  "supportDontShowAgain": {
+    "message": "今後表示しない"
+  },
+  "footerSupport": {
+    "message": "支援する"
+  },
+  "footerGitHub": {
+    "message": "GitHub"
+  },
+  "footerReportProblem": {
+    "message": "問題を報告"
+  },
+  "footerStarGitHub": {
+    "message": "GitHub でスターを付ける"
+  },
+  "aboutTitle": {
+    "message": "概要"
+  },
+  "disclaimer": {
+    "message": "各ストアとは無関係の非公式拡張機能です。ストアによっては自動操作が制限されます。"
+  }
+}

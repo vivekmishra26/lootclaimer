@@ -4,7 +4,7 @@
     "description": "Extension name shown in the browser."
   },
   "extDescription": {
-    "message": "Automatically claim free games from Epic, Steam, GOG, IndieGala, Prime Gaming and itch.io. Just stay signed in.",
+    "message": "Find free games and assets across nine stores. Claim eligible offers automatically and review manual giveaways.",
     "description": "Extension description shown in the browser and stores."
   },
   "supportPromptTitle": {
@@ -48,7 +48,67 @@
     "description": "About section heading."
   },
   "disclaimer": {
-    "message": "LootClaimer is unofficial and not affiliated with any store. Automated claiming may be restricted by store terms. No data leaves your browser.",
+    "message": "LootClaimer is unofficial and not affiliated with any store. Some stores restrict automated claims. Store requests go directly to those stores.",
     "description": "Short disclaimer shown in the About section."
+  },
+  "games": {
+    "message": "Games"
+  },
+  "library": {
+    "message": "Library"
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "activity": {
+    "message": "Activity"
+  },
+  "checkNow": {
+    "message": "Check now"
+  },
+  "claim": {
+    "message": "Claim"
+  },
+  "claimAll": {
+    "message": "Claim all"
+  },
+  "openOffer": {
+    "message": "Open"
+  },
+  "hideOffer": {
+    "message": "Hide"
+  },
+  "restoreOffer": {
+    "message": "Restore"
+  },
+  "freeNow": {
+    "message": "Free now"
+  },
+  "comingNext": {
+    "message": "Coming next"
+  },
+  "searchGames": {
+    "message": "Search games"
+  },
+  "searchLibrary": {
+    "message": "Search library"
+  },
+  "allowAccess": {
+    "message": "Allow access"
+  },
+  "back": {
+    "message": "Back"
+  },
+  "next": {
+    "message": "Next"
+  },
+  "copyCode": {
+    "message": "Copy code"
+  },
+  "retry": {
+    "message": "Retry"
+  },
+  "allOffers": {
+    "message": "All offers"
   }
 }

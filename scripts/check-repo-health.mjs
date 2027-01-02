@@ -123,7 +123,7 @@ for (const rel of urlFiles) {
       const githubRootOk = url.pathname === '/' || url.pathname === '/new';
       if (!url.pathname.startsWith('/vivekmishra26') && !githubRootOk) fail(`${rel}: GitHub URL is not under vivekmishra26: ${raw}`);
     } else if (host === 'buymeacoffee.com') {
-      if (url.pathname !== '/vivek.mishra' && url.pathname !== '/vivek.mishra/') fail(`${rel}: BMC URL is not vivek.mishra: ${raw}`);
+      if (url.pathname !== '/vivek.x' && url.pathname !== '/vivek.x/') fail(`${rel}: BMC URL is not vivek.x: ${raw}`);
     } else if (host === 'img.shields.io' || host === 'shields.io') {
       if (!raw.includes('vivekmishra26/lootclaimer') && !/badge\//.test(raw)) fail(`${rel}: badge URL does not point at the repo: ${raw}`);
     } else if (host === 'vivekmishra26.github.io') {
@@ -153,8 +153,8 @@ if (funding && typeof funding === 'object') {
     fail(`.github/FUNDING.yml must have exactly github and buy_me_a_coffee, got ${keys.join(', ')}`);
   }
   if (JSON.stringify(funding.github) !== JSON.stringify(['vivekmishra26'])) fail('.github/FUNDING.yml github entry must be [vivekmishra26]');
-  if (funding.buy_me_a_coffee !== 'vivek.mishra' && !(Array.isArray(funding.buy_me_a_coffee) && funding.buy_me_a_coffee[0] === 'vivek.mishra')) {
-    fail('.github/FUNDING.yml buy_me_a_coffee must be vivek.mishra');
+  if (funding.buy_me_a_coffee !== 'vivek.x' && !(Array.isArray(funding.buy_me_a_coffee) && funding.buy_me_a_coffee[0] === 'vivek.x')) {
+    fail('.github/FUNDING.yml buy_me_a_coffee must be vivek.x');
   }
 } else {
   fail('.github/FUNDING.yml did not parse to an object');

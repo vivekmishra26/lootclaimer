@@ -1,0 +1,101 @@
+{
+  "games": {
+    "message": "Игры"
+  },
+  "library": {
+    "message": "Библиотека"
+  },
+  "settings": {
+    "message": "Настройки"
+  },
+  "activity": {
+    "message": "Журнал"
+  },
+  "checkNow": {
+    "message": "Проверить"
+  },
+  "claim": {
+    "message": "Забрать"
+  },
+  "claimAll": {
+    "message": "Забрать всё"
+  },
+  "openOffer": {
+    "message": "Открыть"
+  },
+  "hideOffer": {
+    "message": "Скрыть"
+  },
+  "restoreOffer": {
+    "message": "Показать"
+  },
+  "freeNow": {
+    "message": "Бесплатно сейчас"
+  },
+  "comingNext": {
+    "message": "Скоро"
+  },
+  "searchGames": {
+    "message": "Найти игру"
+  },
+  "searchLibrary": {
+    "message": "Поиск в библиотеке"
+  },
+  "allowAccess": {
+    "message": "Разрешить доступ"
+  },
+  "back": {
+    "message": "Назад"
+  },
+  "next": {
+    "message": "Далее"
+  },
+  "copyCode": {
+    "message": "Скопировать код"
+  },
+  "retry": {
+    "message": "Повторить"
+  },
+  "allOffers": {
+    "message": "Все предложения"
+  },
+  "extName": {
+    "message": "LootClaimer: Бесплатные игры"
+  },
+  "extDescription": {
+    "message": "Находите и забирайте бесплатные игры в выбранных магазинах."
+  },
+  "supportPromptTitle": {
+    "message": "Игры получены"
+  },
+  "supportPromptBody": {
+    "message": "LootClaimer останется бесплатным. При желании вы можете поддержать проект."
+  },
+  "supportBuyCoffee": {
+    "message": "Угостить кофе"
+  },
+  "supportMaybeLater": {
+    "message": "Позже"
+  },
+  "supportDontShowAgain": {
+    "message": "Больше не показывать"
+  },
+  "footerSupport": {
+    "message": "Поддержать"
+  },
+  "footerGitHub": {
+    "message": "GitHub"
+  },
+  "footerReportProblem": {
+    "message": "Сообщить о проблеме"
+  },
+  "footerStarGitHub": {
+    "message": "Поставить звезду на GitHub"
+  },
+  "aboutTitle": {
+    "message": "О расширении"
+  },
+  "disclaimer": {
+    "message": "Независимое неофициальное расширение. Некоторые магазины ограничивают автоматические действия."
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "games": {
+    "message": "Hry"
+  },
+  "library": {
+    "message": "Knihovna"
+  },
+  "settings": {
+    "message": "Nastavení"
+  },
+  "activity": {
+    "message": "Aktivita"
+  },
+  "checkNow": {
+    "message": "Zkontrolovat"
+  },
+  "claim": {
+    "message": "Získat"
+  },
+  "claimAll": {
+    "message": "Získat vše"
+  },
+  "openOffer": {
+    "message": "Otevřít"
+  },
+  "hideOffer": {
+    "message": "Skrýt"
+  },
+  "restoreOffer": {
+    "message": "Obnovit"
+  },
+  "freeNow": {
+    "message": "Nyní zdarma"
+  },
+  "comingNext": {
+    "message": "Již brzy"
+  },
+  "searchGames": {
+    "message": "Hledat hry"
+  },
+  "searchLibrary": {
+    "message": "Hledat v knihovně"
+  },
+  "allowAccess": {
+    "message": "Povolit přístup"
+  },
+  "back": {
+    "message": "Zpět"
+  },
+  "next": {
+    "message": "Další"
+  },
+  "copyCode": {
+    "message": "Kopírovat kód"
+  },
+  "retry": {
+    "message": "Zkusit znovu"
+  },
+  "allOffers": {
+    "message": "Všechny nabídky"
+  },
+  "extName": {
+    "message": "LootClaimer: Hry zdarma"
+  },
+  "extDescription": {
+    "message": "Najděte a získejte hry zdarma ve vybraných obchodech."
+  },
+  "supportPromptTitle": {
+    "message": "Hry získány"
+  },
+  "supportPromptBody": {
+    "message": "LootClaimer zůstane zdarma. Pokud chcete, můžete projekt podpořit."
+  },
+  "supportBuyCoffee": {
+    "message": "Pozvat na kávu"
+  },
+  "supportMaybeLater": {
+    "message": "Možná později"
+  },
+  "supportDontShowAgain": {
+    "message": "Příště nezobrazovat"
+  },
+  "footerSupport": {
+    "message": "Podpořit"
+  },
+  "footerGitHub": {
+    "message": "GitHub"
+  },
+  "footerReportProblem": {
+    "message": "Nahlásit problém"
+  },
+  "footerStarGitHub": {
+    "message": "Přidat hvězdičku na GitHubu"
+  },
+  "aboutTitle": {
+    "message": "O rozšíření"
+  },
+  "disclaimer": {
+    "message": "Nezávislé neoficiální rozšíření. Některé obchody omezují automatické akce."
+  }
+}

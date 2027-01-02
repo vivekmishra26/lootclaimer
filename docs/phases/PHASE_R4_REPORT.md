@@ -3,7 +3,7 @@
 ## What was built
 
 - Root files: `README.md` (old version kept for R4 and replaced in R5), `LICENSE` (`Copyright (c) 2026 vivekmishra26`), `CHANGELOG.md` (1.0.0 and 1.1.0), `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` (Contributor Covenant 2.1), `SECURITY.md`, `PRIVACY.md`, `.editorconfig`, `.nvmrc` (24), `.gitattributes`, `.gitignore` audit, `.markdownlint.json`.
-- `.github/`: `FUNDING.yml` (exactly `github: [vivekmishra26]` and `buy_me_a_coffee: vivek.mishra`), `ISSUE_TEMPLATE/` (`config.yml`, `problem-report.yml`, `store-changed.yml`, `feature-request.yml`, `new-store-request.yml`), `PULL_REQUEST_TEMPLATE.md`, `dependabot.yml`, `labeler.yml`, `labels.yml`.
+- `.github/`: `FUNDING.yml` (exactly `github: [vivekmishra26]` and `buy_me_a_coffee: vivek.x`), `ISSUE_TEMPLATE/` (`config.yml`, `problem-report.yml`, `store-changed.yml`, `feature-request.yml`, `new-store-request.yml`), `PULL_REQUEST_TEMPLATE.md`, `dependabot.yml`, `labeler.yml`, `labels.yml`.
 - Workflows: `checks.yml` (`.nvmrc`, cache, compile, test, both builds, diff-manifest, permission-diff, repo health, extensibility, canary), `canary.yml` (workflow_dispatch, opens or updates one `store-changed` issue on failure), `codeql.yml`, `labeler.yml`, `pages.yml`, `release.yml` (R6 verifies it).
 - Docs: `docs/ARCHITECTURE.md` (Mermaid diagram + safety rails), `docs/ADDING_A_STORE.md` (worked itch.io example), `docs/PERMISSIONS.md`, `docs/TROUBLESHOOTING.md`; `docs/PRIVACY.md` now points to the root `PRIVACY.md`.
 - Scripts: `scripts/check-repo-health.mjs`, `scripts/list-network-hosts.mjs` (writes the host appendix in `PRIVACY.md`), `scripts/assert-extensible.mjs` (commit diff mode plus tree consistency mode for CI).

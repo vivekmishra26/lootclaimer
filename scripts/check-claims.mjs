@@ -44,7 +44,8 @@ for (const rel of files) {
   const text = stripCode(raw);
   const lines = text.split('\n');
   for (let i = 0; i < lines.length; i += 1) {
-    const line = lines[i];
+    // Contributor process language is not a claim of store verification.
+    const line = lines[i].replace(/\bverified phases\b/gi, 'phases');
     if (!/\bverified\b/i.test(line)) continue;
     if (NEGATED_VERIFIED.test(line)) continue;
     problems.push(`${rel}:${i + 1}: positive "verified" claim without negation: ${line.trim().slice(0, 120)}`);

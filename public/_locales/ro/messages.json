@@ -1,0 +1,101 @@
+{
+  "games": {
+    "message": "Jocuri"
+  },
+  "library": {
+    "message": "Bibliotecă"
+  },
+  "settings": {
+    "message": "Setări"
+  },
+  "activity": {
+    "message": "Activitate"
+  },
+  "checkNow": {
+    "message": "Verifică acum"
+  },
+  "claim": {
+    "message": "Obține"
+  },
+  "claimAll": {
+    "message": "Obține tot"
+  },
+  "openOffer": {
+    "message": "Deschide"
+  },
+  "hideOffer": {
+    "message": "Ascunde"
+  },
+  "restoreOffer": {
+    "message": "Arată"
+  },
+  "freeNow": {
+    "message": "Gratuite acum"
+  },
+  "comingNext": {
+    "message": "În curând"
+  },
+  "searchGames": {
+    "message": "Caută jocuri"
+  },
+  "searchLibrary": {
+    "message": "Caută în bibliotecă"
+  },
+  "allowAccess": {
+    "message": "Permite accesul"
+  },
+  "back": {
+    "message": "Înapoi"
+  },
+  "next": {
+    "message": "Înainte"
+  },
+  "copyCode": {
+    "message": "Copiază codul"
+  },
+  "retry": {
+    "message": "Reîncearcă"
+  },
+  "allOffers": {
+    "message": "Toate ofertele"
+  },
+  "extName": {
+    "message": "LootClaimer: Jocuri gratuite"
+  },
+  "extDescription": {
+    "message": "Găsește și obține jocuri gratuite în magazinele alese."
+  },
+  "supportPromptTitle": {
+    "message": "Jocuri obținute"
+  },
+  "supportPromptBody": {
+    "message": "LootClaimer va rămâne gratuit. Poți susține proiectul dacă dorești."
+  },
+  "supportBuyCoffee": {
+    "message": "Oferă o cafea"
+  },
+  "supportMaybeLater": {
+    "message": "Mai târziu"
+  },
+  "supportDontShowAgain": {
+    "message": "Nu mai afișa"
+  },
+  "footerSupport": {
+    "message": "Susține"
+  },
+  "footerGitHub": {
+    "message": "GitHub"
+  },
+  "footerReportProblem": {
+    "message": "Raportează o problemă"
+  },
+  "footerStarGitHub": {
+    "message": "Acordă o stea pe GitHub"
+  },
+  "aboutTitle": {
+    "message": "Despre"
+  },
+  "disclaimer": {
+    "message": "Extensie independentă și neoficială. Unele magazine limitează acțiunile automate."
+  }
+}

@@ -52,6 +52,9 @@ if (problems.length === 0) {
       check(existsSync(join(out, 'LICENSE')), `${name}: LICENSE missing`);
 
       const allFiles = execFileSync('unzip', ['-Z1', zipPath], { encoding: 'utf8' }).split('\n').filter(Boolean);
+      const popupCode = allFiles.filter(f => f.endsWith('.js')).map(f => readFileSync(join(out, f), 'utf8')).join('\n');
+      check(popupCode.includes('Raw HTML is disabled in LootClaimer'), `${name}: missing raw HTML guard`);
+      check(!/\.innerHTML\s*=\s*[a-zA-Z_$]/.test(popupCode), `${name}: dynamic raw HTML assignment`);
       const maps = allFiles.filter((f) => f.endsWith('.map'));
       check(maps.length === 0, `${name}: contains source maps: ${maps.slice(0, 3).join(', ')}`);
       const tests = allFiles.filter((f) => /(^|\/)(tests?|fixtures?)\//.test(f));

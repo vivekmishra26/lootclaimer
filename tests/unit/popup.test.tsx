@@ -83,13 +83,13 @@ describe('games feed helpers', () => {
   it('counts only claimable games in the badge', () => {
     const state = stateWith({
       games: {
-        gog: {
-          current: [g('gog', 'a', 'A'), g('gog', 'b', 'B')],
-          upcoming: [g('gog', 'c', 'C')],
+        steam: {
+          current: [g('steam', 'a', 'A'), g('steam', 'b', 'B')],
+          upcoming: [g('steam', 'c', 'C')],
           fetchedAt: NOW,
         },
       },
-      claimed: { gog: { b: NOW } },
+      claimed: { steam: { b: NOW } },
     });
     expect(unclaimedCount(state, NOW)).toBe(1);
   });
@@ -181,7 +181,7 @@ describe('GameCard component', () => {
   it('calls onClaim when Claim is pressed, and hides Claim for owned games', async () => {
     const onClaim = vi.fn();
     const feed = buildGamesFeed(
-      stateWith({ games: { gog: { current: [g('gog', 'x', 'X'), g('gog', 'y', 'Y')], upcoming: [], fetchedAt: NOW } }, claimed: { gog: { y: NOW } } }),
+      stateWith({ games: { steam: { current: [g('steam', 'x', 'X'), g('steam', 'y', 'Y')], upcoming: [], fetchedAt: NOW } }, claimed: { steam: { y: NOW } } }),
       NOW,
     )[0]!;
     const fresh = await render(

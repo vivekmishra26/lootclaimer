@@ -1,0 +1,110 @@
+/* The selected tab must change in the same frame as its panel. */
+.app .tabs .tab { transition-property: transform; }
+.queue-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.queue-actions .btn { min-height: 36px; }
+[aria-label="Claim queue controls"] { overflow-wrap: anywhere; }
+
+.app .panel-inner { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.app .panel-inner > * { min-width: 0; }
+.app .panel-inner .setup-guide { margin-top: 0; }
+.app .action-note, .app .health-feedback { position: sticky; z-index: 3; background: var(--surface); }
+.app .action-note { top: 122px; justify-content: space-between; }
+.app .health-feedback { bottom: 0; padding: 8px; border-radius: 8px; }
+.app .setup-guide .setup-store, .app .store-links, .app .dialog-footer { flex-wrap: wrap; }
+.app .store-links, .app .log-body, .app .health-main, .app .pending-main { min-width: 0; overflow-wrap: anywhere; }
+.app .setup-guide .setup-store { row-gap: 5px; }
+.app .banner > div, .app .banner > span { min-width: 0; overflow-wrap: anywhere; }
+.app .setup-guide button, .app .queue-actions button { white-space: normal; }
+.app .panel :is(button, a, input, select) { scroll-margin-top: 135px; }
+@media (min-width: 100px) and (max-width: 399px) {
+  html:root, html body { width: 100vw; }
+  .app .tab { padding-inline: 4px; font-size: 12px; }
+  .app .tab svg { display: none; }
+  .app .store-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .app .field, .app .pending-item, .app .health-row { flex-wrap: wrap; }
+  .app .field > * { max-width: 100%; }
+}
+@media (min-height: 200px) and (max-height: 599px) {
+  html:root, html body { height: 100vh; }
+}
+
+.app .pending-actions { flex-wrap: wrap; min-width: 0; }
+.app .pending-item { flex-wrap: wrap; }
+.app .pending-code { white-space: normal; overflow-wrap: anywhere; }
+.app .store-main .switch { flex-shrink: 0; }
+
+.app .store-main .switch-row { flex-shrink: 0; font-size: 12px; }
+.app .store-chip .chip-name { min-height: 24px; }
+.app .store-chip[data-status="refused"] .chip-dot { background: var(--gold); }
+.app .queue-results { margin-top: 8px; }
+.app .queue-results summary { cursor: pointer; padding-block: 6px; font-weight: 600; }
+.app .queue-results p { padding-block: 6px; }
+.app .queue-results button { display: block; margin-top: 6px; }
+
+.app .claim-progress { align-items: flex-start; }
+.app .claim-progress .claim-ring { margin-top: 2px; }
+.app .claim-current { display: flex; align-items: center; gap: 6px; }
+.app .claim-current .claim-progress-now { flex: 1; min-width: 0; margin: 0; }
+.app .claim-queue-list { max-height: 146px; gap: 0; }
+.app .claim-queue-item { padding-block: 5px; }
+.app .claim-queue-item + .claim-queue-item { border-top: 1px solid var(--glass-border); }
+.app .queue-game { flex: 1; display: grid; min-width: 0; gap: 2px; }
+.app .queue-game .claim-queue-title, .app .claim-current .claim-progress-now {
+  white-space: normal; overflow-wrap: anywhere; line-height: 1.35;
+}
+.app .queue-skip {
+  flex: none; min-height: 32px; min-width: 48px; padding: 4px 9px;
+  font: inherit; font-size: 12px; font-weight: 600; border-radius: 9px;
+  border: 1px solid var(--glass-border); background: var(--surface); color: var(--link-text);
+  cursor: pointer;
+}
+.app .queue-skip:hover { background: var(--surface-2); }
+.app .queue-skip:focus-visible { outline: 2px solid var(--link-text); outline-offset: 1px; }
+.app .queue-skip:disabled { cursor: wait; opacity: .65; }
+.app .skip-note { margin: 0 0 3px; color: var(--muted); font-size: 11px; line-height: 1.4; }
+
+/* Let a review explanation use the card width, including on narrow Firefox panels. */
+.app .card-review {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  gap: 8px 10px;
+  align-items: start;
+}
+.app .card-review .card-cover { width: 54px; height: 42px; }
+.app .card-review .card-state { line-height: 1.4; overflow-wrap: anywhere; }
+.app .card-review .card-actions {
+  grid-column: 1 / -1;
+  flex-flow: row wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+.app .card-review .card-actions button { min-height: 32px; margin: 0; }
+.app .card-review .card-actions .offer-hide { margin-inline-start: auto; }
+
+.app .build-version { font-size: 11px; color: var(--muted); white-space: nowrap; }
+@media (max-width: 350px) {
+  .app .brand-wrap { gap: 5px; }
+  .app .build-version { font-size: 10px; }
+}
+
+/* Keep status and controls aligned at both standard and narrow popup widths. */
+.app .store-row { gap: 8px; padding-block: 12px; }
+.app .store-main { align-items: flex-start; }
+.app .store-main > div { min-width: 0; overflow-wrap: anywhere; }
+.app .store-controls { align-items: stretch; flex-direction: column; }
+.app .store-links { gap: 6px; justify-content: flex-start; }
+.app .store-links .login { margin-inline-start: auto; }
+.app .store-links .btn, .app .store-links .login { min-height: 32px; }
+.app .manual-method { display: flex; align-items: center; gap: 8px; min-height: 24px; color: var(--muted); font-size: 12.5px; }
+.app .manual-method::before { content: '↗'; width: 40px; text-align: center; border-radius: 12px; background: var(--surface-2); color: var(--on-soft); font-size: 16px; }
+.app .store-row .hint { margin: 0; line-height: 1.5; }
+.app .login-feedback { padding: 8px 10px; border-radius: 9px; background: var(--surface-2); color: var(--text); }
+.app .store-row .hint a { color: var(--on-soft); text-underline-offset: 2px; }
+.app .store-chip .chip-session { margin-inline-start: 14px; color: var(--success); font-weight: 600; font-size: 12px; }
+.app .store-chip .chip-grant { min-height: 26px; display: inline-flex; align-items: center; max-width: calc(100% - 14px); }
+.app .store-chip:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.app .store-chip[data-status="tab-needed"] .chip-dot { background: var(--gold); }
+@media (max-width: 365px) {
+  .app .store-links .access { flex-basis: 100%; }
+  .app .store-links .login { margin-inline-start: 0; }
+}

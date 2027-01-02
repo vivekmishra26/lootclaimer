@@ -127,4 +127,23 @@ if (failed) {
   process.exit(1);
 }
 const requested = rows.filter((r) => !r.linkOnly).length;
+// Informational: hosts that appear in test fixtures (store listing data such as cover images).
+// They are never hardcoded in shipped code and are loaded only through <img src> when covers are on.
+const fixtureHosts = new Set();
+function walkFixtures(dir) {
+  if (!existsSync(join(root, dir))) return;
+  for (const name of readdirSync(join(root, dir))) {
+    const rel = `${dir}/${name}`;
+    if (statSync(join(root, rel)).isDirectory()) walkFixtures(rel);
+    else if (/\.(json|html|txt)$/.test(name)) {
+      const text = readFileSync(join(root, rel), 'utf8');
+      for (const m of text.matchAll(/https?:\/\/([a-z0-9.-]+\.[a-z]{2,})/gi)) fixtureHosts.add(m[1].toLowerCase());
+    }
+  }
+}
+walkFixtures('tests/fixtures');
+if (fixtureHosts.size > 0) {
+  console.log(`[list-network-hosts] fixture data hosts (cover images and store pages, not requested by shipped code): ${[...fixtureHosts].sort().join(', ')}`);
+}
+
 console.log(`[list-network-hosts] OK: ${rows.length} hosts (${requested} requested, ${rows.length - requested} link only), all accounted for; no forbidden network APIs`);

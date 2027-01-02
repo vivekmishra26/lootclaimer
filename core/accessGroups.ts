@@ -16,6 +16,9 @@ export const ACCESS_GROUP_ORIGINS: Record<AccessGroupId, readonly string[]> = {
   microsoft: ['https://account.microsoft.com/*', 'https://www.microsoft.com/*'],
   legacyGames: ['https://promo.legacygames.com/*', 'https://legacygames.com/*'],
   itch: ['https://itch.io/*', 'https://*.itch.io/*'],
+  fab: ['https://www.fab.com/*'],
+  fanatical: ['https://www.fanatical.com/*'],
+  ubisoft: ['https://store.ubisoft.com/*'],
   steamApi: ['https://api.steampowered.com/*'],
 };
 
@@ -35,7 +38,7 @@ export const LUNA_REGIONAL_HOSTS: readonly string[] = [
   'luna.amazon.se',
 ];
 
-export type RuntimeScriptId = 'epic' | 'gog' | 'indiegala' | 'primegaming' | 'microsoft' | 'legacygames' | 'itch';
+export type RuntimeScriptId = 'epic' | 'gog' | 'indiegala' | 'primegaming' | 'microsoft' | 'legacygames' | 'itch' | 'fab';
 
 export interface RuntimeScriptDef {
   group: AccessGroupId;
@@ -46,11 +49,12 @@ export interface RuntimeScriptDef {
 
 /** Content scripts registered at runtime after their host permission is granted. Key = entrypoint name. */
 export const RUNTIME_CONTENT_SCRIPTS: Record<RuntimeScriptId, RuntimeScriptDef> = {
+  fab: { group: 'fab', matches: ['https://www.fab.com/*'], runAt: 'document_idle', allFrames: false },
   epic: { group: 'epicStore', matches: ['https://store.epicgames.com/*'], runAt: 'document_idle', allFrames: false },
   gog: { group: 'gog', matches: ['https://www.gog.com/*'], runAt: 'document_idle', allFrames: false },
   indiegala: {
     group: 'indieGala',
-    matches: ['https://freebies.indiegala.com/*'],
+    matches: ['https://freebies.indiegala.com/*', 'https://www.indiegala.com/*'],
     runAt: 'document_idle',
     allFrames: false,
   },
@@ -64,7 +68,7 @@ export const RUNTIME_CONTENT_SCRIPTS: Record<RuntimeScriptId, RuntimeScriptDef> 
     group: 'microsoft',
     matches: ['https://account.microsoft.com/*', 'https://www.microsoft.com/*'],
     runAt: 'document_idle',
-    allFrames: true,
+    allFrames: false,
   },
   legacygames: {
     group: 'legacyGames',

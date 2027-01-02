@@ -33,7 +33,8 @@ export function isClaimed(
   platform: PlatformId,
   gameKey: string,
 ): boolean {
-  return Boolean(claimed[platform]?.[gameKey]);
+  const map = claimed[platform];
+  return !!map && Object.hasOwn(map, gameKey) && Number.isFinite(map[gameKey]);
 }
 
 export function isRegionUnavailable(

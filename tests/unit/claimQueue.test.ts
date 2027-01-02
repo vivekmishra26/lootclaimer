@@ -94,7 +94,7 @@ describe('ClaimQueue', () => {
       startTab: async (task) => {
         events.push(`start:${task.game.key}`);
       },
-      waitEpicDone: async (task) => {
+      waitTabDone: async (task) => {
         events.push(`wait:${task.game.key}`);
         await new Promise<void>((r) => {
           releaseEpic = () => {
@@ -125,15 +125,23 @@ describe('ClaimQueue', () => {
     expect(events).toEqual(['start:e1', 'wait:e1', 'done:e1', 'start:e2', 'wait:e2', 'done:e2']);
   });
 
-  it('opens other stores 3 seconds apart without waiting for the tab to finish', async () => {
+  it('runs other stores one at a time and waits for each tab before the next', async () => {
     const clock = makeClock();
-    const starts: string[] = [];
-    const waitEpicDone = vi.fn(async () => undefined);
+    const events: string[] = [];
+    let release!: () => void;
     const queue = new ClaimQueue({
       startTab: async (task) => {
-        starts.push(`${task.game.key}@${clock.now()}`);
+        events.push(`start:${task.game.key}@${clock.now()}`);
       },
-      waitEpicDone,
+      waitTabDone: async (task) => {
+        events.push(`wait:${task.game.key}`);
+        await new Promise<void>((r) => {
+          release = () => {
+            events.push(`done:${task.game.key}`);
+            r();
+          };
+        });
+      },
       sleep: clock.sleep,
       random: () => 0,
     });
@@ -141,10 +149,41 @@ describe('ClaimQueue', () => {
       { platform: 'steam', game: g('steam', 's1') },
       { platform: 'gog', game: g('gog', 'g1') },
     ]);
+    await vi.waitFor(() => expect(events).toEqual(['start:s1@0', 'wait:s1']));
+    // The second tab must not open while the first claim tab is still open.
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(events.some((e) => e.startsWith('start:g1'))).toBe(false);
+    release();
+    await vi.waitFor(() => expect(events.some((e) => e.startsWith('start:g1'))).toBe(true));
+    expect(events.findIndex((e) => e.startsWith('start:g1'))).toBeGreaterThan(events.indexOf('done:s1'));
+    expect(clock.sleeps).toContain(OTHER_TAB_SPACING);
+    release();
     await queue.idle();
-    expect(starts[0]).toBe('s1@0');
-    expect(starts[1]).toBe(`g1@${OTHER_TAB_SPACING}`);
-    expect(waitEpicDone).not.toHaveBeenCalled();
+    expect(events).toEqual(['start:s1@0', 'wait:s1', 'done:s1', `start:g1@${OTHER_TAB_SPACING}`, 'wait:g1', 'done:g1']);
+  });
+
+  it('reports queue progress for the popup', async () => {
+    const clock = makeClock();
+    const seen: string[] = [];
+    const queue = new ClaimQueue({
+      startTab: async () => undefined,
+      waitTabDone: async () => undefined,
+      sleep: clock.sleep,
+      random: () => 0,
+      onChange: (p) =>
+        seen.push(
+          `${p.current?.game.key ?? '-'}|${p.done}|${p.pending}|${p.total}|${p.queued.map((t) => t.game.key).join(',')}`,
+        ),
+    });
+    queue.enqueueMany([
+      { platform: 'steam', game: g('steam', 'a') },
+      { platform: 'gog', game: g('gog', 'b') },
+    ]);
+    await queue.idle();
+    expect(seen).toContain('a|0|2|2|b');
+    expect(seen).toContain('b|1|1|2|');
+    expect(seen[seen.length - 1]).toBe('-|0|0|0|');
   });
 
   it('keeps going when one tab fails to open', async () => {
@@ -155,7 +194,7 @@ describe('ClaimQueue', () => {
         if (task.game.key === 'bad') throw new Error('tab failed');
         starts.push(task.game.key);
       },
-      waitEpicDone: async () => undefined,
+      waitTabDone: async () => undefined,
       sleep: clock.sleep,
       random: () => 0,
     });
@@ -165,5 +204,41 @@ describe('ClaimQueue', () => {
     ]);
     await queue.idle();
     expect(starts).toEqual(['good']);
+  });
+});
+
+describe('queue reliability regressions', () => {
+  it('deduplicates active and waiting games across repeated clicks', async () => {
+    const starts: string[] = [];
+    const queue = new ClaimQueue({
+      startTab: async task => { starts.push(`${task.platform}:${task.game.key}`); },
+      waitTabDone: async () => undefined,
+      sleep: async () => undefined,
+      random: () => 0,
+    });
+    const a = { platform: 'steam' as const, game: g('steam', 'same') };
+    const b = { platform: 'gog' as const, game: g('gog', 'same') };
+    queue.enqueueMany([a, a, b]);
+    queue.enqueue(a);
+    queue.enqueue(b);
+    await queue.idle();
+    expect(starts).toEqual(['steam:same', 'gog:same']);
+    queue.enqueue(a);
+    await queue.idle();
+    expect(starts).toHaveLength(3);
+  });
+
+  it('paces failed attempts before starting another game', async () => {
+    const clock = makeClock();
+    const starts: number[] = [];
+    const queue = new ClaimQueue({
+      startTab: async () => { starts.push(clock.now()); throw new Error('unavailable'); },
+      waitTabDone: async () => undefined,
+      sleep: clock.sleep,
+      random: () => 0,
+    });
+    queue.enqueueMany(['a', 'b'].map(key => ({ platform: 'steam' as const, game: g('steam', key) })));
+    await queue.idle();
+    expect(starts).toEqual([0, OTHER_TAB_SPACING]);
   });
 });

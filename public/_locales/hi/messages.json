@@ -1,0 +1,101 @@
+{
+  "games": {
+    "message": "गेम"
+  },
+  "library": {
+    "message": "लाइब्रेरी"
+  },
+  "settings": {
+    "message": "सेटिंग"
+  },
+  "activity": {
+    "message": "गतिविधि"
+  },
+  "checkNow": {
+    "message": "अभी जाँचें"
+  },
+  "claim": {
+    "message": "पाएँ"
+  },
+  "claimAll": {
+    "message": "सभी पाएँ"
+  },
+  "openOffer": {
+    "message": "खोलें"
+  },
+  "hideOffer": {
+    "message": "छिपाएँ"
+  },
+  "restoreOffer": {
+    "message": "फिर दिखाएँ"
+  },
+  "freeNow": {
+    "message": "अभी मुफ़्त"
+  },
+  "comingNext": {
+    "message": "जल्द उपलब्ध"
+  },
+  "searchGames": {
+    "message": "गेम खोजें"
+  },
+  "searchLibrary": {
+    "message": "लाइब्रेरी में खोजें"
+  },
+  "allowAccess": {
+    "message": "ऐक्सेस दें"
+  },
+  "back": {
+    "message": "पीछे"
+  },
+  "next": {
+    "message": "आगे"
+  },
+  "copyCode": {
+    "message": "कोड कॉपी करें"
+  },
+  "retry": {
+    "message": "फिर कोशिश करें"
+  },
+  "allOffers": {
+    "message": "सभी ऑफ़र"
+  },
+  "extName": {
+    "message": "LootClaimer: मुफ़्त गेम"
+  },
+  "extDescription": {
+    "message": "अपने चुने हुए स्टोर पर मुफ़्त गेम खोजें और पाएँ।"
+  },
+  "supportPromptTitle": {
+    "message": "गेम मिल गए"
+  },
+  "supportPromptBody": {
+    "message": "LootClaimer हमेशा मुफ़्त रहेगा। आप चाहें तो इस प्रोजेक्ट की मदद कर सकते हैं।"
+  },
+  "supportBuyCoffee": {
+    "message": "कॉफ़ी पिलाएँ"
+  },
+  "supportMaybeLater": {
+    "message": "बाद में"
+  },
+  "supportDontShowAgain": {
+    "message": "फिर न दिखाएँ"
+  },
+  "footerSupport": {
+    "message": "सहयोग करें"
+  },
+  "footerGitHub": {
+    "message": "GitHub"
+  },
+  "footerReportProblem": {
+    "message": "समस्या बताएँ"
+  },
+  "footerStarGitHub": {
+    "message": "GitHub पर स्टार दें"
+  },
+  "aboutTitle": {
+    "message": "परिचय"
+  },
+  "disclaimer": {
+    "message": "यह स्वतंत्र और अनौपचारिक एक्सटेंशन है। कुछ स्टोर अपने आप की जाने वाली कार्रवाइयों पर रोक लगाते हैं।"
+  }
+}

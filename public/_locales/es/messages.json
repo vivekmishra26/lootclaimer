@@ -1,0 +1,101 @@
+{
+  "games": {
+    "message": "Juegos"
+  },
+  "library": {
+    "message": "Biblioteca"
+  },
+  "settings": {
+    "message": "Ajustes"
+  },
+  "activity": {
+    "message": "Actividad"
+  },
+  "checkNow": {
+    "message": "Comprobar ahora"
+  },
+  "claim": {
+    "message": "Obtener"
+  },
+  "claimAll": {
+    "message": "Obtener todo"
+  },
+  "openOffer": {
+    "message": "Abrir"
+  },
+  "hideOffer": {
+    "message": "Ocultar"
+  },
+  "restoreOffer": {
+    "message": "Mostrar"
+  },
+  "freeNow": {
+    "message": "Gratis ahora"
+  },
+  "comingNext": {
+    "message": "Próximamente"
+  },
+  "searchGames": {
+    "message": "Buscar juegos"
+  },
+  "searchLibrary": {
+    "message": "Buscar en la biblioteca"
+  },
+  "allowAccess": {
+    "message": "Permitir acceso"
+  },
+  "back": {
+    "message": "Atrás"
+  },
+  "next": {
+    "message": "Siguiente"
+  },
+  "copyCode": {
+    "message": "Copiar código"
+  },
+  "retry": {
+    "message": "Reintentar"
+  },
+  "allOffers": {
+    "message": "Todas las ofertas"
+  },
+  "extName": {
+    "message": "LootClaimer: Juegos gratis"
+  },
+  "extDescription": {
+    "message": "Encuentra y consigue juegos gratis en las tiendas que elijas."
+  },
+  "supportPromptTitle": {
+    "message": "Juegos obtenidos"
+  },
+  "supportPromptBody": {
+    "message": "LootClaimer seguirá siendo gratis. Puedes apoyar el proyecto si quieres."
+  },
+  "supportBuyCoffee": {
+    "message": "Invítame a un café"
+  },
+  "supportMaybeLater": {
+    "message": "Más tarde"
+  },
+  "supportDontShowAgain": {
+    "message": "No volver a mostrar"
+  },
+  "footerSupport": {
+    "message": "Apoyar"
+  },
+  "footerGitHub": {
+    "message": "GitHub"
+  },
+  "footerReportProblem": {
+    "message": "Informar de un problema"
+  },
+  "footerStarGitHub": {
+    "message": "Dar una estrella en GitHub"
+  },
+  "aboutTitle": {
+    "message": "Acerca de"
+  },
+  "disclaimer": {
+    "message": "Extensión independiente y no oficial. Algunas tiendas restringen las acciones automáticas."
+  }
+}

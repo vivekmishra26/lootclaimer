@@ -59,11 +59,12 @@ export function SupportPrompt({
       <p className="support-body">{t('supportPromptBody', 'It is free and stays free. If you like it, you can buy me a coffee.')}</p>
       <div className="support-actions">
         <a
-          className="btn btn-small btn-primary"
+          className="btn btn-small btn-primary btn-coffee"
           href={SUPPORT.bmcUrl}
           target="_blank"
           rel="noopener noreferrer"
         >
+          <Icon name="coffee" size={14} />
           {t('supportBuyCoffee', 'Buy me a coffee')}
         </a>
         <button type="button" className="btn btn-small" onClick={snooze}>

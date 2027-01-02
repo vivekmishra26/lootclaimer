@@ -125,6 +125,16 @@ a {
   color: #16181d;
 }
 
+.btn-coffee {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-coffee svg {
+  flex: none;
+}
+
 .btn-store {
   border-color: rgba(255, 255, 255, 0.28);
   color: #cbd5e1;

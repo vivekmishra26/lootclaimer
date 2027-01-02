@@ -1,0 +1,101 @@
+{
+  "games": {
+    "message": "遊戲"
+  },
+  "library": {
+    "message": "遊戲庫"
+  },
+  "settings": {
+    "message": "設定"
+  },
+  "activity": {
+    "message": "活動"
+  },
+  "checkNow": {
+    "message": "立即檢查"
+  },
+  "claim": {
+    "message": "領取"
+  },
+  "claimAll": {
+    "message": "全部領取"
+  },
+  "openOffer": {
+    "message": "開啟"
+  },
+  "hideOffer": {
+    "message": "隱藏"
+  },
+  "restoreOffer": {
+    "message": "還原"
+  },
+  "freeNow": {
+    "message": "目前免費"
+  },
+  "comingNext": {
+    "message": "即將推出"
+  },
+  "searchGames": {
+    "message": "搜尋遊戲"
+  },
+  "searchLibrary": {
+    "message": "搜尋遊戲庫"
+  },
+  "allowAccess": {
+    "message": "允許存取"
+  },
+  "back": {
+    "message": "返回"
+  },
+  "next": {
+    "message": "下一步"
+  },
+  "copyCode": {
+    "message": "複製代碼"
+  },
+  "retry": {
+    "message": "重試"
+  },
+  "allOffers": {
+    "message": "全部優惠"
+  },
+  "extName": {
+    "message": "LootClaimer: 免費遊戲"
+  },
+  "extDescription": {
+    "message": "在所選商店尋找並領取免費遊戲。"
+  },
+  "supportPromptTitle": {
+    "message": "已領取遊戲"
+  },
+  "supportPromptBody": {
+    "message": "LootClaimer 將持續免費。你可以自由選擇是否支持本專案。"
+  },
+  "supportBuyCoffee": {
+    "message": "請我喝杯咖啡"
+  },
+  "supportMaybeLater": {
+    "message": "稍後再說"
+  },
+  "supportDontShowAgain": {
+    "message": "不再顯示"
+  },
+  "footerSupport": {
+    "message": "支持"
+  },
+  "footerGitHub": {
+    "message": "GitHub"
+  },
+  "footerReportProblem": {
+    "message": "回報問題"
+  },
+  "footerStarGitHub": {
+    "message": "在 GitHub 上加星號"
+  },
+  "aboutTitle": {
+    "message": "關於"
+  },
+  "disclaimer": {
+    "message": "本擴充功能為獨立的非官方專案。部分商店限制自動操作。"
+  }
+}

@@ -33,11 +33,15 @@ describe('error classification', () => {
     expect(classifyError('nope')).toBe('unknown');
   });
 
-  it('httpGet maps 403 to StoreRefusedError and 404 to NetworkError', async () => {
+  it('httpGet maps 403 and 429 to StoreRefusedError and 404/408 to NetworkError', async () => {
     const fetch403 = (async () => new Response('', { status: 403 })) as typeof fetch;
     await expect(httpGet(fetch403, 'https://example.com/a')).rejects.toBeInstanceOf(StoreRefusedError);
+    const fetch429 = (async () => new Response('', { status: 429 })) as typeof fetch;
+    await expect(httpGet(fetch429, 'https://example.com/a')).rejects.toMatchObject({ name: 'StoreRefusedError', status: 429 });
     const fetch404 = (async () => new Response('', { status: 404 })) as typeof fetch;
     await expect(httpGet(fetch404, 'https://example.com/a')).rejects.toBeInstanceOf(NetworkError);
+    const fetch408 = (async () => new Response('', { status: 408 })) as typeof fetch;
+    await expect(httpGet(fetch408, 'https://example.com/a')).rejects.toBeInstanceOf(NetworkError);
   });
 
   it('httpGet maps a thrown fetch to NetworkError', async () => {

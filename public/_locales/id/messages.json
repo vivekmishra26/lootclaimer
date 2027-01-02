@@ -1,0 +1,101 @@
+{
+  "games": {
+    "message": "Gim"
+  },
+  "library": {
+    "message": "Koleksi"
+  },
+  "settings": {
+    "message": "Setelan"
+  },
+  "activity": {
+    "message": "Aktivitas"
+  },
+  "checkNow": {
+    "message": "Periksa sekarang"
+  },
+  "claim": {
+    "message": "Klaim"
+  },
+  "claimAll": {
+    "message": "Klaim semua"
+  },
+  "openOffer": {
+    "message": "Buka"
+  },
+  "hideOffer": {
+    "message": "Sembunyikan"
+  },
+  "restoreOffer": {
+    "message": "Tampilkan"
+  },
+  "freeNow": {
+    "message": "Gratis sekarang"
+  },
+  "comingNext": {
+    "message": "Segera hadir"
+  },
+  "searchGames": {
+    "message": "Cari gim"
+  },
+  "searchLibrary": {
+    "message": "Cari di koleksi"
+  },
+  "allowAccess": {
+    "message": "Izinkan akses"
+  },
+  "back": {
+    "message": "Kembali"
+  },
+  "next": {
+    "message": "Berikutnya"
+  },
+  "copyCode": {
+    "message": "Salin kode"
+  },
+  "retry": {
+    "message": "Coba lagi"
+  },
+  "allOffers": {
+    "message": "Semua penawaran"
+  },
+  "extName": {
+    "message": "LootClaimer: Gim gratis"
+  },
+  "extDescription": {
+    "message": "Temukan dan klaim gim gratis di toko pilihan Anda."
+  },
+  "supportPromptTitle": {
+    "message": "Gim berhasil diklaim"
+  },
+  "supportPromptBody": {
+    "message": "LootClaimer akan tetap gratis. Anda boleh mendukung proyek ini jika mau."
+  },
+  "supportBuyCoffee": {
+    "message": "Traktir kopi"
+  },
+  "supportMaybeLater": {
+    "message": "Nanti saja"
+  },
+  "supportDontShowAgain": {
+    "message": "Jangan tampilkan lagi"
+  },
+  "footerSupport": {
+    "message": "Dukung"
+  },
+  "footerGitHub": {
+    "message": "GitHub"
+  },
+  "footerReportProblem": {
+    "message": "Laporkan masalah"
+  },
+  "footerStarGitHub": {
+    "message": "Beri bintang di GitHub"
+  },
+  "aboutTitle": {
+    "message": "Tentang"
+  },
+  "disclaimer": {
+    "message": "Ekstensi independen dan tidak resmi. Beberapa toko membatasi tindakan otomatis."
+  }
+}

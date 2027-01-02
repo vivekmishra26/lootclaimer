@@ -160,7 +160,7 @@ if (JSON.stringify(Object.keys(funding ?? {}).sort()) !== JSON.stringify(['buy_m
   fail('.github/FUNDING.yml must contain exactly github and buy_me_a_coffee');
 }
 if (JSON.stringify(funding?.github) !== JSON.stringify(['vivekmishra26'])) fail('.github/FUNDING.yml github must be [vivekmishra26]');
-if (funding?.buy_me_a_coffee !== 'vivek.mishra') fail('.github/FUNDING.yml buy_me_a_coffee must be vivek.mishra');
+if (funding?.buy_me_a_coffee !== 'vivek.x') fail('.github/FUNDING.yml buy_me_a_coffee must be vivek.x');
 
 // README badges.
 const readme = readFileSync(resolve(root, 'README.md'), 'utf8');

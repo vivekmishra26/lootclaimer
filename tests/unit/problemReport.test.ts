@@ -54,11 +54,12 @@ describe('problem report scrubbing', () => {
     expect(containsSecret(report)).toBe(false);
   });
 
-  it('keeps useful diagnostics: origins, status, store names, timestamps', () => {
+  it('keeps useful diagnostics: status, store names, timestamps', () => {
     const report = buildProblemReport({ state: poisonedState(), now: NOW });
     expect(report).toContain('LootClaimer problem report');
     expect(report).toContain('2026-12-20T12:00:00.000Z');
-    expect(report).toContain('https://store.steampowered.com/app/1/');
+    expect(report).not.toContain('https://');
+    expect(report).toContain('[url]');
     expect(report).toContain('- steam: enabled=false');
     expect(report).toContain('health=changed');
     expect(report).toContain('Recent activity:');
@@ -66,7 +67,7 @@ describe('problem report scrubbing', () => {
   });
 
   it('scrubs individual strings predictably', () => {
-    expect(scrubText('visit https://example.com/a/b?x=1#frag now')).toBe('visit https://example.com/a/b now');
+    expect(scrubText('visit https://example.com/a/b?x=1#frag now')).toBe('visit [url] now');
     expect(scrubText('mail me at a.b+c@example.co.uk')).toBe('mail me at [email]');
     expect(scrubText('password: hunter2')).toBe('password: [redacted]');
     expect(scrubText('Authorization: Bearer abcdefghijkl')).toBe('Authorization: Bearer [redacted]');
@@ -78,5 +79,27 @@ describe('problem report scrubbing', () => {
     expect(report).toContain('Pending redemptions (codes hidden):');
     expect(report).toContain('- none');
     expect(containsSecret(report)).toBe(false);
+  });
+
+  it('SEC-01 & PG-04: redacts csrf_token, multi-pair cookies, Digest, JWT, queries, fragments, escaped quotes, and extra code shapes', () => {
+    expect(scrubText('cookie: a=1; sessionid=secret123; sid=xyz789')).toBe('cookie: [redacted]');
+    expect(scrubText('set-cookie: session=abc; HttpOnly; Secure')).toBe('set-cookie: [redacted]');
+    expect(scrubText('Authorization: Digest username="alice", response="deadbeef"')).toBe('Authorization: Digest [redacted]');
+    expect(scrubText('csrf_token: abcdef123456')).toBe('csrf_token: [redacted]');
+    expect(scrubText('password="a\\"b secret"')).toBe('password=[redacted]');
+    expect(scrubText('?key=alpha&token=beta #access_token=gamma')).toBe('?[redacted] #[redacted]');
+    expect(scrubText('eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjMifQ.c2lnbmF0dXJl')).toBe('[redacted]');
+    expect(scrubText('ABCD-EFGH-IJKL abcd-efgh-ijkl')).toBe('[code] [code]');
+    expect(scrubText('ABCD1234EFGH5678 1A2B3C4D5E6F7G8H9I0J')).toBe('[code] [code]');
+    expect(scrubText('dGVzdHRva2VuMTIzNDU2Nzg5MDEy')).toBe('[redacted]');
+    expect(containsSecret('csrf_token: raw')).toBe(true);
+    expect(containsSecret('eyJhbGciOiJIUzI1NiJ9.abc.def')).toBe(true);
+
+    const state = createDefaults(NOW);
+    state.pendingRedemptions = [
+      { id: '1', title: 'Key test', store: 'gog', code: 'zz99customkey', url: '', addedAt: NOW, note: 'leaked zz99customkey' },
+    ];
+    const report = buildProblemReport({ state, now: NOW });
+    expect(report).not.toContain('zz99customkey');
   });
 });

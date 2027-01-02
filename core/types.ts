@@ -1,6 +1,6 @@
-export type PlatformId = 'epic' | 'steam' | 'gog' | 'indiegala' | 'primegaming' | 'itch';
+export type PlatformId = 'epic' | 'steam' | 'gog' | 'indiegala' | 'primegaming' | 'itch' | 'fab' | 'fanatical' | 'ubisoft';
 
-export const PLATFORM_IDS: PlatformId[] = ['epic', 'steam', 'gog', 'indiegala', 'primegaming', 'itch'];
+export const PLATFORM_IDS: PlatformId[] = ['epic', 'steam', 'gog', 'indiegala', 'primegaming', 'itch', 'fab', 'fanatical', 'ubisoft'];
 
 export type AccessGroupId =
   | 'epicStore'
@@ -10,12 +10,16 @@ export type AccessGroupId =
   | 'microsoft'
   | 'legacyGames'
   | 'itch'
+  | 'fab'
+  | 'fanatical'
+  | 'ubisoft'
   | 'steamApi';
 
-export type ClaimMode = 'tab' | 'api' | 'redeem-via-other-store';
+export type ClaimMode = 'manual' | 'tab' | 'api' | 'redeem-via-other-store';
 
 export interface GameTraits {
   mature?: boolean;
+  aiDisclosure?: boolean | null;
   reviewScore?: number | null;
   tags?: string[];
 }
@@ -38,6 +42,10 @@ export interface FreeGame {
 }
 
 export interface ListResult {
+  /** Successful list read from an open tab. Membership is not proven. */
+  manualOffers?: boolean;
+  noPrimeMembership?: boolean;
+  warnings?: string[];
   current: FreeGame[];
   upcoming: FreeGame[];
   /** true = signed in, false = signed out, null = unknown. */
@@ -45,6 +53,9 @@ export interface ListResult {
 }
 
 export type ClaimOutcome =
+  | { kind: 'wheel-reward' | 'wheel-skipped' }
+  | { kind: 'unconfirmed' }
+  | { kind: 'rate-limited'; retryAfter?: string }
   | { kind: 'claimed' }
   | { kind: 'already-owned' }
   | { kind: 'signed-out' }
@@ -58,10 +69,16 @@ export type ClaimOutcome =
 export interface AdapterCtx {
   now: number;
   fetch: typeof fetch;
+  openBrowseCards?: (channel: 'PC' | 'Android' | 'iOS') => Promise<string | null>;
+  skipSteamAI?: boolean;
+  steamReviewThreshold?: number | null;
+  extras?: Pick<import('./storage').Settings['extras'], 'epicMobile' | 'epicSales' | 'indiegalaWheel'>;
 }
 
 export interface ContentCtx {
   now: () => number;
+  attempt?: string;
+  rateLimit?: { retryAfter?: string };
   /** The game the background asked this tab to claim, if any. */
   game?: FreeGame;
   bringToFront: () => Promise<void>;

@@ -25,7 +25,7 @@ $ node scripts/diff-manifest.mjs
 [diff-manifest] OK: only version, homepage_url and icons differ from 1.0.0
 $ node scripts/permission-diff.mjs dist/chrome-mv3/manifest.json dist/firefox-mv2/manifest.json release/permissions-snapshot.json
 [permission-diff] OK: manifests match the reviewed permission snapshot.
-$ grep -rn "buymeacoffee.com/vivek.mishra" adapters components config core entrypoints hooks wxt.config.ts
+$ grep -rn "buymeacoffee.com/vivek.x" adapters components config core entrypoints hooks wxt.config.ts
 (none)
 $ grep -rln "github.com/" adapters components config core entrypoints hooks wxt.config.ts
 config/links.ts

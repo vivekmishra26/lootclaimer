@@ -20,7 +20,7 @@ const ALLOWED_LINK_HOSTS = new Set([
 ]);
 const ALLOWED_ABSOLUTE_PREFIXES = [
   'https://github.com/vivekmishra26',
-  'https://buymeacoffee.com/vivek.mishra',
+  'https://buymeacoffee.com/vivek.x',
   'https://vivekmishra26.github.io/lootclaimer/',
 ];
 

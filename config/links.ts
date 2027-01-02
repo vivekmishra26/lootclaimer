@@ -10,7 +10,7 @@ export const REPO_URL = `${AUTHOR_GITHUB_URL}/${REPO_SLUG}`;
 export const ISSUES_URL = `${REPO_URL}/issues`;
 export const NEW_ISSUE_URL = `${ISSUES_URL}/new/choose`;
 export const RELEASES_URL = `${REPO_URL}/releases`;
-export const BMC_USERNAME = 'vivek.mishra';
+export const BMC_USERNAME = 'vivek.x';
 export const BMC_URL = `https://buymeacoffee.com/${BMC_USERNAME}`;
 
 export const PRIVACY_URL = `${REPO_URL}/blob/main/PRIVACY.md`;

@@ -1,126 +1,69 @@
-// Captures popup screenshots from the built Chrome extension with a seeded mock state.
-// Usage: npm run screenshots   (builds the extension first; needs Playwright Chromium and its system libraries)
-// Output: docs/screens/popup-games.png, popup-settings.png, popup-activity.png, popup-games-dark.png
-import { chromium } from 'playwright';
+// Capture the built extension with local sample data and no store traffic.
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, mkdirSync, existsSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join, dirname, resolve } from 'node:path';
+import { copyFileSync, mkdirSync } from 'node:fs';
+import { expect } from '@playwright/test';
+import { launchExtension } from './e2e/launch-chromium.mjs';
+import { sampleState } from './e2e/seed.mjs';
 
-const extensionPath = resolve('dist/chrome-mv3');
-if (!process.argv.includes('--no-build') || !existsSync(extensionPath)) {
-  execFileSync('npm', ['run', 'build'], { stdio: 'inherit' });
-}
-
-const outDir = resolve('docs/screens');
-mkdirSync(outDir, { recursive: true });
-
-const NOW = Date.now();
-const seed = {
-  schemaVersion: 2,
-  settings: {
-    autoClaim: true,
-    frequency: '6h',
-    claimHour: 10,
-    listOnly: false,
-    notifyNewGames: false,
-    skipMature: true,
-    steamReviewThreshold: 70,
-    extras: {
-      epicMobile: false,
-      epicSales: false,
-      indiegalaWheel: false,
-      primeTargets: { gog: true, microsoft: true, legacyGames: true, epic: true, amazon: true },
-    },
-  },
-  enabled: { epic: true, steam: true, gog: true, itch: true },
-  games: {
-    epic: {
-      current: [
-        { platform: 'epic', key: 'epic-demo-1', title: 'Demo Giveaway One', url: 'https://store.epicgames.com/en-US/p/demo-one', description: 'Free until Thursday.' },
-        { platform: 'epic', key: 'epic-demo-2', title: 'Demo Giveaway Two', url: 'https://store.epicgames.com/en-US/p/demo-two' },
-      ],
-      upcoming: [],
-      fetchedAt: NOW,
-    },
-    steam: {
-      current: [
-        { platform: 'steam', key: 'steam-demo-1', title: 'Demo Free To Keep', url: 'https://store.steampowered.com/app/1/', traits: { reviewScore: 86 } },
-        { platform: 'steam', key: 'steam-demo-2', title: 'Demo Low Rated', url: 'https://store.steampowered.com/app/2/', traits: { reviewScore: 42 } },
-      ],
-      upcoming: [],
-      fetchedAt: NOW,
-    },
-    gog: {
-      current: [{ platform: 'gog', key: 'gog-demo-1', title: 'Demo GOG Giveaway', url: 'https://www.gog.com/game/demo' }],
-      upcoming: [],
-      fetchedAt: NOW,
-    },
-    itch: {
-      current: [{ platform: 'itch', key: 'itch-demo-1', title: 'Demo Itch Free Game', url: 'https://demo.itch.io/free' }],
-      upcoming: [],
-      fetchedAt: NOW,
-    },
-  },
-  claimed: { epic: { 'epic-demo-1': NOW - 3600_000 } },
-  loginState: { epic: true, steam: true, gog: true, itch: false },
-  health: { epic: { status: 'ok', message: '', at: NOW }, itch: { status: 'auth', message: 'Sign in to itch.io', at: NOW } },
-  lastRun: { at: NOW - 600_000, ok: 4, failed: 1, claimed: 1, message: 'Run finished: 4 stores ok, 1 claimed, 1 needs attention' },
-  totalClaimed: 7,
-  activityLog: [
-    { at: NOW - 600_000, level: 'info', platform: 'epic', message: 'Demo Giveaway One: already in library' },
-    { at: NOW - 700_000, level: 'info', platform: 'steam', message: 'Demo Free To Keep: claim started' },
-    { at: NOW - 800_000, level: 'warn', platform: 'itch', message: 'Sign in to itch.io' },
-  ],
-  welcomeDismissed: true,
-  installedVersion: '1.1.1',
-};
-
-const userDataDir = mkdtempSync(join(tmpdir(), 'lootclaimer-shots-'));
-const context = await chromium.launchPersistentContext(userDataDir, {
-  headless: true,
-  args: [`--disable-extensions-except=${extensionPath}`, `--load-extension=${extensionPath}`],
-  viewport: { width: 360, height: 720 },
-  deviceScaleFactor: 2,
-});
-
-let [worker] = context.serviceWorkers();
-if (!worker) worker = await context.waitForEvent('serviceworker', { timeout: 15000 });
-const extensionId = new URL(worker.url()).host;
-await worker.evaluate((data) => chrome.storage.local.set(data), seed);
-
-const page = await context.newPage();
-const errors = [];
-page.on('console', (msg) => {
-  if (msg.type() === 'error') errors.push(msg.text());
-});
-page.on('pageerror', (err) => errors.push(String(err)));
-
-await page.goto(`chrome-extension://${extensionId}/popup.html`, { waitUntil: 'domcontentloaded' });
-await page.waitForSelector('.brand');
-await page.waitForTimeout(400);
-
-async function shot(name, tabLabel) {
-  if (tabLabel) {
-    await page.getByRole('tab', { name: tabLabel }).click();
-    await page.waitForTimeout(250);
+if (!process.argv.includes('--no-build')) execFileSync('npm', ['run', 'build'], { stdio: 'inherit' });
+const { context, worker, popupUrl } = await launchExtension({ headless: true });
+const dir = 'docs/screens';
+mkdirSync(dir, { recursive: true });
+try {
+  await context.route(/^https?:/, route => route.abort());
+  await expect.poll(() => worker.evaluate(async () =>
+    (await chrome.storage.local.get('welcomeDismissed')).welcomeDismissed)).toBe(true);
+  const welcome = context.pages().find(p => p.url().endsWith('/welcome.html'));
+  await welcome.setViewportSize({ width: 1280, height: 820 });
+  await expect(welcome.frameLocator('iframe').locator('#panel-settings')).toBeVisible();
+  for (const colorScheme of ['light', 'dark']) {
+    await welcome.emulateMedia({ colorScheme });
+    await welcome.screenshot({ path: dir + '/welcome-' + colorScheme + '.png', animations: 'disabled' });
   }
-  const file = join(outDir, name);
-  await page.screenshot({ path: file, fullPage: true });
-  console.log('wrote', file);
-}
-
-await shot('popup-games.png');
-await shot('popup-settings.png', 'Settings');
-await shot('popup-activity.png', 'Activity');
-await page.getByRole('tab', { name: 'Games' }).click();
-await page.emulateMedia({ colorScheme: 'dark' });
-await page.waitForTimeout(250);
-await shot('popup-games-dark.png');
-
-await context.close();
-if (errors.length > 0) {
-  console.error('Console errors:', errors);
-  process.exit(1);
-}
-console.log(dirname(join(outDir, 'x')));
+  await welcome.close();
+  const page = await context.newPage();
+  await page.addInitScript(() => { chrome.permissions.contains = async () => true; });
+  await page.goto(popupUrl);
+  const shot = async name => {
+    await page.screenshot({ path: dir + '/popup-' + name + '.png', animations: 'disabled' });
+  };
+  await expect(page.locator('.btn-run')).toBeVisible();
+  await shot('empty');
+  const state = sampleState();
+  delete state.installedVersion;
+  delete state.schemaVersion;
+  delete state.settings;
+  state.games.steam.current[0].title = 'Silver Ridge';
+  state.library[1].title = 'Silver Ridge';
+  state.games.epic.current[0].title = state.library[0].title = 'Northern Passage';
+  state.games.epic.current[1].title = 'Beacon Island';
+  state.games.gog.current[0].title = 'Deepwater Station';
+  state.claimed.steam = { 'sample-steam-1': state.library[1].claimedAt };
+  state.activityLog[0].message = 'Northern Passage is already in your library.';
+  state.activityLog[1].message = 'Silver Ridge added to your library.';
+  await worker.evaluate(seed => chrome.storage.local.set(seed), state);
+  await page.reload();
+  await expect(page.locator('.chip-session').first()).toBeVisible();
+  for (const colorScheme of ['light', 'dark']) {
+    await page.emulateMedia({ colorScheme });
+    await shot('games-' + colorScheme);
+  }
+  await page.setViewportSize({ width: 320, height: 600 });
+  await shot('narrow-320');
+  await page.setViewportSize({ width: 400, height: 600 });
+  await page.getByText('Beacon Island', {exact:true}).first().evaluate(el => el.scrollIntoView({block:'center'}));
+  await shot('results');
+  for (const tab of ['library', 'settings', 'activity']) {
+    await page.locator('#tab-' + tab).click();
+    await expect(page.locator('#panel-' + tab)).toBeVisible();
+    await shot(tab);
+  }
+  await page.locator('#tab-games').click();
+  await worker.evaluate(() => chrome.storage.local.set({runState:{running:true,done:4,total:9,results:{}}}));
+  await expect(page.locator('.progress-row')).toBeVisible();
+  await shot('checking');
+  for (const name of ['games-dark', 'games-light', 'checking']) {
+    const file = 'popup-' + name + '.png';
+    copyFileSync(dir + '/' + file, 'site/assets/screens/' + file);
+  }
+} finally { await context.close(); }

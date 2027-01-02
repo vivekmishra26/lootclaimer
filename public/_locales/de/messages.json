@@ -1,0 +1,101 @@
+{
+  "games": {
+    "message": "Spiele"
+  },
+  "library": {
+    "message": "Bibliothek"
+  },
+  "settings": {
+    "message": "Einstellungen"
+  },
+  "activity": {
+    "message": "Aktivität"
+  },
+  "checkNow": {
+    "message": "Jetzt prüfen"
+  },
+  "claim": {
+    "message": "Sichern"
+  },
+  "claimAll": {
+    "message": "Alle sichern"
+  },
+  "openOffer": {
+    "message": "Öffnen"
+  },
+  "hideOffer": {
+    "message": "Ausblenden"
+  },
+  "restoreOffer": {
+    "message": "Einblenden"
+  },
+  "freeNow": {
+    "message": "Jetzt gratis"
+  },
+  "comingNext": {
+    "message": "Demnächst"
+  },
+  "searchGames": {
+    "message": "Spiele suchen"
+  },
+  "searchLibrary": {
+    "message": "Bibliothek durchsuchen"
+  },
+  "allowAccess": {
+    "message": "Zugriff erlauben"
+  },
+  "back": {
+    "message": "Zurück"
+  },
+  "next": {
+    "message": "Weiter"
+  },
+  "copyCode": {
+    "message": "Code kopieren"
+  },
+  "retry": {
+    "message": "Erneut versuchen"
+  },
+  "allOffers": {
+    "message": "Alle Angebote"
+  },
+  "extName": {
+    "message": "LootClaimer: Kostenlose Spiele"
+  },
+  "extDescription": {
+    "message": "Finde und sichere dir kostenlose Spiele in deinen bevorzugten Stores."
+  },
+  "supportPromptTitle": {
+    "message": "Spiele gesichert"
+  },
+  "supportPromptBody": {
+    "message": "LootClaimer bleibt kostenlos. Du kannst das Projekt freiwillig unterstützen."
+  },
+  "supportBuyCoffee": {
+    "message": "Kaffee spendieren"
+  },
+  "supportMaybeLater": {
+    "message": "Vielleicht später"
+  },
+  "supportDontShowAgain": {
+    "message": "Nicht mehr anzeigen"
+  },
+  "footerSupport": {
+    "message": "Unterstützen"
+  },
+  "footerGitHub": {
+    "message": "GitHub"
+  },
+  "footerReportProblem": {
+    "message": "Problem melden"
+  },
+  "footerStarGitHub": {
+    "message": "Auf GitHub markieren"
+  },
+  "aboutTitle": {
+    "message": "Über"
+  },
+  "disclaimer": {
+    "message": "Inoffiziell und unabhängig. Automatisierung kann gegen die Regeln eines Stores verstoßen."
+  }
+}

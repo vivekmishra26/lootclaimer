@@ -12,7 +12,7 @@ Date: 2026-12-20
   - enforces least-privilege permissions: `release.yml` writes only `contents`, `canary.yml` only `issues`, `pages.yml` only `pages` and `id-token`, `checks.yml` no writes, `codeql.yml` only `security-events`, `labeler.yml` only `pull-requests`;
   - allows only `secrets.GITHUB_TOKEN`;
   - requires a concurrency group on `pages.yml` and `release.yml`;
-  - checks `FUNDING.yml` has exactly `github: [vivekmishra26]` and `buy_me_a_coffee: vivek.mishra`;
+  - checks `FUNDING.yml` has exactly `github: [vivekmishra26]` and `buy_me_a_coffee: vivek.x`;
   - checks README badges: CI badge targets `checks.yml` on `main` of `vivekmishra26/lootclaimer`, release badge targets the repository, no badge points at a store listing;
   - checks `site/index.html` `og:url` and every Pages URL use `https://vivekmishra26.github.io/lootclaimer/`.
 - `.github/workflows/release.yml`: removed the provenance attestation step and its `id-token` / `attestations` permissions, so the job now has `permissions: contents: write` only. Added `concurrency: group: release`.

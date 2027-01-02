@@ -1,3 +1,6 @@
+import { parse } from 'node-html-parser';
+import { redemptionTarget } from '@/core/storeLinks';
+import { LUNA_REGIONAL_HOSTS } from '@/core/accessGroups';
 import { getValue, setValue, type RedemptionStore } from '@/core/storage.ts';
 import { StoreChangedError, StoreRefusedError, httpGet } from '@/core/errors.ts';
 import { hasPermissionForOrigins } from '@/core/runtimeScripts.ts';
@@ -8,11 +11,10 @@ export const LUNA_ORIGIN = `https://${LUNA_HOST}`;
 
 /** Extract the hidden csrf-key input value from the Luna claims page HTML. */
 export function extractLunaCsrf(html: string): string | null {
-  const nameFirst = html.match(/name=['"]csrf-key['"][^>]*value=['"]([^'"]+)['"]/i);
-  if (nameFirst?.[1]) return nameFirst[1];
-  const valueFirst = html.match(/value=['"]([^'"]+)['"][^>]*name=['"]csrf-key['"]/i);
-  if (valueFirst?.[1]) return valueFirst[1];
-  return null;
+  const root = parse(html);
+  const input = root.querySelector('input[name="csrf-key"]');
+  const value = input?.getAttribute('value')?.trim();
+  return value ? value : null;
 }
 
 /** Keep the query shape in one place. Trimmed variants can return null eligibility. */
@@ -45,30 +47,23 @@ export function detectExternalStore(url: string | undefined | null): RedemptionS
   if (!url) return 'other';
   let host = '';
   try {
-    host = new URL(url).hostname.toLowerCase();
+    const parsed = new URL(url);
+    if (parsed.protocol !== 'https:' || parsed.username || parsed.password || parsed.port) return 'other';
+    host = parsed.hostname.toLowerCase();
   } catch {
     return 'other';
   }
-  if (host.endsWith('gog.com')) return 'gog';
-  if (host.endsWith('microsoft.com') || host.endsWith('xbox.com')) return 'microsoft';
-  if (host.endsWith('legacygames.com')) return 'legacyGames';
-  if (host.endsWith('epicgames.com')) return 'epic';
-  if (host.endsWith('amazon.com') || host.endsWith('a2z.com') || host.endsWith('amazon.co.uk') || host.endsWith('amazon.de')) return 'amazon';
+  const belongsTo = (domain: string) => host === domain || host.endsWith('.' + domain);
+  if (belongsTo('gog.com')) return 'gog';
+  if (belongsTo('microsoft.com') || belongsTo('xbox.com')) return 'microsoft';
+  if (belongsTo('legacygames.com')) return 'legacyGames';
+  if (belongsTo('epicgames.com')) return 'epic';
+  if (belongsTo('amazon.com') || belongsTo('a2z.com') || belongsTo('amazon.co.uk') || belongsTo('amazon.de')) return 'amazon';
   return 'other';
 }
 
-export function redeemUrlFor(store: RedemptionStore, code: string): string {
-  const enc = encodeURIComponent(code);
-  switch (store) {
-    case 'gog':
-      return `https://www.gog.com/en/redeem?code=${enc}`;
-    case 'microsoft':
-      return `https://account.microsoft.com/billing/redeem?code=${enc}`;
-    case 'legacyGames':
-      return `https://promo.legacygames.com/redeem?code=${enc}`;
-    default:
-      return '';
-  }
+export function redeemUrlFor(store: RedemptionStore, _code: string): string {
+  return redemptionTarget(store) ?? '';
 }
 
 interface LunaItem {
@@ -108,28 +103,25 @@ export function parseLunaResponse(rawText: string): LunaResult {
   for (const raw of rawItems as LunaItem[]) {
     if (!raw || typeof raw.id !== 'string' || typeof raw.title !== 'string') continue;
     const eligibility = raw.offers?.offerSelfConnection?.eligibility;
-    const unknownEligibility = typeof eligibility?.isClaimed !== 'boolean';
+    const unknownEligibility = typeof eligibility?.isClaimed !== 'boolean' || (eligibility.isClaimed === false && typeof eligibility.canClaim !== 'boolean');
     const claimedInLuna = eligibility?.isClaimed === true;
+    const terminalOfferState = typeof eligibility?.offerState === 'string' && /^(?:expired|ended|ineligible|unavailable)$/i.test(eligibility.offerState.trim());
     const externalClaimLink = raw.assets?.externalClaimLink ?? null;
     const externalStore = externalClaimLink ? detectExternalStore(externalClaimLink) : null;
     const slug = raw.slug ?? raw.id;
-    const url = externalClaimLink
-      ? `${LUNA_ORIGIN}/claims/${encodeURIComponent(slug)}/dp/${encodeURIComponent(raw.id)}`
-      : `${LUNA_ORIGIN}/claims/${encodeURIComponent(slug)}/dp/${encodeURIComponent(raw.id)}`;
+    const url = `${LUNA_ORIGIN}/claims/${encodeURIComponent(slug)}/dp/${encodeURIComponent(raw.id)}`;
     games.push({
       key: raw.id,
       platform: 'primegaming',
       title: raw.title,
       url,
-      ...(externalClaimLink ? { imageUrl: undefined } : {}),
       extra: {
         itemId: raw.id,
         slug,
         externalStore,
-        externalClaimLink,
         unknownEligibility,
         claimedInLuna,
-        canClaim: eligibility?.canClaim === false ? false : true,
+        canClaim: eligibility?.canClaim === true && !terminalOfferState,
       },
     });
   }
@@ -142,32 +134,48 @@ function originForHost(host: string): string {
 
 export async function listPrime(ctx: AdapterCtx): Promise<ListResult> {
   let host = (await getValue('primeHost')) || LUNA_HOST;
+  if (host !== LUNA_HOST && !LUNA_REGIONAL_HOSTS.includes(host)) host = LUNA_HOST;
   if (host !== LUNA_HOST) {
     const granted = await hasPermissionForOrigins([originForHost(host)]);
     if (!granted) host = LUNA_HOST;
   }
 
   const pageUrl = `https://${host}/claims/home`;
-  const page = await httpGet(ctx.fetch, pageUrl, {
+  async function lunaRequest(url: string, init: RequestInit, step: string) {
+    try {
+      return await httpGet(ctx.fetch, url, init, ctx.now);
+    } catch (error) {
+      if (error instanceof StoreRefusedError && error.status === 403)
+        throw new StoreRefusedError('Luna blocked the ' + step + ' (403). Check offers directly in Luna. This does not confirm a sign-out.', 403);
+      throw error;
+    }
+  }
+  const page = await lunaRequest(pageUrl, {
     credentials: 'include',
     headers: { Accept: 'text/html,application/xhtml+xml', 'Accept-Language': 'en-US,en;q=0.9' },
-  }, ctx.now);
+  }, 'claims page');
 
   // Regional redirect: use the final host, and only if its origin is granted.
   let finalHost = host;
+  let finalPath = '';
   try {
-    finalHost = new URL(page.url).hostname.toLowerCase() || host;
+    const parsedFinal = new URL(page.url);
+    finalHost = parsedFinal.hostname.toLowerCase() || host;
+    finalPath = parsedFinal.pathname;
   } catch {
     finalHost = host;
   }
   if (finalHost !== host) {
-    if (!/^luna\.amazon\./i.test(finalHost)) {
+    if (/^(?:www\.)?amazon\.[a-z]{2,}(?:\.[a-z]{2})?$/.test(finalHost) && /^\/ap\/signin(?:\/|$)/i.test(finalPath)) {
+      return { current: [], upcoming: [], loginState: false };
+    }
+    if (finalHost !== LUNA_HOST && !LUNA_REGIONAL_HOSTS.includes(finalHost)) {
       throw new StoreChangedError(`Luna redirected to an unexpected host ${finalHost}`);
     }
     const granted = await hasPermissionForOrigins([originForHost(finalHost)]);
     await setValue('primeHost', finalHost);
     if (!granted) {
-      throw new StoreRefusedError(`Prime redirected to ${finalHost}. Turn Prime Gaming off and on again to allow it.`, 403);
+      throw new StoreRefusedError(`Prime redirected to ${finalHost}. Open Luna directly to check offers in your region.`, 403);
     }
     host = finalHost;
   }
@@ -176,15 +184,15 @@ export async function listPrime(ctx: AdapterCtx): Promise<ListResult> {
   const csrf = extractLunaCsrf(html);
   if (!csrf) {
     // Signed-out pages can still carry the csrf-key; without it the layout changed or a login wall is shown.
-    if (/sign[- ]?in|ap_signin/i.test(html)) return { current: [], upcoming: [], loginState: false };
+    if (/<form\b[^>]*(?:ap_signin|name=["']signIn["']|action=["'][^"']*\/ap\/signin)/i.test(html)) return { current: [], upcoming: [], loginState: false };
     throw new StoreChangedError('Luna claims page has no csrf-key input');
   }
 
-  const res = await httpGet(
-    ctx.fetch,
+  const res = await lunaRequest(
     `https://${host}/graphql`,
     {
       method: 'POST',
+      redirect: 'error',
       credentials: 'include',
       headers: {
         'Content-Type': 'application/json',
@@ -194,12 +202,12 @@ export async function listPrime(ctx: AdapterCtx): Promise<ListResult> {
       },
       body: JSON.stringify({ query: LUNA_FREE_GAMES_QUERY, variables: { pageSize: 50 } }),
     },
-    ctx.now,
+    'offer request',
   );
   const json = await res.text();
   const result = parseLunaResponse(json);
   if (result.state === 'signed-out') return { current: [], upcoming: [], loginState: false };
-  if (result.state === 'no-prime') return { current: [], upcoming: [], loginState: true };
+  if (result.state === 'no-prime') return { current: [], upcoming: [], loginState: true, noPrimeMembership: true };
   if (result.state === 'unknown') {
     throw new StoreChangedError('Luna returned an unexpected membership state');
   }

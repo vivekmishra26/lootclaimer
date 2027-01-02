@@ -17,12 +17,12 @@ Only real captures go into listings. Nothing here is fabricated or mocked up as 
 
 | Store | Asset | Requirement | Status |
 |---|---|---|---|
-| Chrome Web Store | Screenshots | At least one, 1280 x 800 or 640 x 400 PNG or JPEG | Missing; run `npm run screenshots` and add real captures |
+| Chrome Web Store | Screenshots | At least one, 1280 x 800 or 640 x 400 PNG or JPEG | Real popup renders exist in `docs/screens/`; compose 1280 x 800 or 640 x 400 from them with a script, caption sample data |
 | Chrome Web Store | Small promo tile | 440 x 280 PNG or JPEG | Missing; can be made from `assets/brand/banner.png` with the brand colors |
 | Chrome Web Store | Marquee promo (optional) | 1400 x 560 | Optional |
-| Firefox Add-ons (AMO) | Screenshots | At least one, any size, 1280 x 800 recommended | Missing; run `npm run screenshots` |
+| Firefox Add-ons (AMO) | Screenshots | At least one, any size, 1280 x 800 recommended | Real popup renders exist in `docs/screens/`; compose from them with a script |
 | Microsoft Edge Add-ons | Store logo | 300 x 300 PNG | Missing; render from `logo.svg` |
-| Microsoft Edge Add-ons | Screenshots | At least one, 1280 x 800 or 640 x 480 | Missing; run `npm run screenshots` |
+| Microsoft Edge Add-ons | Screenshots | At least one, 1280 x 800 or 640 x 480 | Real popup renders exist in `docs/screens/`; compose from them with a script |
 | Microsoft Edge Add-ons | Small promo tile | 440 x 280 | Missing; same as Chrome |
 
 ## How to capture real screenshots

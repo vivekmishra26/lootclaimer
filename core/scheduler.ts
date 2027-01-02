@@ -70,12 +70,12 @@ export async function configureSchedule(
 ): Promise<void> {
   const timing = periodicAlarmTiming(settings, nowMs);
   await browser.alarms.clear(ALARM_PERIODIC);
-  browser.alarms.create(ALARM_PERIODIC, timing);
+  await browser.alarms.create(ALARM_PERIODIC, timing);
 }
 
 export async function armFirstGrace(installedAt: number): Promise<void> {
   await browser.alarms.clear(ALARM_FIRST_GRACE);
-  browser.alarms.create(ALARM_FIRST_GRACE, { when: installedAt + FIRST_CLAIM_GRACE });
+  await browser.alarms.create(ALARM_FIRST_GRACE, { when: installedAt + FIRST_CLAIM_GRACE });
 }
 
 /** A manual run cancels the grace. */
@@ -87,7 +87,7 @@ export async function cancelFirstGrace(): Promise<void> {
 
 export async function scheduleOfflineRetry(delayMinutes = 30): Promise<void> {
   await browser.alarms.clear(ALARM_OFFLINE_RETRY);
-  browser.alarms.create(ALARM_OFFLINE_RETRY, { delayInMinutes: Math.max(1, delayMinutes) });
+  await browser.alarms.create(ALARM_OFFLINE_RETRY, { delayInMinutes: Math.max(1, delayMinutes) });
 }
 
 export async function clearOfflineRetry(): Promise<void> {
@@ -96,24 +96,38 @@ export async function clearOfflineRetry(): Promise<void> {
 
 /** On browser start: recreate alarms, because alarms do not always survive a restart. */
 export async function initializeAlarms(nowMs = Date.now()): Promise<void> {
+  await syncEpicRelease(nowMs);
   const settings = await getValue('settings');
-  const lastRun = await getValue('lastRun');
   const installedAt = await getValue('installedAt');
   const gracePending = await getValue('gracePending');
-
-  if (settings.frequency === 'daily') {
-    // One-shot: fire at the next slot if it is due; otherwise the alarm waits for tomorrow's slot.
-    const due = isDailyClaimDue(nowMs, lastRun?.at ?? null, settings.claimHour);
-    await browser.alarms.clear(ALARM_PERIODIC);
-    browser.alarms.create(ALARM_PERIODIC, {
-      when: due ? nowMs + 1000 : nextSlotStart(nowMs, settings.claimHour),
-      periodInMinutes: 24 * 60,
-    });
-  } else {
+  // A service worker may restart every minute. Keep the original firing time.
+  const existing = await browser.alarms.get(ALARM_PERIODIC);
+  const timing = periodicAlarmTiming(settings, nowMs);
+  if (!existing || existing.periodInMinutes !== timing.periodInMinutes ||
+      (settings.frequency === 'daily' && new Date(existing.scheduledTime).getHours() !== settings.claimHour)) {
     await configureSchedule(settings, nowMs);
   }
 
   if (!isGraceOver(installedAt, nowMs, gracePending)) {
     await armFirstGrace(installedAt);
+  }
+}
+
+export const EPIC_RELEASE_ALARM = 'lootclaimer-epic-release';
+export function nextEpicRelease(upcoming: {startDate?: string | null}[], now: number) {
+  const times = upcoming.map(g => Date.parse(g.startDate ?? '') + 60_000)
+    .filter(time => Number.isFinite(time) && time > now);
+  return times.length ? Math.min(...times) : null;
+}
+
+export async function syncEpicRelease(now = Date.now()) {
+  const [enabled, games, existing] = await Promise.all([
+    getValue('enabled'), getValue('games'), browser.alarms.get(EPIC_RELEASE_ALARM),
+  ]);
+  const when = enabled.epic ? nextEpicRelease(games.epic?.upcoming ?? [], now) : null;
+  if (when != null) {
+    if (existing?.scheduledTime !== when) await browser.alarms.create(EPIC_RELEASE_ALARM, { when });
+  } else if (existing && (!enabled.epic || existing.scheduledTime > now)) {
+    await browser.alarms.clear(EPIC_RELEASE_ALARM);
   }
 }

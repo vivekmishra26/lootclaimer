@@ -1,4 +1,5 @@
-import { runStoreContentScript } from '@/core/contentBridge.ts';
+import { runStoreContentScript, claimFetch } from '@/core/contentBridge.ts';
+import { activateSteamKey } from '@/adapters/steam/activate';
 import { claimSteamPage } from '@/adapters/steam/claim.content.ts';
 import { readSteamLoginState } from '@/adapters/steam/list.ts';
 
@@ -9,7 +10,8 @@ export default defineContentScript({
     runStoreContentScript({
       platform: 'steam',
       readLoginState: () => readSteamLoginState(document),
-      claim: (ctx) => claimSteamPage(ctx),
+      redeem: async (ctx,item) => item.store === 'steam' ? activateSteamKey(ctx,document,item.code) : {ok:false},
+      claim: (ctx) => claimSteamPage(ctx, document, claimFetch(ctx)),
     });
   },
 });

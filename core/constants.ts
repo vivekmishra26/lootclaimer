@@ -11,8 +11,10 @@ export const EPIC_TAB_HARD_CAP = 15 * MINUTE;
 /** How long a user has to pass a captcha or gate on a claim tab. */
 export const EPIC_USER_WAIT_CAP = 10 * MINUTE;
 
-/** Other stores: tabs are opened this far apart, not awaited. */
-export const OTHER_TAB_SPACING = 3_000;
+/** Other stores: pause after a finished claim tab before the next one opens. */
+export const OTHER_TAB_SPACING = 1_500;
+/** Hard cap for a non-Epic claim tab, so one stuck page cannot block the queue. */
+export const OTHER_TAB_HARD_CAP = 3 * MINUTE;
 
 /** Retry rules. */
 export const RETRY_INTERVAL = 24 * HOUR;

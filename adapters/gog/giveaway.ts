@@ -1,5 +1,6 @@
 import { parse } from 'node-html-parser';
 import { httpGet, StoreChangedError } from '@/core/errors.ts';
+import { safeHttpsImageUrl } from '@/core/storeLinks';
 import type { AdapterCtx, FreeGame, ListResult } from '@/core/types.ts';
 
 export const GOG_HOME_URL = 'https://www.gog.com/en/';
@@ -44,20 +45,22 @@ function toGiveawayGame(props: unknown | null, now: number): FreeGame | null {
   if (!p.product || typeof p.product !== 'object') throw new StoreChangedError('GOG giveaway has no product');
   const product = p.product;
   if (!product.id || !product.title || !product.slug) throw new StoreChangedError('GOG giveaway product is incomplete');
+  const slug = String(product.slug);
+  if (!/^[a-z0-9_-]+$/i.test(slug)) throw new StoreChangedError('GOG giveaway product slug is invalid');
   if (p.endDate) {
     const end = Date.parse(p.endDate);
     if (Number.isFinite(end) && end <= now) return null;
   }
-  const image = product.coverHorizontal || product.coverVertical || undefined;
+  const image = safeHttpsImageUrl(product.coverHorizontal) ?? safeHttpsImageUrl(product.coverVertical);
   return {
     key: String(product.id),
     platform: 'gog',
     title: product.title,
-    url: `https://www.gog.com/en/game/${product.slug}`,
+    url: `https://www.gog.com/en/game/${slug}`,
     ...(image ? { imageUrl: image } : {}),
     endDate: p.endDate ?? null,
     kind: product.productType === 'game' ? 'game' : 'bundle',
-    extra: { slug: product.slug, productId: String(product.id) },
+    extra: { slug, productId: String(product.id) },
   };
 }
 
@@ -70,9 +73,11 @@ export function parseGogGiveaway(html: string, now = Date.now()): FreeGame | nul
 
   // Shape A (live, Dec 2026): keys "sections.gog/v1/pages/.../body.sections" listing section entries,
   // and "sections.gog/v1/.../sections/<sectionId>?..." holding body.properties.
-  const pageEntries = Object.entries(state).filter(([key]) => key.startsWith('sections.gog/v1/pages/'));
+  // Individual section payloads share the page prefix but have no sections list.
+  const pageEntries = Object.entries(state).filter(([key]) =>
+    /^sections\.gog\/v1\/pages\/[^/?]+\/?$/.test(key.split('?')[0]!));
   if (pageEntries.length > 0) {
-    for (const [, pageValue] of pageEntries) {
+    for (const [pageKey, pageValue] of pageEntries) {
       const body = asRecord(asRecord(pageValue)?.body);
       if (!body) throw new StoreChangedError('GOG page state has no body');
       const rawSections = body.sections;
@@ -87,7 +92,8 @@ export function parseGogGiveaway(html: string, now = Date.now()): FreeGame | nul
         .find((s) => s && (s.sectionType === 'GIVEAWAY_SECTION' || s.type === 'GIVEAWAY_SECTION'));
       if (!giveaway) continue;
       const sectionId = String(giveaway.sectionId ?? giveaway.id ?? '');
-      const sectionKey = Object.keys(state).find((k) => k.startsWith('sections.gog/') && k.includes('/sections/') && sectionId && k.includes(sectionId));
+      const sectionPath = pageKey.split('?')[0]!.replace(/\/$/, '') + '/sections/' + sectionId;
+      const sectionKey = sectionId && Object.keys(state).find(k => k.split('?')[0] === sectionPath);
       const sectionData = sectionKey ? asRecord(state[sectionKey]) : null;
       const props = asRecord(asRecord(sectionData?.body)?.properties) ?? asRecord(giveaway.properties);
       return toGiveawayGame(props, now);
@@ -117,6 +123,18 @@ export async function listGog(ctx: AdapterCtx): Promise<ListResult> {
   }, ctx.now);
   const html = await res.text();
   const game = parseGogGiveaway(html, ctx.now);
+  if (game) {
+    game.url = GOG_HOME_URL;
+    game.extra = { ...game.extra, consentRequired: true, canClaim: false };
+    try {
+      const response = await ctx.fetch('https://www.gog.com/giveaway/status', {
+        credentials: 'include', redirect: 'error', cache: 'no-store', headers: { Accept: 'application/json' },
+      });
+      const status = parseGiveawayStatus(response.status, await response.text());
+      if (status === 'none') return { current: [], upcoming: [], loginState: null };
+      if (status === 'claimed') game.extra.owned = true;
+    } catch { /* Unknown ownership leaves the offer open for manual review. */ }
+  }
   return { current: game ? [game] : [], upcoming: [], loginState: null };
 }
 

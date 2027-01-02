@@ -16,7 +16,7 @@ function run(cmd, args, opts = {}) {
 }
 
 const status = execFileSync('git', ['status', '--porcelain'], { encoding: 'utf8' }).trim();
-if (status.length > 0 && !process.argv.includes('--allow-dirty')) {
+if (status.length > 0) {
   console.error('[release] working tree is not clean. Commit or stash first.\n' + status);
   process.exit(1);
 }
@@ -31,6 +31,9 @@ run('npm', ['run', 'compile']);
 run('npm', ['test']);
 run('npm', ['run', 'build']);
 run('npm', ['run', 'build:firefox']);
+run('npm', ['run', 'lint:firefox']);
+run('node', ['scripts/diff-manifest.mjs']);
+run('node', ['scripts/permission-diff.mjs', 'dist/chrome-mv3/manifest.json', 'dist/firefox-mv2/manifest.json', 'release/permissions-snapshot.json']);
 
 // AMO and Chrome reviewers expect LICENSE inside the package.
 for (const dir of [chromeDir, firefoxDir]) {

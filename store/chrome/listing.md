@@ -1,16 +1,16 @@
 # Chrome Web Store listing
 
 Name: LootClaimer: Free Game Claimer
-Summary: Claim free games from Epic, Steam, GOG, IndieGala, Prime Gaming and itch.io. Stay signed in. No passwords needed.
+Summary: Find free games and assets across nine stores. Claim eligible offers automatically and review manual giveaways.
 Category: Productivity
 Language: English
 Privacy policy URL: <https://github.com/vivekmishra26/lootclaimer/blob/main/PRIVACY.md>
 
 ## Detailed description
 
-LootClaimer checks the stores you choose for games that are free to keep right now, and claims them into your own signed-in accounts.
+LootClaimer checks the stores you choose for games that are free to keep right now, and can claim eligible offers in your signed-in accounts.
 
-- Supports Epic Games Store, Steam, GOG, IndieGala, Prime Gaming (Amazon Luna) and itch.io. Listing and claim flows are fixture-tested; signed-in verification is still pending.
+- Supports Epic Games Store, Steam, GOG, IndieGala, Prime Gaming (Amazon Luna), itch.io, Fab, Fanatical and Ubisoft Connect. Review GOG consent, Fanatical key requirements and Ubisoft offers directly on each store. Listing and claim flows are fixture-tested; signed-in verification is still pending.
 - Automatic checks every hour, every 6 hours, every 12 hours or once a day at your preferred hour. The first run waits 30 minutes after install so you can log in.
 - List-only mode if you only want to see what is free.
 - Skip rules for mature content and low Steam review scores.
@@ -65,7 +65,7 @@ These are requested only when the user turns on the matching store in Settings. 
 |---|---|
 | `https://store.epicgames.com/*` | Opens the Epic product page and walks its checkout for a free game. |
 | `https://api.steampowered.com/*` | Reads the Steam review score for the optional review-threshold skip rule. |
-| `https://www.gog.com/*` | Reads the GOG giveaway section, claims the giveaway on the gog.com page and redeems Prime codes for GOG. |
+| `https://www.gog.com/*` | Reads the GOG giveaway section, leaves giveaway consent to you and redeems Prime codes for GOG. |
 | `https://freebies.indiegala.com/*` | Reads the IndieGala freebies listing. |
 | `https://www.indiegala.com/*` | Opens the product page and adds a freebie to the library; checks login. |
 | `https://luna.amazon.com/*` | Prime Gaming (Amazon Luna) claims page and claims request. |
@@ -75,6 +75,9 @@ These are requested only when the user turns on the matching store in Settings. 
 | `https://www.microsoft.com/*` | Redeems a Prime code on Microsoft Store. |
 | `https://promo.legacygames.com/*` | Redeems a Prime code on Legacy Games. |
 | `https://legacygames.com/*` | Redeems a Prime code on Legacy Games. |
+| `https://www.fanatical.com/*` | Optional. Detects eligible key giveaways in an open English Fanatical tab. |
+| `https://store.ubisoft.com/*` | Optional. Reads the US Free Offers catalog for free-to-keep offers. |
+| `https://www.fab.com/*` | Optional. Lists free assets, checks sign-in and adds eligible free assets. Users choose licenses on Fab. |
 | `https://itch.io/*` | Reads the itch.io free games page and opens the game page. |
 | `https://*.itch.io/*` | Opens game pages hosted on itch.io subdomains and clicks Download or claim. |
 

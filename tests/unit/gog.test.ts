@@ -3,9 +3,9 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Window } from 'happy-dom';
 import { StoreChangedError } from '@/core/errors';
-import { parseGogGiveaway, parseGiveawayClaim, parseGiveawayStatus } from '@/adapters/gog/giveaway';
-import { setReactInputValue, codeFromRedeemUrl, isGogRedeemUrl } from '@/adapters/gog/redeem';
-import { readGogLoginState } from '@/adapters/gog/claim.content';
+import { parseGogGiveaway, parseGiveawayClaim, parseGiveawayStatus, listGog } from '@/adapters/gog/giveaway';
+import { setReactInputValue, isGogRedeemUrl, redeemGogCode, findButtonByText } from '@/adapters/gog/redeem';
+import { claimGogPage, readGogLoginState } from '@/adapters/gog/claim.content';
 
 const FIX = join(process.cwd(), 'tests/fixtures/gog');
 const NOW = Date.parse('2026-12-20T12:00:00Z');
@@ -113,16 +113,74 @@ describe('GOG redeem helpers', () => {
     expect(inputEvents).toBe(1);
   });
 
-  it('reads the code from a redeem URL and recognises redeem pages', () => {
-    expect(codeFromRedeemUrl('https://www.gog.com/en/redeem?code=XYZ-123')).toBe('XYZ-123');
-    expect(codeFromRedeemUrl('https://www.gog.com/en/redeem')).toBe(null);
+  it('recognises redeem pages and rejects ?code= URL redemption in claimGogPage', async () => {
     expect(isGogRedeemUrl('https://www.gog.com/en/redeem?code=XYZ')).toBe(true);
+    expect(isGogRedeemUrl('https://www.gog.com/de-DE/redeem/')).toBe(true);
     expect(isGogRedeemUrl('https://www.gog.com/en/game/circle_empires')).toBe(false);
+    const win = new Window({ url: 'https://www.gog.com/en/redeem?code=XYZ-123' });
+    expect(await claimGogPage({ now: () => 0, sleep: async () => {}, bringToFront: async () => {} }, win.document as unknown as Document)).toEqual({ kind: 'unconfirmed' });
   });
 
-  it('reads GOG login state', () => {
+  it('requires visible new .success-message and ignores stale FAQ rejection text or owned-count bumps', async () => {
+    let t = 0;
+    const clock = { now: () => t, sleep: async (ms: number) => { t += ms; } };
+    const win = new Window({ url: 'https://www.gog.com/en/redeem' });
+    win.document.write('<html><body><div class="success-message" hidden>Old</div><p>Expired codes cannot be used.</p><input id="codeInput" /><button hidden>Continue</button><button>Continue</button></body></html>');
+    win.document.close();
+    const doc = win.document as unknown as Document;
+    expect(findButtonByText(doc, /^continue$/i)?.hidden).toBe(false);
+    const buttons = doc.querySelectorAll('button');
+    buttons[1]!.addEventListener('click', () => {
+      const redeem = doc.createElement('button');
+      redeem.textContent = 'Redeem';
+      redeem.addEventListener('click', () => {
+        // Simulate unrelated owned game increment without explicit .success-message
+      });
+      doc.body.append(redeem);
+    });
+    const fetchMock = async () => Response.json({ owned: [1, 2, 3] });
+    expect((await redeemGogCode('ABCD-1234', { doc, fetchImpl: fetchMock, timeoutMs: 2500, ...clock })).ok).toBe(false);
+
+    t = 0;
+    const win2 = new Window({ url: 'https://www.gog.com/en/redeem' });
+    win2.document.write('<html><body><p>What if your code is expired?</p><input id="codeInput" /><button>Continue</button></body></html>');
+    win2.document.close();
+    const doc2 = win2.document as unknown as Document;
+    doc2.querySelector('button')!.addEventListener('click', () => {
+      const redeem = doc2.createElement('button');
+      redeem.textContent = 'Redeem';
+      redeem.addEventListener('click', () => {
+        const msg = doc2.createElement('div');
+        msg.className = 'success-message';
+        msg.textContent = 'Redeemed!';
+        doc2.body.append(msg);
+      });
+      doc2.body.append(redeem);
+    });
+    expect((await redeemGogCode('ABCD-1234', { doc: doc2, fetchImpl: fetchMock, timeoutMs: 3000, ...clock })).ok).toBe(true);
+  });
+
+  it('rejects unsafe slugs and insecure imageUrl, and drops giveaway when /giveaway/status is 404', async () => {
+    expect(() => parseGogGiveaway(shapeB([{
+      type: 'GIVEAWAY_SECTION',
+      properties: { product: { id: '1', title: 'Bad', slug: '../evil' } },
+    }]), NOW)).toThrow(StoreChangedError);
+    const insecure = parseGogGiveaway(shapeB([{
+      type: 'GIVEAWAY_SECTION',
+      properties: { product: { id: '1', title: 'Ok', slug: 'ok_game', coverHorizontal: 'http://insecure.example/x.png' } },
+    }]), NOW);
+    expect(insecure?.imageUrl).toBeUndefined();
+    const html = shapeB([{ type: 'GIVEAWAY_SECTION', properties: { product: { id: '1', title: 'Ended', slug: 'ended' } } }]);
+    const list = await listGog({
+      now: NOW,
+      fetch: async (url) => String(url).includes('/giveaway/status') ? new Response('', { status: 404 }) : new Response(html),
+    });
+    expect(list.current).toEqual([]);
+  });
+
+  it('reads GOG login state and ignores hidden login controls', () => {
     const loginWin = new Window();
-    loginWin.document.write('<div class="menu-user__avatar"></div>');
+    loginWin.document.write('<div hidden><a class="menu-user__login">Sign in</a></div><div class="menu-user__avatar"></div>');
     expect(readGogLoginState(loginWin.document as unknown as Document)).toBe(true);
     const anonWin = new Window();
     anonWin.document.write('<a class="menu-user__login">Sign in</a>');
@@ -131,4 +189,30 @@ describe('GOG redeem helpers', () => {
     emptyWin.document.write('<div></div>');
     expect(readGogLoginState(emptyWin.document as unknown as Document)).toBe(null);
   });
+});
+
+it('waits for the GOG v3 menu and prioritizes its logged-in state over hidden sign-in controls', () => {
+  document.body.innerHTML = '<nav class="menu-v3 menu-v3--auth-pending"><button class="menu-v3__top-bar-anonymous-only"></button></nav>';
+  expect(readGogLoginState(document)).toBeNull();
+  document.querySelector('nav')!.className = 'menu-v3 menu-v3--logged-in';
+  expect(readGogLoginState(document)).toBe(true);
+  document.querySelector('nav')!.className = 'menu-v3';
+  expect(readGogLoginState(document)).toBe(false);
+});
+
+it('ignores nested GOG section payloads when the page has no giveaway', () => {
+  const page = 'sections.gog/v1/pages/2f';
+  expect(parseGogGiveaway(stateHtml({
+    [page + '/sections/hero?locale=en']: {body:{properties:{},colors:{}}},
+    [page + '?locale=en']: {body:{sections:[{sectionType:'HERO_SECTION'}]}},
+  }), NOW)).toBeNull();
+});
+it('matches the exact giveaway section, not a similar ID', () => {
+  const page = 'sections.gog/v1/pages/2f';
+  const section = (id:string) => ({body:{properties:{product:{id,title:id,slug:id}}}});
+  expect(parseGogGiveaway(stateHtml({
+    [page]:{body:{sections:[{sectionType:'GIVEAWAY_SECTION',sectionId:'abc'}]}},
+    [page+'/sections/abc123']:section('wrong'),
+    [page+'/sections/abc?locale=en']:section('right'),
+  }),NOW)?.key).toBe('right');
 });

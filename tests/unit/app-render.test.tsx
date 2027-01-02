@@ -7,6 +7,7 @@ import { fakeBrowser } from 'wxt/testing';
 import App from '@/entrypoints/popup/App.tsx';
 import { createDefaults, type StorageSchema } from '@/core/storage.ts';
 import { SUPPORT } from '@/config/links.ts';
+import { PRODUCT_VERSION } from '@/config/brand.ts';
 import type { FreeGame, PlatformId } from '@/core/types.ts';
 
 (globalThis as unknown as { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -53,12 +54,19 @@ async function click(element: Element | null): Promise<void> {
 }
 
 async function axeViolations(container: HTMLElement): Promise<Array<{ id: string; impact?: string | null; nodes: number; html?: string }>> {
-  const results = await axe.run(container, {
-    rules: {
-      // jsdom has no layout or paint, so colour contrast cannot be computed here.
-      'color-contrast': { enabled: false },
-    },
+  // axe can take longer than the popup's 1 s tick timer. Wrap it in act so the
+  // timer's state update does not log an act warning under load.
+  const held: { results?: axe.AxeResults } = {};
+  await act(async () => {
+    held.results = await axe.run(container, {
+      rules: {
+        // jsdom has no layout or paint, so colour contrast cannot be computed here.
+        'color-contrast': { enabled: false },
+      },
+    });
   });
+  // TS does not see the assignment inside act, so cast past the control-flow narrowing.
+  const results = held.results as axe.AxeResults;
   return results.violations.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.length, html: v.nodes[0]?.html }));
 }
 
@@ -67,10 +75,14 @@ function expectCleanConsole(): void {
   expect(consoleWarn.mock.calls, 'console.warn calls').toEqual([]);
 }
 
-const ALL_STORES: PlatformId[] = ['epic', 'steam', 'gog', 'indiegala', 'primegaming', 'itch'];
+const ALL_STORES: PlatformId[] = ['epic', 'steam', 'gog', 'indiegala', 'primegaming', 'itch', 'fab', 'fanatical', 'ubisoft'];
 
 beforeEach(() => {
   fakeBrowser.reset();
+  for (const event of [fakeBrowser.permissions.onAdded, fakeBrowser.permissions.onRemoved]) {
+    vi.spyOn(event, 'addListener').mockImplementation(() => {});
+    vi.spyOn(event, 'removeListener').mockImplementation(() => {});
+  }
   for (const root of roots) act(() => root.unmount());
   roots = [];
   document.body.innerHTML = '';
@@ -85,11 +97,11 @@ afterEach(() => {
 });
 
 describe('popup App headless render', () => {
-  it('state 1: first-run welcome renders without console errors and exposes the footer and support rules', async () => {
+  it('state 1: first-run Games tab renders without console errors and exposes the footer and support rules', async () => {
     await seed({});
     const { container } = await mountApp();
 
-    expect(container.textContent).toContain('Welcome');
+    expect(container.querySelector('.btn-run')).toBeTruthy();
     const footer = container.querySelector('footer.footer');
     expect(footer).toBeTruthy();
     const links = [...footer!.querySelectorAll('a')];
@@ -113,7 +125,7 @@ describe('popup App headless render', () => {
     const about = container.querySelector('.about');
     expect(about).toBeTruthy();
     expect(about!.textContent).toContain('LootClaimer');
-    expect(about!.textContent).toContain('v1.1.1');
+    expect(about!.textContent).toContain(`v${PRODUCT_VERSION}`);
     expect(about!.textContent).toContain('MIT License');
     const aboutLinks = [...about!.querySelectorAll('a')];
     expect(aboutLinks.length).toBe(5);
@@ -123,7 +135,7 @@ describe('popup App headless render', () => {
     expectCleanConsole();
   });
 
-  it('state 2: games from all 6 stores render with chips and no console errors', async () => {
+  it('state 2: games from all 9 stores render with chips and no console errors', async () => {
     const games = Object.fromEntries(
       ALL_STORES.map((platform) => [
         platform,
@@ -133,14 +145,14 @@ describe('popup App headless render', () => {
     await seed({
       games,
       welcomeDismissed: true,
-      lastRun: { at: NOW, ok: 6, failed: 0, claimed: 0, message: '6 stores checked' },
+      lastRun: { at: NOW, ok: 9, failed: 0, claimed: 0, message: '9 stores checked' },
     });
     const { container } = await mountApp();
 
     expect(container.querySelector('.welcome')).toBeNull();
     const chips = [...container.querySelectorAll('.chip')].map((c) => c.textContent);
     expect(chips[0]).toBe('All');
-    expect(chips.length).toBe(7);
+    expect(chips.length).toBe(ALL_STORES.length + 1);
     for (const platform of ALL_STORES) {
       expect(container.textContent).toContain(`${platform} free game`);
     }
@@ -244,7 +256,7 @@ describe('popup App headless render', () => {
             { current: [game(platform, `${platform}-1`, `${platform} free game`)], upcoming: [], fetchedAt: NOW },
           ]),
         ),
-        lastRun: { at: NOW, ok: 6, failed: 0, claimed: 0, message: '6 stores checked' },
+        lastRun: { at: NOW, ok: 9, failed: 0, claimed: 0, message: '9 stores checked' },
       },
       {
         welcomeDismissed: true,
@@ -259,6 +271,10 @@ describe('popup App headless render', () => {
     ];
     for (const state of states) {
       fakeBrowser.reset();
+  for (const event of [fakeBrowser.permissions.onAdded, fakeBrowser.permissions.onRemoved]) {
+    vi.spyOn(event, 'addListener').mockImplementation(() => {});
+    vi.spyOn(event, 'removeListener').mockImplementation(() => {});
+  }
       await seed(state);
       const { container } = await mountApp();
       if (state.health) await click(container.querySelector('.health-btn'));
@@ -269,4 +285,76 @@ describe('popup App headless render', () => {
     }
     expectCleanConsole();
   });
+});
+
+it('opens Settings directly when no store is enabled and ignores saved setup steps', async () => {
+  await seed({ setupStep: 1, welcomeDismissed: false, enabled: {} });
+  const { container } = await mountApp();
+  expect(container.querySelector('.setup-guide, .feature-guide')).toBeNull();
+  await click(container.querySelector('.btn-run'));
+  expect(container.querySelector('#panel-settings')).toBeTruthy();
+  expect(container.textContent).toContain('Choose a store in Settings');
+});
+
+it('Q-15/QA-14: hides Open Library on single unconfirmed finish, avoids multi-item redeem banner, and avoids null Skip label', async () => {
+  await seed({
+    claimState: {
+      active: false,
+      current: null,
+      currentPlatform: null,
+      queued: [],
+      pending: 0,
+      total: 0,
+      done: 0,
+      lastTotal: 1,
+      finishedAt: NOW,
+      results: [{ id: 'claim:steam:1', title: 'One', result: 'unconfirmed' }],
+    },
+  });
+  const unconf = await mountApp();
+  expect(unconf.container.textContent).not.toContain('Open Library');
+  act(() => unconf.root.unmount());
+  roots = [];
+  document.body.innerHTML = '';
+
+  await seed({
+    claimState: {
+      active: false,
+      current: null,
+      currentPlatform: null,
+      queued: [],
+      pending: 0,
+      total: 0,
+      done: 0,
+      lastTotal: 2,
+      finishedAt: NOW,
+      results: [
+        { id: 'redeem:r1', title: 'Key', result: 'claimed' },
+        { id: 'claim:steam:1', title: 'One', result: 'claimed' },
+      ],
+    },
+  });
+  const multi = await mountApp();
+  expect(multi.container.textContent).not.toContain('Code redemption confirmed by the store.');
+  expect(multi.container.textContent).toContain('Queue finished. Review recent results.');
+  act(() => multi.root.unmount());
+  roots = [];
+  document.body.innerHTML = '';
+
+  await seed({
+    claimState: {
+      active: true,
+      current: null,
+      currentPlatform: 'steam',
+      queued: [],
+      pending: 1,
+      total: 1,
+      done: 0,
+      lastTotal: 0,
+      finishedAt: null,
+      skipToken: 'tok-1',
+    },
+  });
+  const active = await mountApp();
+  expect(active.container.querySelector('.queue-skip')?.getAttribute('aria-label')).toBe('Skip current game');
 });

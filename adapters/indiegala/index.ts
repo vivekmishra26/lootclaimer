@@ -6,7 +6,7 @@ export const indieGalaAdapter: StoreAdapter = {
   id: 'indiegala',
   displayName: 'IndieGala',
   accessGroup: 'indieGala',
-  contentMatches: ['https://freebies.indiegala.com/*'],
+  contentMatches: ['https://freebies.indiegala.com/*', 'https://www.indiegala.com/*'],
   loginUrl: 'https://www.indiegala.com/',
   list: listIndieGala,
   claimMode: 'tab',

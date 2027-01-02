@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { fakeBrowser } from 'wxt/testing';
 import { browser } from 'wxt/browser';
-import { completePendingPermission, isStoreRunnable, markPendingPermission, setStoreEnabled } from '@/core/permissions';
+import { allowStores, completePendingPermission, isStoreRunnable, markPendingPermission, setStoreEnabled } from '@/core/permissions';
 import { getValue } from '@/core/storage';
 import { isDefinitelySignedOut, normalizeLoginState, recordLoginState } from '@/core/loginState';
 import type { AccessGroupId } from '@/core/types';
@@ -91,4 +91,23 @@ describe('login state tri-state', () => {
     expect(states.steam).toBe(false);
     expect(states.gog).toBe(null);
   });
+});
+
+it('requests store hosts in one gesture and preserves settings on denial or approval', async () => {
+  const { ADAPTERS } = await import('@/core/registry');
+  const { ACCESS_GROUP_ORIGINS } = await import('@/core/accessGroups');
+  await browser.storage.local.set({ enabled: { steam: true } });
+  const before = await getValue('settings');
+  const request = vi.fn(async (_origins: readonly string[]) => false);
+  const pending = allowStores(ADAPTERS, request);
+  expect(request).toHaveBeenCalledTimes(1);
+  const origins = request.mock.calls[0]![0];
+  expect(origins).toContain('https://store.epicgames.com/*');
+  for (const origin of [...ACCESS_GROUP_ORIGINS.microsoft, ...ACCESS_GROUP_ORIGINS.legacyGames, ...ACCESS_GROUP_ORIGINS.steamApi])
+    expect(origins).not.toContain(origin);
+  expect(await pending).toBe(false);
+  expect(await getValue('enabled')).toEqual({ steam: true });
+  expect(await allowStores(ADAPTERS, async () => true)).toBe(true);
+  expect(await getValue('enabled')).toEqual(Object.fromEntries(ADAPTERS.map(a => [a.id, true])));
+  expect(await getValue('settings')).toEqual(before);
 });

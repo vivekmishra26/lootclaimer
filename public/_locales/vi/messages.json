@@ -1,0 +1,101 @@
+{
+  "games": {
+    "message": "Trò chơi"
+  },
+  "library": {
+    "message": "Thư viện"
+  },
+  "settings": {
+    "message": "Cài đặt"
+  },
+  "activity": {
+    "message": "Hoạt động"
+  },
+  "checkNow": {
+    "message": "Kiểm tra ngay"
+  },
+  "claim": {
+    "message": "Nhận"
+  },
+  "claimAll": {
+    "message": "Nhận tất cả"
+  },
+  "openOffer": {
+    "message": "Mở"
+  },
+  "hideOffer": {
+    "message": "Ẩn"
+  },
+  "restoreOffer": {
+    "message": "Hiện lại"
+  },
+  "freeNow": {
+    "message": "Đang miễn phí"
+  },
+  "comingNext": {
+    "message": "Sắp tới"
+  },
+  "searchGames": {
+    "message": "Tìm trò chơi"
+  },
+  "searchLibrary": {
+    "message": "Tìm trong thư viện"
+  },
+  "allowAccess": {
+    "message": "Cho phép truy cập"
+  },
+  "back": {
+    "message": "Quay lại"
+  },
+  "next": {
+    "message": "Tiếp theo"
+  },
+  "copyCode": {
+    "message": "Sao chép mã"
+  },
+  "retry": {
+    "message": "Thử lại"
+  },
+  "allOffers": {
+    "message": "Tất cả ưu đãi"
+  },
+  "extName": {
+    "message": "LootClaimer: Trò chơi miễn phí"
+  },
+  "extDescription": {
+    "message": "Tìm và nhận trò chơi miễn phí tại các cửa hàng bạn chọn."
+  },
+  "supportPromptTitle": {
+    "message": "Đã nhận trò chơi"
+  },
+  "supportPromptBody": {
+    "message": "LootClaimer sẽ luôn miễn phí. Bạn có thể hỗ trợ dự án nếu muốn."
+  },
+  "supportBuyCoffee": {
+    "message": "Mời cà phê"
+  },
+  "supportMaybeLater": {
+    "message": "Để sau"
+  },
+  "supportDontShowAgain": {
+    "message": "Đừng hiện lại"
+  },
+  "footerSupport": {
+    "message": "Hỗ trợ"
+  },
+  "footerGitHub": {
+    "message": "GitHub"
+  },
+  "footerReportProblem": {
+    "message": "Báo lỗi"
+  },
+  "footerStarGitHub": {
+    "message": "Gắn sao trên GitHub"
+  },
+  "aboutTitle": {
+    "message": "Giới thiệu"
+  },
+  "disclaimer": {
+    "message": "Tiện ích độc lập và không chính thức. Một số cửa hàng hạn chế thao tác tự động."
+  }
+}

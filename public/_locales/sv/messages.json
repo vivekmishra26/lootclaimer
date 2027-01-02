@@ -1,0 +1,101 @@
+{
+  "games": {
+    "message": "Spel"
+  },
+  "library": {
+    "message": "Bibliotek"
+  },
+  "settings": {
+    "message": "Inställningar"
+  },
+  "activity": {
+    "message": "Aktivitet"
+  },
+  "checkNow": {
+    "message": "Kontrollera nu"
+  },
+  "claim": {
+    "message": "Hämta"
+  },
+  "claimAll": {
+    "message": "Hämta alla"
+  },
+  "openOffer": {
+    "message": "Öppna"
+  },
+  "hideOffer": {
+    "message": "Dölj"
+  },
+  "restoreOffer": {
+    "message": "Visa"
+  },
+  "freeNow": {
+    "message": "Gratis nu"
+  },
+  "comingNext": {
+    "message": "Kommer snart"
+  },
+  "searchGames": {
+    "message": "Sök spel"
+  },
+  "searchLibrary": {
+    "message": "Sök i biblioteket"
+  },
+  "allowAccess": {
+    "message": "Tillåt åtkomst"
+  },
+  "back": {
+    "message": "Tillbaka"
+  },
+  "next": {
+    "message": "Nästa"
+  },
+  "copyCode": {
+    "message": "Kopiera kod"
+  },
+  "retry": {
+    "message": "Försök igen"
+  },
+  "allOffers": {
+    "message": "Alla erbjudanden"
+  },
+  "extName": {
+    "message": "LootClaimer: Gratisspel"
+  },
+  "extDescription": {
+    "message": "Hitta och hämta gratisspel i de butiker du väljer."
+  },
+  "supportPromptTitle": {
+    "message": "Spel hämtade"
+  },
+  "supportPromptBody": {
+    "message": "LootClaimer förblir gratis. Du kan stödja projektet om du vill."
+  },
+  "supportBuyCoffee": {
+    "message": "Bjud på kaffe"
+  },
+  "supportMaybeLater": {
+    "message": "Kanske senare"
+  },
+  "supportDontShowAgain": {
+    "message": "Visa inte igen"
+  },
+  "footerSupport": {
+    "message": "Stöd"
+  },
+  "footerGitHub": {
+    "message": "GitHub"
+  },
+  "footerReportProblem": {
+    "message": "Rapportera problem"
+  },
+  "footerStarGitHub": {
+    "message": "Ge en stjärna på GitHub"
+  },
+  "aboutTitle": {
+    "message": "Om"
+  },
+  "disclaimer": {
+    "message": "Oberoende och inofficiellt tillägg. Vissa butiker begränsar automatiska åtgärder."
+  }
+}

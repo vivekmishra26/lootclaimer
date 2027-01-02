@@ -1,5 +1,9 @@
+import { steamFinalPrice } from './price';
+import { checkDisclosures } from './disclosures';
 import { parse } from 'node-html-parser';
 import { httpGet, StoreChangedError } from '@/core/errors.ts';
+import { safeHttpsImageUrl } from '@/core/storeLinks.ts';
+import { isStoreElementVisible } from '@/core/visible.ts';
 import type { AdapterCtx, FreeGame, GameTraits, ListResult } from '@/core/types.ts';
 
 export const STEAM_SEARCH_URL =
@@ -45,42 +49,39 @@ export function parseSteamSearch(html: string): FreeGame[] {
 
   for (const row of rows) {
     const classes = row.getAttribute('class') ?? '';
-    if (/\bds_owned\b/.test(classes)) continue;
+    const owned = /\bds_owned\b/.test(classes);
 
     const href = row.getAttribute('href');
     if (!href) continue;
     const url = stripSteamQuery(href);
     const appMatch = url.match(/\/app\/(\d+)(?:\/([^/?]+))?/);
-    if (!appMatch) continue;
+    if (!appMatch || !/^https:\/\/store\.steampowered\.com\/app\/\d+(?:\/|$)/i.test(url)) continue;
     const appId = row.getAttribute('data-ds-appid') ?? appMatch[1]!;
+    if (appId !== appMatch[1]) continue;
     const title = row.querySelector('.title')?.textContent.trim();
     if (!title) continue;
 
-    // Drop rows that are not free: some rows show a free package sold under another app.
-    const finalAttr = row.getAttribute('data-price-final');
-    let priceFinal: number;
-    if (finalAttr != null && finalAttr !== '') {
-      priceFinal = Number(finalAttr);
-    } else {
-      const finalText = row.querySelector('.discount_final_price')?.textContent.trim() ?? '';
-      if (/^(free|\$?0(?:[.,]00)?)$/i.test(finalText)) priceFinal = 0;
-      else priceFinal = NaN;
-    }
-    if (!Number.isFinite(priceFinal) || priceFinal > 0) continue;
+    if (steamFinalPrice(row) !== 'zero') continue;
+
+    const discount = row.querySelector('.discount_pct')?.textContent.trim() ?? '';
+    if (discount !== '-100%') continue;
+    const priceAreaText = row.querySelector('.search_discount_and_price, .search_price_discount_combined, .discount_block')?.textContent ?? '';
+    if (/\b(?:free weekend|play for free|download demo)\b/i.test(priceAreaText)) continue;
 
     const tagIds = parseTagList(row.getAttribute('data-ds-tagids'));
     const descIds = parseTagList(row.getAttribute('data-ds-descids'));
-    const imageUrl = row.querySelector('.search_capsule img')?.getAttribute('src') ?? undefined;
-    const discount = row.querySelector('.discount_pct')?.textContent.trim() ?? '';
+    const imageUrl = safeHttpsImageUrl(row.querySelector('.search_capsule img')?.getAttribute('src'));
 
+    const tooltip = row.querySelector('.search_review_summary')?.getAttribute('data-tooltip-html') ?? '';
+    const positive = tooltip.match(/\b(100|[0-9]{1,2})% of (?:the )?[\d,]+ user reviews .*?positive/i);
     games.push({
       key: appId,
       platform: 'steam',
       title,
       url,
       ...(imageUrl ? { imageUrl } : {}),
-      traits: traitsFromRow(tagIds, descIds),
-      extra: { discount },
+      traits: { ...traitsFromRow(tagIds, descIds), ...(positive ? {reviewScore:Number(positive[1])} : {}) },
+      extra: { discount, ...(owned ? { owned: true } : {}) },
     });
   }
   return games;
@@ -89,8 +90,30 @@ export function parseSteamSearch(html: string): FreeGame[] {
 /** Login state from a Steam page document: container missing => unknown (null). */
 export function readSteamLoginState(doc: Document): boolean | null {
   const actions = doc.querySelector('#global_actions');
-  if (!actions) return null;
-  return actions.querySelector('#account_pulldown') !== null;
+  if (!actions || !isStoreElementVisible(actions)) return null;
+  const pulldown = actions.querySelector('#account_pulldown');
+  if (pulldown && isStoreElementVisible(pulldown)) return true;
+  const loginLinks = [
+    ...Array.from(actions.querySelectorAll('a[href*="/login"]')),
+    ...Array.from(doc.querySelectorAll('.global_action_link[href*="/login"]')),
+  ];
+  if (loginLinks.some((el) => isStoreElementVisible(el))) return false;
+  return null;
+}
+
+/** Same check on raw HTML from the background fetch (structural, scoped to #global_actions). */
+export function readSteamLoginStateHtml(html: string): boolean | null {
+  const root = parse(html);
+  const actions = root.querySelector('#global_actions');
+  if (!actions || actions.closest('[hidden], [inert], template, dialog:not([open])')) return null;
+  const pulldown = actions.querySelector('#account_pulldown');
+  if (pulldown && !pulldown.closest('[hidden], [inert], template, dialog:not([open])')) return true;
+  const loginLinks = [
+    ...actions.querySelectorAll('a[href*="/login"]'),
+    ...root.querySelectorAll('.global_action_link[href*="/login"]'),
+  ];
+  if (loginLinks.some((el) => !el.closest('[hidden], [inert], template, dialog:not([open])'))) return false;
+  return null;
 }
 
 /** Review score 0-100 for skip rules. Returns null when unavailable. */
@@ -101,9 +124,10 @@ export async function fetchSteamReviewScore(fetchImpl: typeof fetch, appId: stri
       { credentials: 'omit' },
     );
     if (!res.ok) return null;
-    const data = (await res.json()) as { query_summary?: { review_score?: number } };
-    const score = data?.query_summary?.review_score;
-    return typeof score === 'number' && score >= 0 && score <= 100 ? score : null;
+    const {total_positive: positive, total_reviews: total} = (await res.json())?.query_summary ?? {};
+    // Steam's review_score is an ordinal category, not the percentage of positive reviews.
+    if (!Number.isSafeInteger(positive) || !Number.isSafeInteger(total) || total <= 0 || positive < 0 || positive > total) return null;
+    return Math.floor(100 * positive / total);
   } catch {
     return null;
   }
@@ -117,9 +141,10 @@ export async function listSteam(ctx: AdapterCtx): Promise<ListResult> {
   const html = await res.text();
   const games = parseSteamSearch(html);
 
+  if (ctx.skipSteamAI) await checkDisclosures(games,ctx.fetch);
   // Fill the review score trait for the Steam review skip rule. Failures are ignored.
-  if (games.length > 0) {
-    const scores = await Promise.all(games.map((g) => fetchSteamReviewScore(ctx.fetch, g.key)));
+  if (games.length > 0 && ctx.steamReviewThreshold != null) {
+    const scores = await Promise.all(games.map((g) => g.extra?.owned || g.traits?.reviewScore != null ? null : fetchSteamReviewScore(ctx.fetch, g.key)));
     games.forEach((game, i) => {
       const score = scores[i] ?? null;
       if (score != null) {
@@ -128,5 +153,5 @@ export async function listSteam(ctx: AdapterCtx): Promise<ListResult> {
     });
   }
 
-  return { current: games, upcoming: [], loginState: null };
+  return { current: games, upcoming: [], loginState: readSteamLoginStateHtml(html) };
 }

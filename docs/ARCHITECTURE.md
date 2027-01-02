@@ -5,6 +5,7 @@
 ```text
 entrypoints/
   background.ts            thin wiring: alarms, messages, claim queue, tab lifecycle
+  welcome/                 first-install guide and live Settings panel
   popup/                   React popup (index.html, main.tsx, App.tsx, style.css)
   <store>.content.ts       thin WXT content-script entrypoints (steam is manifest; others registration: 'runtime')
 core/
@@ -17,7 +18,8 @@ core/
   runtimeScripts.ts        scripting.registerContentScripts sync after grants change
   scheduler.ts             daily/hourly due logic, alarms, first-install grace, offline retry
   runner.ts                runChecks(): lock, per-store isolation, filters, fallback tabs
-  claimQueue.ts            sequential queue, Epic pause, other-store spacing, waitForTabToClose with keep-alive
+  queueRecovery.ts         durable coordinator, pacing, cancellation and recovery
+  queueBrowser.ts          browser tab ownership, assignment and result handling
   attempts.ts              retry intervals (24 h, 3 h near the end), claimed/attempt/unavailable records
   loginState.ts            tri-state login records (null = unknown, never signed out)
   health.ts                error classification -> health status and text

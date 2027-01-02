@@ -1,9 +1,9 @@
 import { browser } from 'wxt/browser';
 import { ACCESS_GROUP_ORIGINS, type AccessGroupId } from './accessGroups.ts';
 import type { StoreAdapter } from './adapter.ts';
-import { getValue, setValue, type StorageSchema } from './storage.ts';
+import { getValue, setValue, updateValue, type StorageSchema } from './storage.ts';
 import type { PlatformId } from './types.ts';
-import { hasPermissionForOrigins, requestOrigins, syncRuntimeContentScripts } from './runtimeScripts.ts';
+import { hasPermissionForOrigins, requestOrigins } from './runtimeScripts.ts';
 
 /** Pure gating: a store runs only if its flag is on and its host group is granted. */
 export function isStoreRunnable(
@@ -44,14 +44,10 @@ export async function setStoreEnabled(
       ? true
       : await request(ACCESS_GROUP_ORIGINS[adapter.accessGroup]);
     if (!granted) return false;
-    const enabled = { ...(await getValue('enabled')), [adapter.id]: true };
-    await setValue('enabled', enabled);
-    await syncRuntimeContentScripts();
+    await updateValue('enabled', enabled => ({ ...enabled, [adapter.id]: true }));
     return true;
   }
-  const disabled = { ...(await getValue('enabled')), [adapter.id]: false };
-  await setValue('enabled', disabled);
-  await syncRuntimeContentScripts();
+  await updateValue('enabled', enabled => ({ ...enabled, [adapter.id]: false }));
   return false;
 }
 
@@ -71,9 +67,22 @@ export async function completePendingPermission(): Promise<void> {
     granted = false;
   }
   if (granted) {
-    const enabled = { ...(await getValue('enabled')), [pending.platform]: true };
-    await setValue('enabled', enabled);
+    await updateValue('enabled', enabled => ({ ...enabled, [pending.platform]: true }));
   }
   await setValue('pendingPermission', null);
-  await syncRuntimeContentScripts();
+}
+
+/** Called directly from the welcome page click. Exclude redemption and review API hosts. */
+export async function allowStores(
+  stores: readonly Pick<StoreAdapter, 'id' | 'accessGroup'>[],
+  request: (origins: readonly string[]) => Promise<boolean> = requestOrigins,
+): Promise<boolean> {
+  const origins = new Set(stores.flatMap(store =>
+    store.accessGroup ? ACCESS_GROUP_ORIGINS[store.accessGroup] : []));
+  if (origins.size && !(await request([...origins]))) return false;
+  await updateValue('enabled', current => ({
+    ...current,
+    ...Object.fromEntries(stores.map(store => [store.id, true])),
+  }));
+  return true;
 }

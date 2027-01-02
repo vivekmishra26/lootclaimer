@@ -1,0 +1,101 @@
+{
+  "games": {
+    "message": "Jogos"
+  },
+  "library": {
+    "message": "Biblioteca"
+  },
+  "settings": {
+    "message": "Ajustes"
+  },
+  "activity": {
+    "message": "Atividade"
+  },
+  "checkNow": {
+    "message": "Verificar agora"
+  },
+  "claim": {
+    "message": "Resgatar"
+  },
+  "claimAll": {
+    "message": "Resgatar tudo"
+  },
+  "openOffer": {
+    "message": "Abrir"
+  },
+  "hideOffer": {
+    "message": "Ocultar"
+  },
+  "restoreOffer": {
+    "message": "Mostrar"
+  },
+  "freeNow": {
+    "message": "Grátis agora"
+  },
+  "comingNext": {
+    "message": "Em breve"
+  },
+  "searchGames": {
+    "message": "Buscar jogos"
+  },
+  "searchLibrary": {
+    "message": "Buscar na biblioteca"
+  },
+  "allowAccess": {
+    "message": "Permitir acesso"
+  },
+  "back": {
+    "message": "Voltar"
+  },
+  "next": {
+    "message": "Avançar"
+  },
+  "copyCode": {
+    "message": "Copiar código"
+  },
+  "retry": {
+    "message": "Tentar de novo"
+  },
+  "allOffers": {
+    "message": "Todas as ofertas"
+  },
+  "extName": {
+    "message": "LootClaimer: Jogos grátis"
+  },
+  "extDescription": {
+    "message": "Encontre e resgate jogos grátis nas lojas que você escolher."
+  },
+  "supportPromptTitle": {
+    "message": "Jogos resgatados"
+  },
+  "supportPromptBody": {
+    "message": "O LootClaimer continuará gratuito. Você pode apoiar o projeto se quiser."
+  },
+  "supportBuyCoffee": {
+    "message": "Pague um café"
+  },
+  "supportMaybeLater": {
+    "message": "Mais tarde"
+  },
+  "supportDontShowAgain": {
+    "message": "Não mostrar novamente"
+  },
+  "footerSupport": {
+    "message": "Apoiar"
+  },
+  "footerGitHub": {
+    "message": "GitHub"
+  },
+  "footerReportProblem": {
+    "message": "Relatar um problema"
+  },
+  "footerStarGitHub": {
+    "message": "Dar uma estrela no GitHub"
+  },
+  "aboutTitle": {
+    "message": "Sobre"
+  },
+  "disclaimer": {
+    "message": "Extensão independente e não oficial. Algumas lojas restringem ações automáticas."
+  }
+}

@@ -23,6 +23,7 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npm run build:firefox
+      - run: npm run lint:firefox
       - name: Manifest diff (only version, homepage_url and icons may differ from 1.0.0)
         run: node scripts/diff-manifest.mjs
       - name: Permission diff (must match the reviewed snapshot)

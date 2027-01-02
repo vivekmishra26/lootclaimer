@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { Window } from 'happy-dom';
@@ -7,7 +7,7 @@ import { parsePromotions, resolveEpicSlug } from '@/adapters/epic/list';
 import { detectEpicPageState, readEpicLoginState, type EpicPageState } from '@/adapters/epic/pageState';
 import { parseOrderTotal, readOrderTotal, toAsciiDigits } from '@/adapters/epic/order';
 import { PAID_LABEL_PATTERN, isGetLabel, isPaidOrderLabel } from '@/adapters/epic/labels';
-import { clickCheckoutButton, findVisibleCaptcha } from '@/adapters/epic/claim.content';
+import { claimEpicPage, clickCheckoutButton, findVisibleCaptcha } from '@/adapters/epic/claim.content';
 
 const FIX = join(process.cwd(), 'tests/fixtures/epic');
 const DATE = '2026-12-20';
@@ -299,5 +299,394 @@ describe('Epic captcha visibility', () => {
     const frame = doc.querySelector('iframe') as unknown as { getBoundingClientRect: () => DOMRect };
     frame.getBoundingClientRect = () => ({ width: 300, height: 78, top: 0, left: 0, right: 300, bottom: 78, x: 0, y: 0, toJSON: () => ({}) }) as DOMRect;
     expect(findVisibleCaptcha(doc)).toBe(true);
+  });
+});
+
+it('refuses a free-labelled checkout confirmation when the total is absent', () => {
+  const { doc } = docFromHtml('<html><body><button id="confirm">Add to Library</button></body></html>');
+  const click = vi.fn();
+  doc.getElementById('confirm')!.addEventListener('click', click);
+  expect(clickCheckoutButton(doc)).toBe('none');
+  expect(click).not.toHaveBeenCalled();
+});
+
+it('rejects subtotal-only checkout and unrelated free or zero text', () => {
+  for (const text of ['Free trial', 'Total: not free', 'Total: 0 items', 'Total: $0.00 + tax pending', 'Total: 0%']) {
+    expect(parseOrderTotal(text)).not.toBe('free');
+  }
+  expect(readOrderTotal(docFromHtml('<div data-testid="subtotal">$0.00</div>').doc)).toBe('unknown');
+  expect(readOrderTotal(docFromHtml('<div data-testid="order-total">$0.00</div>').doc)).toBe('free');
+});
+
+describe('Epic checkout evidence', () => {
+  it.each([
+    '<div hidden><p>Total: $0</p></div><button>Place Order</button>',
+    '<p style="display:none">Total: $0</p><button>Place Order</button>',
+    '<p>Total: <span hidden>$0</span></p><button>Place Order</button>',
+    '<div data-testid="order-total"><span><b hidden>$0</b></span></div><button>Place Order</button>',
+    '<p>Total: $0</p><div role="dialog"><button>Place Order</button></div>',
+    '<p>Total: $0</p><button>Pay $5.99</button>',
+    '<p>Total: $0</p><button aria-label="Add to Library">Pay ५</button>',
+    '<p>Total: $0</p><button aria-disabled="true">Place Order</button>',
+    '<p>Total: $0</p><button hidden>Place Order</button>',
+    '<p>Total: $0</p><div role="dialog"><p>Total: $9</p></div><button>Place Order</button>',
+  ])('does not accept hidden, unrelated or contradictory evidence in %s', markup => {
+    const { doc } = docFromHtml(markup);
+    const click = vi.fn();
+    doc.querySelector('button')!.addEventListener('click', click);
+    expect(clickCheckoutButton(doc)).not.toContain('clicked');
+    expect(click).not.toHaveBeenCalled();
+  });
+
+  it.each(['Total', '合計', 'المجموع', 'รวม', 'Toplam', 'Łącznie'])('reads a split %s and amount in the checkout dialog', label => {
+    const { doc } = docFromHtml(`<div role="dialog"><div data-testid="order-total"><span>${label}</span><span>$0.00</span></div>
+      <p>Security check 123.45.67.89</p><button>Add to Library</button></div>`);
+    const click = vi.fn();
+    doc.querySelector('button')!.addEventListener('click', click);
+    expect(clickCheckoutButton(doc)).toBe('clicked-free');
+    expect(click).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('Epic product and receipt visibility', () => {
+  it('ignores a hidden Get button when the page shows Buy Now', () => {
+    const { doc } = docFromHtml('<button data-testid="purchase-cta-button" hidden>Get</button><button data-testid="purchase-cta-button">Buy Now</button>');
+    expect(detectEpicPageState(doc).kind).toBe('priced');
+  });
+  it('does not act on an explicit price hidden behind an accessible label', () => {
+    const { doc } = docFromHtml('<button data-testid="purchase-cta-button" aria-label="Get">Get $4.99</button>');
+    expect(detectEpicPageState(doc).kind).not.toBe('get');
+  });
+
+  it('ignores hidden and unrelated receipt text while refusing a paid checkout', async () => {
+    const { doc } = docFromHtml(`<button data-testid="purchase-cta-button">Get</button>
+      <p hidden data-testid="purchase-done">Payment successful</p>
+      <script type="application/json">{"success":"Thank you for your order"}</script>
+      <div role="dialog"><p>Total: $8.99</p><button>Place order</button></div>`);
+    const click = vi.fn();
+    doc.querySelector('[role=dialog] button')!.addEventListener('click', click);
+    let now = 0;
+    const outcome = await claimEpicPage({ now: () => now, sleep: async ms => { now += ms; }, bringToFront: async () => {} }, doc);
+    expect(outcome.kind).toBe('priced');
+    expect(click).not.toHaveBeenCalled();
+  });
+
+  it('recognizes a visible receipt after exactly one free confirmation', async () => {
+    const { doc } = docFromHtml(`<button data-testid="purchase-cta-button">Get</button>
+      <div role="dialog"><p>Total: $0.00</p><button>Add to Library</button></div>`);
+    const click = vi.fn(() => { doc.querySelector('[role=dialog]')!.innerHTML = '<h2>Thank you for your order!</h2>'; });
+    doc.querySelector('[role=dialog] button')!.addEventListener('click', click);
+    let now = 0;
+    const outcome = await claimEpicPage({ now: () => now, sleep: async ms => { now += ms; }, bringToFront: async () => {} }, doc);
+    expect(outcome.kind).toBe('claimed');
+    expect(click).toHaveBeenCalledTimes(1);
+  });
+});
+
+it('waits for a slow Epic checkout but stops a blank one after two minutes without clicking Get twice', async () => {
+  for (const slow of [false, true]) {
+    const { doc } = docFromHtml('<button data-testid="purchase-cta-button">Get</button><p>Total: $0</p>');
+    const get = vi.fn();
+    doc.querySelector('button')!.addEventListener('click', get);
+    let now = 0;
+    const result = await claimEpicPage({
+      now: () => now,
+      bringToFront: async () => {},
+      sleep: async ms => {
+        now += ms;
+        if (slow && now === 100000) {
+          doc.body.insertAdjacentHTML('beforeend', '<div role="dialog"><p>Total: $0</p><button>Add to Library</button></div>');
+          doc.querySelector('[role=dialog] button')!.addEventListener('click', () => {
+            doc.body.insertAdjacentHTML('beforeend', '<div data-testid="purchase-done">Order confirmed</div>');
+          });
+        }
+      },
+    }, doc);
+    expect(get).toHaveBeenCalledTimes(1);
+    expect(result.kind).toBe(slow ? 'claimed' : 'failed');
+    expect(now).toBe(slow ? 101000 : 120000);
+  }
+});
+
+it('activates a hidden Epic tab and checks the product again before Get', async () => {
+  const { doc } = docFromHtml('<button data-testid="purchase-cta-button">Get</button>');
+  const click = vi.fn();
+  doc.querySelector('button')!.addEventListener('click', click);
+  Object.defineProperty(doc, 'hidden', { configurable: true, value: true });
+  const bringToFront = vi.fn(async () => {
+    Object.defineProperty(doc, 'hidden', { value: false });
+    doc.querySelector('button')!.textContent = 'Buy Now';
+  });
+  let now = 0;
+  const outcome = await claimEpicPage({ now: () => now, sleep: async ms => { now += ms; }, bringToFront }, doc);
+  expect(bringToFront).toHaveBeenCalledOnce();
+  expect(outcome.kind).toBe('needs-user');
+  expect(click).not.toHaveBeenCalled();
+});
+
+it('leaves personal certification to the user and only checks ownership on continuation', async () => {
+  const { doc } = docFromHtml(`<button data-testid="purchase-cta-button">Get</button>
+    <div role="dialog">This is free. Add it to your library to get started.
+    <button>Add to library</button>By selecting ‘Add to library’, you certify that you are over 18.</div>`);
+  const click = vi.fn();
+  doc.addEventListener('click', click);
+  let now = 0;
+  const ctx = { now: () => now, sleep: async (ms: number) => { now += ms; }, bringToFront: async () => {} };
+  expect(await claimEpicPage(ctx, doc)).toEqual({ kind: 'needs-user', reason: 'age-check' });
+  expect((await claimEpicPage(ctx, doc)).kind).toBe('needs-user');
+  doc.querySelector('button')!.textContent = 'In Library';
+  expect((await claimEpicPage(ctx, doc)).kind).toBe('already-owned');
+  expect(click).toHaveBeenCalledTimes(1);
+});
+
+it('recognizes a new personal checkout receipt without clicking the certification', async () => {
+  const { epicPersonalConfirmation } = await import('@/adapters/epic/claim.content');
+  const { doc } = docFromHtml('<button data-testid="purchase-cta-button">Get</button><div role="dialog"><button>Add to library</button>You certify that you are over 18</div>');
+  const click = vi.fn();
+  doc.querySelector('[role=dialog] button')!.addEventListener('click', click);
+  let now = 0;
+  await claimEpicPage({now:()=>now, sleep:async ms=>{now+=ms;},bringToFront:async()=>{}}, doc);
+  expect(epicPersonalConfirmation(doc)).toBeNull();
+  doc.querySelector('[role=dialog]')!.remove();
+  expect(epicPersonalConfirmation(doc)).toBeNull();
+  doc.body.insertAdjacentHTML('beforeend','<div data-testid="purchase-done" hidden>Order complete</div>');
+  expect(epicPersonalConfirmation(doc)).toBeNull();
+  doc.querySelector('[data-testid="purchase-done"]')!.removeAttribute('hidden');
+  expect(epicPersonalConfirmation(doc)).toBe('claimed');
+  expect(click).not.toHaveBeenCalled();
+});
+
+describe('Wave 2 Epic reliability regressions', () => {
+  it('ES-02: pauses for broadened, localized, and alternate-button certification prompts without clicking', async () => {
+    const cases = [
+      '<div role="dialog"><p>Total: $0.00</p><p>By selecting Place your order, you agree to the terms.</p><button>Place your order</button></div>',
+      '<div role="dialog"><p>Total: $0.00</p><p>You confirm that you are at least 17 years old.</p><button>Confirm order</button></div>',
+      '<div role="dialog"><p>Total: $0.00</p><p>You are of legal age in your country.</p><button>Add to library</button></div>',
+      '<div role="dialog"><p>Total: 0,00 €</p><p>Vous certifiez que vous avez plus de 18 ans.</p><button>Ajouter à la bibliothèque</button></div>',
+      '<div role="dialog"><p>Total: 0,00 €</p><p>Sie bestätigen, dass Sie mindestens 18 Jahre alt sind.</p><button>Zur Bibliothek hinzufügen</button></div>',
+      '<div role="dialog"><p>Total: 0,00 €</p><p>Confirmas que tienes la edad mínima y aceptas los términos y condiciones.</p><button>Añadir a la biblioteca</button></div>',
+    ];
+    for (const dialog of cases) {
+      const { doc } = docFromHtml(`<button data-testid="purchase-cta-button">Get</button>${dialog}`);
+      const confirmClick = vi.fn();
+      doc.querySelector('[role=dialog] button')!.addEventListener('click', confirmClick);
+      let now = 0;
+      const outcome = await claimEpicPage({ now: () => now, sleep: async (ms) => { now += ms; }, bringToFront: async () => {} }, doc);
+      expect(outcome, dialog).toEqual({ kind: 'needs-user', reason: 'age-check' });
+      expect(confirmClick, dialog).not.toHaveBeenCalled();
+    }
+  });
+
+  it('ES-03: ignores hidden purchase-done and purchase-done-modal in detectEpicPageState and personal confirmation', async () => {
+    const { epicPersonalConfirmation } = await import('@/adapters/epic/claim.content');
+    const { doc } = docFromHtml(
+      '<button data-testid="purchase-cta-button">Get</button><div data-testid="purchase-done" hidden>Order complete</div><div role="dialog"><button>Add to library</button>You certify that you are over 18</div>',
+    );
+    let now = 0;
+    await claimEpicPage({ now: () => now, sleep: async (ms) => { now += ms; }, bringToFront: async () => {} }, doc);
+    doc.querySelector('[role=dialog]')!.remove();
+    doc.querySelector('[data-testid="purchase-cta-button"]')!.remove();
+    expect(detectEpicPageState(doc).kind).not.toBe('owned');
+    expect(epicPersonalConfirmation(doc)).toBeNull();
+    expect(detectEpicPageState(docFromHtml('<div data-testid="purchase-done-modal" style="display:none">Done</div>').doc).kind).not.toBe('owned');
+  });
+
+  it('ES-04: does not treat a sibling sidebar In Library button as ownership when a primary CTA is visible', async () => {
+    const { epicPersonalConfirmation } = await import('@/adapters/epic/claim.content');
+    const disabledGet = docFromHtml(
+      '<section class="_sidebar_abc"><button data-testid="purchase-cta-button" aria-disabled="true">Get</button><button>In Library</button></section><div role="dialog"><button>Add to library</button>You certify that you are over 18</div>',
+    ).doc;
+    expect(detectEpicPageState(disabledGet).kind).not.toBe('owned');
+    const buyNow = docFromHtml(
+      '<section class="_sidebar_abc"><button data-testid="purchase-cta-button">Buy Now</button><button>In Library</button></section>',
+    ).doc;
+    expect(detectEpicPageState(buyNow).kind).toBe('priced');
+    const certDoc = docFromHtml(
+      '<section class="_sidebar_abc"><button data-testid="purchase-cta-button">Get</button><button>In Library</button></section><div role="dialog"><button>Add to library</button>You certify that you are over 18</div>',
+    ).doc;
+    let now = 0;
+    await claimEpicPage({ now: () => now, sleep: async (ms) => { now += ms; }, bringToFront: async () => {} }, certDoc);
+    certDoc.querySelector('[data-testid="purchase-cta-button"]')!.setAttribute('aria-disabled', 'true');
+    expect(epicPersonalConfirmation(certDoc)).toBeNull();
+  });
+
+  it('ES-08: detects fresh receipt in a replaced checkout iframe and on outer doc behind an unrelated iframe', async () => {
+    const { epicPersonalConfirmation } = await import('@/adapters/epic/claim.content');
+    const { doc, window } = docFromHtml('<button data-testid="purchase-cta-button">Get</button>');
+    const frame1 = doc.createElement('iframe');
+    frame1.title = 'checkout';
+    const f1Win = new Window({ url: 'https://store.epicgames.com/checkout' });
+    f1Win.document.write('<body><button>Add to library</button><p>You certify that you are over 18</p></body>');
+    f1Win.document.close();
+    Object.defineProperty(frame1, 'contentDocument', { value: f1Win.document });
+    doc.body.appendChild(frame1);
+    let now = 0;
+    expect(await claimEpicPage({ now: () => now, sleep: async (ms) => { now += ms; }, bringToFront: async () => {} }, doc)).toEqual({
+      kind: 'needs-user',
+      reason: 'age-check',
+    });
+    expect(epicPersonalConfirmation(doc)).toBeNull();
+
+    // Replace frame1 with frame2 carrying a visible receipt.
+    frame1.remove();
+    const frame2 = doc.createElement('iframe');
+    frame2.title = 'checkout';
+    const f2Win = new Window({ url: 'https://store.epicgames.com/checkout-done' });
+    f2Win.document.write('<body><div data-testid="purchase-done">Order confirmed</div></body>');
+    f2Win.document.close();
+    Object.defineProperty(frame2, 'contentDocument', { value: f2Win.document });
+    doc.body.appendChild(frame2);
+    expect(epicPersonalConfirmation(doc)).toBe('claimed');
+
+    // Also test outer receipt behind a non-receipt visible iframe.
+    f2Win.document.body.innerHTML = '<button>Close</button>';
+    doc.body.insertAdjacentHTML('beforeend', '<div data-testid="purchase-done">Order confirmed</div>');
+    expect(epicPersonalConfirmation(doc)).toBe('claimed');
+    void window;
+  });
+
+  it('ES-09: handles table totals, order-total-row, R$ 0,00, nested dialogs, and blocks recurring/trial/subscription masking', () => {
+    expect(parseOrderTotal('Total: R$ 0,00')).toBe('free');
+    expect(parseOrderTotal('Total: 0,00 zł')).toBe('free');
+    expect(parseOrderTotal('Total: 0,00 kč')).toBe('free');
+    expect(parseOrderTotal('Total: Rp 0')).toBe('free');
+    expect(parseOrderTotal('Total: 0.00 COP')).toBe('free');
+    expect(readOrderTotal(docFromHtml('<table><tr><th>Total</th><td>$9.99</td></tr></table>').doc)).toBe('priced');
+    expect(readOrderTotal(docFromHtml('<div class="order-total-row">$0.00</div>').doc)).toBe('free');
+    expect(readOrderTotal(docFromHtml('<div class="checkout-total">$4.99</div>').doc)).toBe('priced');
+    expect(readOrderTotal(docFromHtml('<div class="grand-total">$0.00</div>').doc)).toBe('free');
+
+    const trialDoc = docFromHtml(
+      '<div role="dialog"><p>Total: $0.00</p><p>Renews at $9.99/month after 7-day free trial</p><button>Add to Library</button></div>',
+    ).doc;
+    const trialClick = vi.fn();
+    trialDoc.querySelector('button')!.addEventListener('click', trialClick);
+    expect(clickCheckoutButton(trialDoc)).toBe('priced');
+    expect(trialClick).not.toHaveBeenCalled();
+
+    const maskedDoc = docFromHtml(
+      '<div role="dialog"><p>Total: $0.00</p><button aria-label="Add to Library">Subscribe now</button></div>',
+    ).doc;
+    const maskedClick = vi.fn();
+    maskedDoc.querySelector('button')!.addEventListener('click', maskedClick);
+    expect(clickCheckoutButton(maskedDoc)).toBe('priced');
+    expect(maskedClick).not.toHaveBeenCalled();
+
+    const nestedDoc = docFromHtml(
+      '<div role="dialog"><div aria-modal="true"><p>Total: $0.00</p><button>Add to Library</button></div></div>',
+    ).doc;
+    const nestedClick = vi.fn();
+    nestedDoc.querySelector('button')!.addEventListener('click', nestedClick);
+    expect(clickCheckoutButton(nestedDoc)).toBe('clicked-free');
+    expect(nestedClick).toHaveBeenCalledTimes(1);
+  });
+
+  it('ES-10 / SEC-03 / SEC-07: picks active 0% offer, ties bundle to winner, rejects unsafe slugs and image URLs, dedupes by key', () => {
+    expect(resolveEpicSlug({ productSlug: 'bad%2fslug' })).toBeNull();
+    expect(resolveEpicSlug({ productSlug: '..' })).toBeNull();
+    expect(
+      resolveEpicSlug({
+        catalogNs: { mappings: [{ pageSlug: '[]', pageType: 'bundle' }] },
+        offerMappings: [{ pageSlug: 'real-product', pageType: 'productHome' }],
+      }),
+    ).toEqual({
+      key: 'p/real-product',
+      url: 'https://store.epicgames.com/en-US/p/real-product',
+      kind: 'product',
+    });
+
+    const now = Date.parse('2026-12-20T12:00:00Z');
+    const json = JSON.stringify({
+      data: {
+        Catalog: {
+          searchStore: {
+            elements: [
+              {
+                title: 'Zero NonFree Pct',
+                productSlug: 'not-pct-zero',
+                price: { totalPrice: { discountPrice: 0 } },
+                promotions: {
+                  promotionalOffers: [{ promotionalOffers: [{ startDate: '2026-12-19T00:00:00Z', endDate: '2026-12-21T00:00:00Z', discountSetting: { discountPercentage: 100 } }] }],
+                },
+              },
+              {
+                title: 'Multi Promo',
+                productSlug: 'multi-promo',
+                keyImages: [{ type: 'OfferImageWide', url: 'http://insecure.example/img.jpg' }, { type: 'Thumbnail', url: 'https://cdn1.epicgames.com/ok.jpg' }],
+                price: { totalPrice: { discountPrice: 0 } },
+                promotions: {
+                  promotionalOffers: [
+                    { promotionalOffers: [{ startDate: '2026-12-10T00:00:00Z', endDate: '2026-12-15T00:00:00Z', discountSetting: { discountPercentage: 0 } }] },
+                    { promotionalOffers: [{ startDate: '2026-12-19T00:00:00Z', endDate: '2026-12-22T00:00:00Z', discountSetting: { discountPercentage: 0 } }] },
+                  ],
+                },
+              },
+              {
+                title: 'Same Title',
+                productSlug: 'edition-a',
+                price: { totalPrice: { discountPrice: 0 } },
+                promotions: {
+                  promotionalOffers: [{ promotionalOffers: [{ startDate: '2026-12-19T00:00:00Z', endDate: '2026-12-22T00:00:00Z', discountSetting: { discountPercentage: 0 } }] }],
+                },
+              },
+              {
+                title: 'Same Title',
+                productSlug: 'edition-b',
+                price: { totalPrice: { discountPrice: 100 } },
+                promotions: {
+                  upcomingPromotionalOffers: [{ promotionalOffers: [{ startDate: '2026-12-25T00:00:00Z', endDate: '2026-12-26T00:00:00Z', discountSetting: { discountPercentage: 0 } }] }],
+                },
+              },
+            ],
+          },
+        },
+      },
+    });
+    const parsed = parsePromotions(json, now);
+    expect(parsed.current.map((g) => g.key)).toEqual(['p/multi-promo', 'p/edition-a']);
+    expect(parsed.current[0]?.endDate).toBe('2026-12-22T00:00:00Z');
+    expect(parsed.current[0]?.imageUrl).toBe('https://cdn1.epicgames.com/ok.jpg');
+    expect(parsed.upcoming.map((g) => g.key)).toEqual(['p/edition-b']);
+  });
+
+  it('ES-11: rejects Get Trial / Get support, hidden login/loading nodes, and masked In Library labels', () => {
+    expect(isGetLabel('Get Trial')).toBe(false);
+    expect(isGetLabel('Get Started')).toBe(false);
+    const supportDoc = docFromHtml('<p>Total: $0.00</p><button>Get support</button>').doc;
+    expect(clickCheckoutButton(supportDoc)).toBe('none');
+
+    const hiddenLogin = docFromHtml(
+      '<a data-testid="sign-in-button" hidden>Sign in</a><div data-testid="account-menu">Me</div>',
+    ).doc;
+    expect(readEpicLoginState(hiddenLogin)).toBe(true);
+
+    const hiddenGate = docFromHtml(
+      '<div data-testid="content-gate-loading" hidden>Loading</div><button data-testid="purchase-cta-button">Get</button>',
+    ).doc;
+    expect(detectEpicPageState(hiddenGate).kind).toBe('get');
+
+    const maskedOwned = docFromHtml(
+      '<button data-testid="purchase-cta-button" aria-label="In Library">Buy Now</button>',
+    ).doc;
+    expect(detectEpicPageState(maskedOwned).kind).toBe('priced');
+  });
+
+  it('ES-17: rejects priced discount cards and avoids PC prefix when epicSales is off', async () => {
+    const { parseDiscounts, withDiscounts } = await import('@/adapters/epic/discounts');
+    const pricedCard =
+      '<section><ul><li><div data-testid="card"><a href="/p/ex"></a><span>Base Game</span><span data-testid="card-title">Ex</span><span>-100%</span><span>Free</span><span>$19.99</span></div></li></ul></section>';
+    expect(parseDiscounts(pricedCard, 'PC')).toEqual([]);
+
+    const androidCard =
+      '<section><ul><li><div data-testid="card"><a href="/p/weekly"></a><span>Base Game</span><span data-testid="card-title">Weekly</span><span>-100%</span><span>Free</span></div></li></ul></section>';
+    const merged = await withDiscounts(
+      { current: [{ key: 'p/weekly', platform: 'epic', title: 'Weekly', url: 'https://store.epicgames.com/en-US/p/weekly' }], upcoming: [], loginState: null },
+      {
+        now: 0,
+        fetch: async (url) => new Response(String(url).includes('tag=Android') ? androidCard : '<section>No results found</section>'),
+        extras: { epicMobile: true, epicSales: false, indiegalaWheel: false },
+      },
+    );
+    expect(merged.current[0]?.extra?.channel).toBe('Android');
   });
 });

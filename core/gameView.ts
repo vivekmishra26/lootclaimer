@@ -1,3 +1,5 @@
+import { offerReview, reviewReasons, type OfferReview } from './offerReview';
+import { storeReportsOwnership } from './ownership';
 import { isClaimed, isRegionUnavailable } from './attempts.ts';
 import { checkSkipRules, skipReasonLabel } from './skipRules.ts';
 import type { StorageSchema } from './storage.ts';
@@ -10,15 +12,19 @@ export const PLATFORM_LABELS: Record<PlatformId, string> = {
   indiegala: 'IndieGala',
   primegaming: 'Prime Gaming',
   itch: 'itch.io',
+  fab: 'Fab',
+  fanatical: 'Fanatical',
+  ubisoft: 'Ubisoft Connect',
 };
 
-export type GameViewState = 'claimable' | 'upcoming' | 'in-library' | 'skipped-mature' | 'skipped-review' | 'unavailable';
+export type GameViewState = 'review' | 'inactive' | 'claimable' | 'upcoming' | 'in-library' | 'skipped-mature' | 'skipped-review' | 'unavailable';
 
 export interface GameView {
   game: FreeGame;
   state: GameViewState;
   /** Amber explanation for skipped games. */
   reason?: string;
+  review?: OfferReview;
   endAt: number | null;
 }
 
@@ -36,6 +42,8 @@ function endTime(game: FreeGame): number | null {
 
 const SECTION_ORDER: Record<GameViewState, number> = {
   claimable: 0,
+  inactive: 2,
+  review: 2,
   upcoming: 0,
   'skipped-mature': 1,
   'skipped-review': 1,
@@ -43,20 +51,45 @@ const SECTION_ORDER: Record<GameViewState, number> = {
   'in-library': 3,
 };
 
+export function offerUnavailable(game: FreeGame, now: number): string | undefined {
+  if (game.endDate) {
+    const end = endTime(game);
+    if (end == null) return 'Invalid offer dates';
+    if (end <= now) return 'Offer ended';
+  }
+  if (game.startDate) {
+    const start = Date.parse(game.startDate);
+    if (!Number.isFinite(start)) return 'Invalid offer dates';
+    if (start > now) return 'Offer has not started';
+  }
+  if (storeReportsOwnership(game)) return 'Already claimed';
+  if (game.platform === 'fanatical') return 'Review the giveaway terms and claim your key on Fanatical.';
+  if (game.platform === 'ubisoft') return 'Check the offer in your region and claim on Ubisoft Connect.';
+  if (game.platform === 'itch' && game.extra?.itchGiveaway !== true)
+    return 'Open on itch.io. A free download may not include a library claim.';
+  if (game.platform === 'fab' && game.extra?.fabVerified !== true) return 'Choose a license on Fab and verify the total is zero.';
+  if (game.platform === 'gog') return 'Review marketing consent on GOG before adding this giveaway.';
+  if (game.platform === 'primegaming' && (game.extra?.canClaim !== true ||
+      game.extra.unknownEligibility !== false || game.extra.claimedInLuna !== false)) return 'Check eligibility on the store page';
+  if (game.extra?.unknownEligibility === true || game.extra?.canClaim === false) return 'Check eligibility on the store page';
+}
+
 export function classifyGame(
   game: FreeGame,
-  state: Pick<StorageSchema, 'claimed' | 'unavailable' | 'settings'>,
+  state: Pick<StorageSchema, 'claimed' | 'unavailable' | 'settings'> & Partial<Pick<StorageSchema, 'claimState'>>,
   now: number,
   section: 'current' | 'upcoming' = 'current',
 ): GameView {
   const endAt = endTime(game);
+  if (isClaimed(state.claimed, game.platform, game.key) || storeReportsOwnership(game)) {
+    return { game, state: 'in-library', endAt };
+  }
   if (section === 'upcoming') return { game, state: 'upcoming', endAt };
-  if (isClaimed(state.claimed, game.platform, game.key)) return { game, state: 'in-library', endAt };
   if (isRegionUnavailable(state.unavailable, game.platform, game.key)) {
     return { game, state: 'unavailable', endAt };
   }
   const decision = checkSkipRules(game, {
-    mature: state.settings.skipMature,
+    mature: state.settings.skipMature, skipSteamAI:state.settings.skipSteamAI, skipSteamTags:state.settings.skipSteamTags,
     steamReviewThreshold: state.settings.steamReviewThreshold,
   });
   if (decision.skip) {
@@ -67,7 +100,10 @@ export function classifyGame(
       endAt,
     };
   }
-  void now;
+  const unavailable = offerUnavailable(game, now);
+  if (unavailable) return { game, state: 'inactive', reason: unavailable, endAt };
+  const review = offerReview(game, state.claimState?.reviews, now);
+  if (review) return { game, state: 'review', review, reason: reviewReasons[review.cause], endAt };
   return { game, state: 'claimable', endAt };
 }
 
@@ -101,20 +137,13 @@ export function storesWithGames(state: Pick<StorageSchema, 'games'>): PlatformId
   });
 }
 
-/** Badge count: unclaimed free games that are not skipped. */
+export function gameKey(game: Pick<FreeGame, 'platform'|'key'>) {
+  return game.platform + ':' + game.key;
+}
+/** Only count visible claimable games on the badge. */
 export function unclaimedCount(state: StorageSchema, now = Date.now()): number {
   return buildGamesFeed(state, now).reduce(
-    (sum, feed) => sum + feed.current.filter((v) => v.state === 'claimable').length,
+    (sum, feed) => sum + feed.current.filter((v) => v.state === 'claimable' && !state.settings.hiddenGames?.includes(gameKey(v.game))).length,
     0,
   );
-}
-
-export function formatEndDate(endAt: number | null, now = Date.now()): string {
-  if (endAt == null) return '';
-  const diff = endAt - now;
-  if (diff <= 0) return 'Ended';
-  const hours = Math.round(diff / 3_600_000);
-  if (hours < 24) return `Ends in ${hours} h`;
-  const days = Math.round(hours / 24);
-  return `Ends in ${days} day${days === 1 ? '' : 's'}`;
 }

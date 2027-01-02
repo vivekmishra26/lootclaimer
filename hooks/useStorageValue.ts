@@ -10,12 +10,16 @@ export function useStorageValue<K extends StorageKey>(
 
   useEffect(() => {
     let alive = true;
+    let updated = false;
     getValue(key)
       .then((v) => {
-        if (alive) setValue(v ?? initial);
+        if (alive && !updated) setValue(v ?? initial);
       })
       .catch(() => undefined);
-    const off = onStorageChange(key, (v) => setValue((v ?? initial) as StorageSchema[K]));
+    const off = onStorageChange(key, (v) => {
+      updated = true;
+      setValue((v ?? initial) as StorageSchema[K]);
+    });
     return () => {
       alive = false;
       off();

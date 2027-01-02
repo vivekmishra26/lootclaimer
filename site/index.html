@@ -4,12 +4,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>LootClaimer: Never miss a free game again.</title>
-    <meta name="description" content="LootClaimer checks Epic Games Store, Steam, GOG, IndieGala, Prime Gaming and itch.io for games that are free to keep, and claims them in your own signed-in browser. No passwords, no tracking." />
+    <meta name="description" content="Find free-to-keep games and assets across nine stores. Review offers and schedule eligible claims in Chrome and Firefox." />
     <meta name="theme-color" content="#0f172a" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="LootClaimer" />
     <meta property="og:title" content="LootClaimer: Never miss a free game again." />
-    <meta property="og:description" content="Auto-claim free games on Epic Games Store, Steam, GOG, IndieGala, Prime Gaming and itch.io from your own signed-in browser." />
+    <meta property="og:description" content="Find free-to-keep games and assets across nine stores. Review offers and schedule eligible claims in Chrome and Firefox." />
     <meta property="og:url" content="https://vivekmishra26.github.io/lootclaimer/" />
     <meta property="og:image" content="https://vivekmishra26.github.io/lootclaimer/assets/social-preview.png" />
     <meta property="og:image:width" content="1280" />
@@ -29,15 +29,15 @@
         <p class="tagline">Never miss a free game again.</p>
         <p class="lead">Checks the stores you choose for games that are free to keep, and claims them in the browser you are already signed in to. No passwords, no API keys, no tracking.</p>
         <div class="cta">
-          <a class="btn btn-primary" href="https://github.com/vivekmishra26/lootclaimer">Get it on GitHub</a>
-          <a class="btn btn-secondary" href="https://buymeacoffee.com/vivek.mishra">Buy me a coffee</a>
+          <a class="btn btn-primary" href="https://github.com/vivekmishra26/lootclaimer/releases">Download testing builds</a>
+          <a class="btn btn-secondary btn-coffee" href="https://buymeacoffee.com/vivek.x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9h13v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM17 10h2a2 2 0 0 1 0 4h-2M8 3v3M12 3v3M16 3v3"/></svg>Buy me a coffee</a>
         </div>
         <div class="install-row" role="group" aria-label="Browser install buttons">
           <a class="btn btn-store" data-store="chrome" href="#" aria-disabled="true">Chrome: Coming soon</a>
           <a class="btn btn-store" data-store="firefox" href="#" aria-disabled="true">Firefox: Coming soon</a>
           <a class="btn btn-store" data-store="edge" href="#" aria-disabled="true">Edge: Coming soon</a>
         </div>
-        <p class="hint">Store links appear here only after the listings are published. Until then, use the release zip from GitHub.</p>
+        <p class="hint">Choose the Chrome or Firefox ZIP on GitHub. Firefox builds require temporary installation.</p>
       </div>
     </header>
 
@@ -48,7 +48,7 @@
           <div class="grid">
             <article class="card">
               <h3>Auto-claim schedule</h3>
-              <p>Every hour, every 6 hours, every 12 hours or once a day at your preferred hour. The first run waits 30 minutes so you can log in first.</p>
+              <p>Every hour, every 6 hours, every 12 hours or once a day at your preferred hour. Auto-claim starts off. Turn it on after signing in.</p>
             </article>
             <article class="card">
               <h3>See what is free</h3>
@@ -56,7 +56,7 @@
             </article>
             <article class="card">
               <h3>You stay in control</h3>
-              <p>Every store starts off. Turning one on asks only for that store's host access. List-only mode claims nothing and just shows you the games.</p>
+              <p>Enable individual stores or allow all nine during setup. Leave Auto-claim off to review offers first.</p>
             </article>
             <article class="card">
               <h3>Never pays</h3>
@@ -86,18 +86,31 @@
         </div>
       </section>
 
+      <section class="section" aria-labelledby="screens-title">
+        <h2 id="screens-title">Screenshots</h2>
+        <p>Real captures of the extension popup. Sample data.</p>
+        <p class="screens">
+          <img src="assets/screens/popup-games-dark.png" width="320" height="480" loading="lazy" alt="Popup Games tab, dark theme, sample data" />
+          <img src="assets/screens/popup-games-light.png" width="320" height="480" loading="lazy" alt="Popup Games tab, light theme, sample data" />
+          <img src="assets/screens/popup-checking.png" width="320" height="480" loading="lazy" alt="Popup while checking, sample data" />
+        </p>
+      </section>
+
       <section class="section alt" aria-labelledby="stores-title">
         <div class="wrap">
           <h2 id="stores-title">Supported stores</h2>
           <ul class="stores">
             <li><strong>Epic Games Store</strong> weekly free games, with a free-total guard at checkout</li>
             <li><strong>Steam</strong> free-to-keep games through the store's own page form</li>
-            <li><strong>GOG</strong> giveaway games claimed on the gog.com page</li>
+            <li><strong>GOG</strong> giveaways with manual consent review on GOG</li>
             <li><strong>IndieGala</strong> freebies added to your library</li>
             <li><strong>Prime Gaming (Amazon Luna)</strong> offers, code reveal and auto-redeem on GOG, Microsoft Store and Legacy Games</li>
             <li><strong>itch.io</strong> free games through the game page's Download or claim button</li>
+            <li><strong>Fab</strong> limited-time assets with license review</li>
+            <li><strong>Fanatical</strong> manual key giveaways on the English homepage</li>
+            <li><strong>Ubisoft Connect</strong> US catalog offers with regional checks on Ubisoft</li>
           </ul>
-          <p class="note">All six are fixture-tested. Signed-in claiming still awaits manual verification on each store; see the status table in the repository.</p>
+          <p class="note">Signed-in acquisitions still need verification. See the <a href="https://github.com/vivekmishra26/lootclaimer/blob/main/docs/STATUS.md">store testing results</a>.</p>
         </div>
       </section>
 
@@ -105,9 +118,9 @@
         <div class="wrap">
           <h2 id="how-title">How it works</h2>
           <ol class="steps">
-            <li><strong>Sign in</strong> to the stores you use in your browser, as usual.</li>
-            <li><strong>Turn on stores</strong> in the popup Settings. The browser asks for that store's host access only.</li>
-            <li><strong>LootClaimer checks</strong> the free listings on your schedule and skips games you already have.</li>
+            <li><strong>Open Store setup</strong> and choose which stores to enable.</li>
+            <li><strong>Sign in</strong> on each store website, then return to LootClaimer.</li>
+            <li><strong>Select Check now</strong> in Games. Review the offers and choose Claim all for eligible games.</li>
             <li><strong>Claims run in a background tab</strong> on the store's own page, then the tab closes. A captcha brings the tab to the front and waits for you.</li>
           </ol>
           <p class="note">Only two store hosts (Steam store and the public Epic promotions API) are requested at install. Every other store host is optional and asked for when you turn that store on.</p>

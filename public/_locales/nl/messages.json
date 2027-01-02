@@ -1,0 +1,101 @@
+{
+  "games": {
+    "message": "Games"
+  },
+  "library": {
+    "message": "Bibliotheek"
+  },
+  "settings": {
+    "message": "Instellingen"
+  },
+  "activity": {
+    "message": "Activiteit"
+  },
+  "checkNow": {
+    "message": "Nu controleren"
+  },
+  "claim": {
+    "message": "Claimen"
+  },
+  "claimAll": {
+    "message": "Alles claimen"
+  },
+  "openOffer": {
+    "message": "Openen"
+  },
+  "hideOffer": {
+    "message": "Verbergen"
+  },
+  "restoreOffer": {
+    "message": "Tonen"
+  },
+  "freeNow": {
+    "message": "Nu gratis"
+  },
+  "comingNext": {
+    "message": "Binnenkort"
+  },
+  "searchGames": {
+    "message": "Games zoeken"
+  },
+  "searchLibrary": {
+    "message": "Bibliotheek doorzoeken"
+  },
+  "allowAccess": {
+    "message": "Toegang toestaan"
+  },
+  "back": {
+    "message": "Terug"
+  },
+  "next": {
+    "message": "Volgende"
+  },
+  "copyCode": {
+    "message": "Code kopiëren"
+  },
+  "retry": {
+    "message": "Opnieuw"
+  },
+  "allOffers": {
+    "message": "Alle aanbiedingen"
+  },
+  "extName": {
+    "message": "LootClaimer: Gratis games"
+  },
+  "extDescription": {
+    "message": "Vind en claim gratis games in de winkels die je kiest."
+  },
+  "supportPromptTitle": {
+    "message": "Games geclaimd"
+  },
+  "supportPromptBody": {
+    "message": "LootClaimer blijft gratis. Je kunt het project steunen als je wilt."
+  },
+  "supportBuyCoffee": {
+    "message": "Trakteer op koffie"
+  },
+  "supportMaybeLater": {
+    "message": "Misschien later"
+  },
+  "supportDontShowAgain": {
+    "message": "Niet meer tonen"
+  },
+  "footerSupport": {
+    "message": "Steunen"
+  },
+  "footerGitHub": {
+    "message": "GitHub"
+  },
+  "footerReportProblem": {
+    "message": "Probleem melden"
+  },
+  "footerStarGitHub": {
+    "message": "Geef een ster op GitHub"
+  },
+  "aboutTitle": {
+    "message": "Over"
+  },
+  "disclaimer": {
+    "message": "Onafhankelijke, niet-officiële extensie. Sommige winkels beperken automatische acties."
+  }
+}

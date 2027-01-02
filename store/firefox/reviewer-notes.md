@@ -17,7 +17,7 @@ The build is offline after `npm ci`. No remote code is downloaded at build time 
 |---|---|---|
 | `content-scripts/steam.js` | Declared in the manifest for `https://store.steampowered.com/*` | The only install-time content script. On a browser tab it does nothing unless the background assigns it a claim. For an assigned Steam game it reads the page price and age gate and submits the page's own `/freelicense/` form from the page's isolated world. |
 | `content-scripts/epic.js` | Runtime, after the user grants `https://store.epicgames.com/*` | Claims an assigned Epic product: finds Get, walks checkout, and confirms only when the order total reads exactly free. It never clicks paid buttons. For a captcha it shows a notice and waits. |
-| `content-scripts/gog.js` | Runtime, after the user grants `https://www.gog.com/*` | Claims an assigned GOG giveaway; also fills the GOG redeem form for a Prime code. |
+| `content-scripts/gog.js` | Runtime, after the user grants `https://www.gog.com/*` | Checks GOG status and leaves giveaway consent to the user. Can redeem a Prime code when enabled. |
 | `content-scripts/indiegala.js` | Runtime, after the user grants IndieGala hosts | Adds an assigned freebie to the library from the product page. |
 | `content-scripts/primegaming.js` | Runtime, after the user grants Prime hosts | Claims an assigned Prime offer on the claims page and reveals an external code. |
 | `content-scripts/microsoft.js` | Runtime, after the user grants Microsoft hosts | Redeems a Prime code on Microsoft Store. |

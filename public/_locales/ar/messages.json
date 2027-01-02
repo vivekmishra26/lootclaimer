@@ -1,0 +1,101 @@
+{
+  "extName": {
+    "message": "LootClaimer: ألعاب مجانية"
+  },
+  "extDescription": {
+    "message": "اعثر على الألعاب المجانية وأضفها إلى مكتبتك من المتاجر التي تختارها."
+  },
+  "supportPromptTitle": {
+    "message": "تمت إضافة ألعاب إلى مكتبتك"
+  },
+  "supportPromptBody": {
+    "message": "سيبقى LootClaimer مجانيًا. يمكنك دعم المشروع إن رغبت."
+  },
+  "supportBuyCoffee": {
+    "message": "ادعمني بفنجان قهوة"
+  },
+  "supportMaybeLater": {
+    "message": "لاحقًا"
+  },
+  "supportDontShowAgain": {
+    "message": "عدم العرض مجددًا"
+  },
+  "footerSupport": {
+    "message": "دعم المشروع"
+  },
+  "footerGitHub": {
+    "message": "GitHub"
+  },
+  "footerReportProblem": {
+    "message": "الإبلاغ عن مشكلة"
+  },
+  "footerStarGitHub": {
+    "message": "أضف نجمة على GitHub"
+  },
+  "aboutTitle": {
+    "message": "حول الإضافة"
+  },
+  "disclaimer": {
+    "message": "إضافة مستقلة وغير رسمية. قد تفرض بعض المتاجر قيودًا على المطالبات التلقائية."
+  },
+  "games": {
+    "message": "الألعاب"
+  },
+  "library": {
+    "message": "المكتبة"
+  },
+  "settings": {
+    "message": "الإعدادات"
+  },
+  "activity": {
+    "message": "النشاط"
+  },
+  "checkNow": {
+    "message": "تحقق الآن"
+  },
+  "claim": {
+    "message": "احصل عليها"
+  },
+  "claimAll": {
+    "message": "احصل على الكل"
+  },
+  "openOffer": {
+    "message": "فتح"
+  },
+  "hideOffer": {
+    "message": "إخفاء"
+  },
+  "restoreOffer": {
+    "message": "إظهار"
+  },
+  "freeNow": {
+    "message": "مجانية الآن"
+  },
+  "comingNext": {
+    "message": "قريبًا"
+  },
+  "searchGames": {
+    "message": "ابحث عن ألعاب"
+  },
+  "searchLibrary": {
+    "message": "ابحث في المكتبة"
+  },
+  "allowAccess": {
+    "message": "السماح بالوصول"
+  },
+  "back": {
+    "message": "السابق"
+  },
+  "next": {
+    "message": "التالي"
+  },
+  "copyCode": {
+    "message": "نسخ الرمز"
+  },
+  "retry": {
+    "message": "إعادة المحاولة"
+  },
+  "allOffers": {
+    "message": "كل العروض"
+  }
+}

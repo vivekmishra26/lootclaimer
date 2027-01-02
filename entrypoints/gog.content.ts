@@ -1,4 +1,5 @@
-import { runStoreContentScript } from '@/core/contentBridge.ts';
+import { redeemGogCode } from '@/adapters/gog/redeem';
+import { runStoreContentScript, claimFetch } from '@/core/contentBridge.ts';
 import { claimGogPage, readGogLoginState } from '@/adapters/gog/claim.content.ts';
 
 export default defineContentScript({
@@ -9,7 +10,8 @@ export default defineContentScript({
     runStoreContentScript({
       platform: 'gog',
       readLoginState: () => readGogLoginState(document),
-      claim: (ctx) => claimGogPage(ctx),
+      claim: (ctx) => claimGogPage(ctx, document, claimFetch(ctx)),
+      redeem: (ctx, item) => redeemGogCode(item.code, { doc: document, fetchImpl: claimFetch(ctx), sleep: ctx.sleep, now: ctx.now }),
     });
   },
 });

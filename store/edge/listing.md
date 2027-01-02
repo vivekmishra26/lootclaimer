@@ -1,7 +1,7 @@
 # Microsoft Edge Add-ons listing
 
 Name: LootClaimer: Free Game Claimer
-Summary: Claim free games from Epic, Steam, GOG, IndieGala, Prime Gaming and itch.io. Stay signed in. No passwords needed.
+Summary: Find free games and assets across nine stores. Claim eligible offers automatically and review manual giveaways.
 Category: Productivity
 Language: English
 Privacy policy URL: <https://github.com/vivekmishra26/lootclaimer/blob/main/PRIVACY.md>
@@ -9,9 +9,9 @@ Package: use `lootclaimer-1.1.1-chrome.zip` (Chromium MV3 build).
 
 ## Description
 
-LootClaimer checks the stores you choose for games that are free to keep right now, and claims them into your own signed-in accounts.
+LootClaimer checks the stores you choose for games that are free to keep right now, and can claim eligible offers in your signed-in accounts.
 
-- Supports Epic Games Store, Steam, GOG, IndieGala, Prime Gaming (Amazon Luna) and itch.io. Listing and claim flows are fixture-tested; signed-in verification is still pending.
+- Supports Epic Games Store, Steam, GOG, IndieGala, Prime Gaming (Amazon Luna), itch.io, Fab, Fanatical and Ubisoft Connect. Review GOG consent, Fanatical key requirements and Ubisoft offers directly on each store. Listing and claim flows are fixture-tested; signed-in verification is still pending.
 - Automatic checks every hour, every 6 hours, every 12 hours or once a day at your preferred hour.
 - List-only mode, skip rules for mature content and Steam review scores, optional notifications.
 - Clear states for every card, a Codes to redeem list for Prime Gaming codes, a Health panel with a scrubbed problem report and a local activity log.
@@ -67,6 +67,9 @@ The extension does not collect or transmit user data. Settings and records stay 
 | `https://www.microsoft.com/*` | Prime code redemption on Microsoft Store. |
 | `https://promo.legacygames.com/*` | Prime code redemption on Legacy Games. |
 | `https://legacygames.com/*` | Prime code redemption on Legacy Games. |
+| `https://www.fanatical.com/*` | Optional. Detects eligible key giveaways in an open English Fanatical tab. |
+| `https://store.ubisoft.com/*` | Optional. Reads the US Free Offers catalog for free-to-keep offers. |
+| `https://www.fab.com/*` | Optional. Lists free assets, checks sign-in and adds eligible free assets. Users choose licenses on Fab. |
 | `https://itch.io/*` | itch.io free games page and game page. |
 | `https://*.itch.io/*` | itch.io game pages on subdomains. |
 

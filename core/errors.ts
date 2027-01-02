@@ -55,10 +55,10 @@ export async function httpGet(
   } catch (err) {
     throw new NetworkError(errorMessage(err));
   }
-  if (res.status === 401 || res.status === 403) {
+  if (res.status === 401 || res.status === 403 || res.status === 429) {
     throw new StoreRefusedError(`HTTP ${res.status} from ${new URL(url).host}`, res.status);
   }
-  if (res.status === 404 || res.status >= 500) {
+  if (res.status === 404 || res.status === 407 || res.status === 408 || res.status >= 500) {
     throw new NetworkError(`HTTP ${res.status} from ${new URL(url).host}`);
   }
   if (!res.ok) {
@@ -67,3 +67,5 @@ export async function httpGet(
   void now;
   return res;
 }
+
+export class StoreTabNeededError extends Error {}

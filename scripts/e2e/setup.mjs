@@ -1,0 +1,30 @@
+import { launchExtension } from './launch-chromium.mjs';
+import { expect } from '@playwright/test';
+const { context, worker, popupUrl } = await launchExtension({ headless: true });
+try {
+ await context.route(/^https?:/, route => route.abort());
+ let page = await context.newPage();
+ await page.addInitScript(() => { chrome.permissions.request = async () => false; });
+ await page.goto(popupUrl);
+ await expect(page.locator('.setup-guide, .feature-guide')).toHaveCount(0);
+ await page.getByRole('button', { name: 'Check now', exact: true }).click();
+ await expect(page.getByRole('alert').first()).toContainText('Choose a store');
+ await expect(page.locator('#panel-settings')).toBeVisible();
+ await page.getByRole('switch', {name:'Enable Prime Gaming',exact:true}).click();
+ await expect(page.getByRole('alert').first()).toContainText('not granted');
+ await page.locator('#tab-games').click();
+ await worker.evaluate(async () => chrome.storage.local.set({ games: { steam: { current: ['1','2'].map(key => ({ platform:'steam',key,title:`Fixture ${key}`,url:`https://store.steampowered.com/app/${key}/` })), upcoming:[], fetchedAt:Date.now() } }, loginState:{steam:false} }));
+ await page.getByRole('button', { name: 'Claim all', exact: true }).click();
+ await expect(page.getByRole('region', { name: 'Claim requirements' })).toContainText('sign-in not confirmed');
+ await context.route('https://store.steampowered.com/**', route => route.fulfill({ contentType: 'text/html', body: '<div id="global_actions"><a href="/login/">Sign in</a></div>' }));
+ const store = await context.newPage(); await store.goto('https://store.steampowered.com/');
+ await page.getByRole('button', { name: 'I’ve signed in — check and claim' }).click();
+ await expect(page.getByRole('region', { name: 'Claim requirements' })).toContainText('sign in first');
+ const record = await worker.evaluate(async () => (await chrome.storage.local.get('durableQueue')).durableQueue);
+ expect(record?.active ?? null).toBeNull(); expect(record?.waiting ?? []).toEqual([]);
+ await store.evaluate(() => { document.querySelector('#global_actions').innerHTML = '<span id="account_pulldown">Account</span>'; });
+ await expect.poll(() => worker.evaluate(async () => (await chrome.storage.local.get('loginState')).loginState.steam)).toBe(true);
+ const after = await worker.evaluate(async () => (await chrome.storage.local.get('durableQueue')).durableQueue);
+ expect(after?.active ?? null).toBeNull(); expect(after?.waiting ?? []).toEqual([]);
+ console.log('[setup-e2e] PASS: first install, scan guidance, denied access, direct Settings navigation, signed-out bulk guard; no task tabs');
+} finally { await context.close(); }

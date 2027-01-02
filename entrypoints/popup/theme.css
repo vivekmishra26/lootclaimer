@@ -1,0 +1,144 @@
+/* Load after the base stylesheet. System uses the browser preference until
+   the user explicitly selects a scheme. This includes native form controls. */
+:root {
+  color-scheme: light dark;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+@supports (color: light-dark(black, white)) {
+  :root,
+  :root[data-theme] {
+    --muted: light-dark(#46516d, #b8c6df);
+    --danger: light-dark(#a72723, #ffa9a5);
+    --warning: light-dark(#824b00, #ffd387);
+    --success: light-dark(#066038, #72e4b2);
+    --on-soft: light-dark(#1545ac, #bacfff);
+    --glass: light-dark(rgba(255, 255, 255, 0.78), rgba(22, 32, 54, 0.94));
+    --glass-strong: light-dark(rgba(255, 255, 255, 0.93), rgba(13, 21, 39, 0.97));
+    --glass-border: light-dark(rgba(64, 87, 142, 0.19), #354563);
+    --glass-highlight: light-dark(#fff, rgba(183, 207, 255, 0.06));
+    --surface: light-dark(#fff, #121c31);
+    --surface-2: light-dark(#eef2fa, #202e4a);
+    --border: light-dark(#d8dfee, #40516e);
+    --link-text: light-dark(#1948ae, #afcaff);
+    --action: light-dark(#2453ca, #2d5dd1);
+    --action-end: light-dark(#1b42a8, #214bb7);
+  }
+  .app {
+    background:
+      radial-gradient(ellipse at 100% 0, light-dark(#dddfff, #222a50), transparent 65%),
+      radial-gradient(ellipse at 0 95%, light-dark(#d2eaf9, #102938), transparent 65%), var(--bg);
+    background-attachment: fixed;
+  }
+  .app :is(.tab-active, .tab-active:hover, .btn-primary, .btn-primary:hover, .card-fallback) {
+    color: #fff;
+    background: linear-gradient(145deg, var(--action), var(--action-end));
+    box-shadow: 0 3px 10px rgba(20, 48, 119, 0.22);
+  }
+  .app :is(.link, .link-btn, .card-state-upcoming, .about-links a, .claim-ring-pct, .claim-done-text) {
+    color: var(--link-text);
+  }
+  .app .switch:not(:checked) {
+    background: light-dark(#7886a5, #52617b);
+  }
+  .app .switch:checked {
+    background: var(--action);
+    border-color: light-dark(#2345aa, #83adff);
+  }
+}
+.app select,
+.app option {
+  color: var(--text);
+  background-color: var(--surface);
+}
+.app .card-meta {
+  flex-wrap: wrap;
+}
+.app .card-state-owned {
+  margin-top: 3px;
+  line-height: 1.4;
+}
+.app .health-dialog {
+  background: var(--surface);
+  overscroll-behavior: contain;
+  scrollbar-color: var(--border) var(--surface);
+  isolation: isolate;
+}
+.app .dialog-header {
+  position: sticky;
+  top: -12px;
+  z-index: 4;
+  margin: -12px -12px 0;
+  padding: 10px 12px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.app .health-row {
+  background: var(--surface-2);
+}
+.app .health-row-problem {
+  background: color-mix(in srgb, var(--surface) 82%, var(--warning-soft));
+  border-color: color-mix(in srgb, var(--warning) 55%, var(--surface));
+}
+.app .health-dialog :is(button, a) {
+  scroll-margin-block: 64px 40px;
+}
+.app .health-feedback {
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+body:has(.dialog-backdrop) {
+  overflow-y: hidden;
+}
+@media (forced-colors: active) {
+  .app .tab-active {
+    outline: 2px solid Highlight;
+  }
+  .app .switch {
+    appearance: auto;
+  }
+  .app .switch::after {
+    content: none;
+  }
+}
+
+.offer-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 42%);
+  gap: 8px;
+  margin: 10px 0;
+}
+.offer-tools input, .offer-tools select {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 35px;
+  padding: 6px 9px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+}
+.offer-tools input::placeholder { color: var(--muted); opacity: 1; }
+.offer-hide, .library-export { color: var(--link-text); min-height: 24px; font-size: 12px; }
+.library-export { margin: 0 0 8px; }
+.tab span {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.22;
+}
+.tab svg { flex-shrink: 0; }
+@media (max-width: 370px) {
+  .tab { font-size: 12px; flex-direction: column; gap: 2px; padding-block: 4px; }
+}
+.steam-tags {padding: 9px 0;color:var(--text);font-size:13px;}
+.steam-tags summary {cursor:pointer;font-weight:600;}
+.steam-tags > div {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:8px 0;}
+.steam-tags .check-row {font-size:12px;overflow-wrap:anywhere;}

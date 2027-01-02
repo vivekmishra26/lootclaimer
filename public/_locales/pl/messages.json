@@ -1,0 +1,101 @@
+{
+  "games": {
+    "message": "Gry"
+  },
+  "library": {
+    "message": "Biblioteka"
+  },
+  "settings": {
+    "message": "Ustawienia"
+  },
+  "activity": {
+    "message": "Aktywność"
+  },
+  "checkNow": {
+    "message": "Sprawdź teraz"
+  },
+  "claim": {
+    "message": "Odbierz"
+  },
+  "claimAll": {
+    "message": "Odbierz wszystko"
+  },
+  "openOffer": {
+    "message": "Otwórz"
+  },
+  "hideOffer": {
+    "message": "Ukryj"
+  },
+  "restoreOffer": {
+    "message": "Przywróć"
+  },
+  "freeNow": {
+    "message": "Teraz za darmo"
+  },
+  "comingNext": {
+    "message": "Wkrótce"
+  },
+  "searchGames": {
+    "message": "Szukaj gier"
+  },
+  "searchLibrary": {
+    "message": "Szukaj w bibliotece"
+  },
+  "allowAccess": {
+    "message": "Zezwól na dostęp"
+  },
+  "back": {
+    "message": "Wstecz"
+  },
+  "next": {
+    "message": "Dalej"
+  },
+  "copyCode": {
+    "message": "Kopiuj kod"
+  },
+  "retry": {
+    "message": "Ponów"
+  },
+  "allOffers": {
+    "message": "Wszystkie oferty"
+  },
+  "extName": {
+    "message": "LootClaimer: Darmowe gry"
+  },
+  "extDescription": {
+    "message": "Znajduj i odbieraj darmowe gry w wybranych sklepach."
+  },
+  "supportPromptTitle": {
+    "message": "Odebrano gry"
+  },
+  "supportPromptBody": {
+    "message": "LootClaimer pozostanie darmowy. Jeśli chcesz, możesz wesprzeć projekt."
+  },
+  "supportBuyCoffee": {
+    "message": "Postaw kawę"
+  },
+  "supportMaybeLater": {
+    "message": "Może później"
+  },
+  "supportDontShowAgain": {
+    "message": "Nie pokazuj ponownie"
+  },
+  "footerSupport": {
+    "message": "Wesprzyj"
+  },
+  "footerGitHub": {
+    "message": "GitHub"
+  },
+  "footerReportProblem": {
+    "message": "Zgłoś problem"
+  },
+  "footerStarGitHub": {
+    "message": "Daj gwiazdkę na GitHubie"
+  },
+  "aboutTitle": {
+    "message": "O programie"
+  },
+  "disclaimer": {
+    "message": "Niezależne, nieoficjalne rozszerzenie. Niektóre sklepy ograniczają automatyzację."
+  }
+}

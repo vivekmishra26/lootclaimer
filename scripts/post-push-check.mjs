@@ -56,14 +56,14 @@ export async function runChecks(fetchImpl, version = VERSION) {
   await pageCheck('PRIVACY.md URL used in store listings', PRIVACY_URL);
   await pageCheck('releases page', `${REPO_URL}/releases`);
 
-  // Latest release assets.
+  // Check the requested tag, including prereleases.
   {
-    const url = `${API_BASE}/releases/latest`;
+    const url = `${API_BASE}/releases/tags/v${version}`;
     const r = await get(fetchImpl, url, API_HEADERS);
     if (!r.ok) {
-      add('FAIL', 'latest release assets', `${url} could not be fetched (${r.error})`);
+      add('FAIL', 'tagged release assets', `${url} could not be fetched (${r.error})`);
     } else if (r.status !== 200) {
-      add('FAIL', 'latest release assets', `${url} returned ${r.status}; push the tag first`);
+      add('FAIL', 'tagged release assets', `${url} returned ${r.status}; push the tag first`);
     } else {
       let data;
       try {
@@ -80,9 +80,9 @@ export async function runChecks(fetchImpl, version = VERSION) {
       ];
       const missing = needed.filter((name) => !assets.includes(name));
       if (missing.length === 0) {
-        add('PASS', 'latest release assets', `release ${data.tag_name ?? ''} lists ${needed.join(', ')}`.trim());
+        add('PASS', 'tagged release assets', `release ${data.tag_name ?? ''} lists ${needed.join(', ')}`.trim());
       } else {
-        add('FAIL', 'latest release assets', `missing: ${missing.join(', ')} (found: ${assets.join(', ') || 'none'})`);
+        add('FAIL', 'tagged release assets', `missing: ${missing.join(', ')} (found: ${assets.join(', ') || 'none'})`);
       }
     }
   }
@@ -157,7 +157,7 @@ export async function selfTest() {
     [`${RAW_BASE}/LICENSE`]: { status: 200 },
     [PRIVACY_URL]: { status: 200 },
     [`${REPO_URL}/releases`]: { status: 200 },
-    [`${API_BASE}/releases/latest`]: {
+    [`${API_BASE}/releases/tags/v${VERSION}`]: {
       status: 200,
       json: { tag_name: `v${VERSION}`, assets: assetsAll.map((name) => ({ name })) },
     },
@@ -195,14 +195,14 @@ export async function selfTest() {
   // 3. Missing release asset is a FAIL.
   {
     const res = baseResponses();
-    res[`${API_BASE}/releases/latest`] = {
+    res[`${API_BASE}/releases/tags/v${VERSION}`] = {
       status: 200,
       json: { tag_name: `v${VERSION}`, assets: assetsAll.filter((n) => !n.includes('firefox')).map((name) => ({ name })) },
     };
     const out = await runChecks(fetchFrom(res), VERSION);
     assert(out.hasFail, 'missing release asset must be FAIL');
-    assert(statusOf(out, 'latest release assets') === 'FAIL', 'latest release assets must be FAIL');
-    assert(out.results.find((r) => r.name === 'latest release assets').detail.includes('firefox'), 'FAIL detail names the missing zip');
+    assert(statusOf(out, 'tagged release assets') === 'FAIL', 'tagged release assets must be FAIL');
+    assert(out.results.find((r) => r.name === 'tagged release assets').detail.includes('firefox'), 'FAIL detail names the missing zip');
   }
 
   // 4. Latest checks run with failure conclusion is a FAIL.
@@ -265,9 +265,9 @@ export async function selfTest() {
   // 10. Release API 404 (tag not pushed) is a FAIL.
   {
     const res = baseResponses();
-    res[`${API_BASE}/releases/latest`] = { status: 404 };
+    res[`${API_BASE}/releases/tags/v${VERSION}`] = { status: 404 };
     const out = await runChecks(fetchFrom(res), VERSION);
-    assert(out.hasFail && /push the tag/.test(out.results.find((r) => r.name === 'latest release assets').detail), 'release 404 must mention pushing the tag');
+    assert(out.hasFail && /push the tag/.test(out.results.find((r) => r.name === 'tagged release assets').detail), 'release 404 must mention pushing the tag');
   }
 
   if (failures.length > 0) {

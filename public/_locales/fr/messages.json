@@ -1,0 +1,101 @@
+{
+  "games": {
+    "message": "Jeux"
+  },
+  "library": {
+    "message": "Bibliothèque"
+  },
+  "settings": {
+    "message": "Réglages"
+  },
+  "activity": {
+    "message": "Activité"
+  },
+  "checkNow": {
+    "message": "Vérifier"
+  },
+  "claim": {
+    "message": "Obtenir"
+  },
+  "claimAll": {
+    "message": "Tout obtenir"
+  },
+  "openOffer": {
+    "message": "Ouvrir"
+  },
+  "hideOffer": {
+    "message": "Masquer"
+  },
+  "restoreOffer": {
+    "message": "Afficher"
+  },
+  "freeNow": {
+    "message": "Gratuits"
+  },
+  "comingNext": {
+    "message": "À venir"
+  },
+  "searchGames": {
+    "message": "Chercher un jeu"
+  },
+  "searchLibrary": {
+    "message": "Chercher dans la bibliothèque"
+  },
+  "allowAccess": {
+    "message": "Autoriser l’accès"
+  },
+  "back": {
+    "message": "Retour"
+  },
+  "next": {
+    "message": "Suivant"
+  },
+  "copyCode": {
+    "message": "Copier le code"
+  },
+  "retry": {
+    "message": "Réessayer"
+  },
+  "allOffers": {
+    "message": "Toutes les offres"
+  },
+  "extName": {
+    "message": "LootClaimer: Jeux gratuits"
+  },
+  "extDescription": {
+    "message": "Trouvez et obtenez des jeux gratuits dans les boutiques de votre choix."
+  },
+  "supportPromptTitle": {
+    "message": "Jeux obtenus"
+  },
+  "supportPromptBody": {
+    "message": "LootClaimer reste gratuit. Vous pouvez soutenir le projet si vous le souhaitez."
+  },
+  "supportBuyCoffee": {
+    "message": "Offrir un café"
+  },
+  "supportMaybeLater": {
+    "message": "Plus tard"
+  },
+  "supportDontShowAgain": {
+    "message": "Ne plus afficher"
+  },
+  "footerSupport": {
+    "message": "Soutenir"
+  },
+  "footerGitHub": {
+    "message": "GitHub"
+  },
+  "footerReportProblem": {
+    "message": "Signaler un problème"
+  },
+  "footerStarGitHub": {
+    "message": "Ajouter une étoile sur GitHub"
+  },
+  "aboutTitle": {
+    "message": "À propos"
+  },
+  "disclaimer": {
+    "message": "Extension indépendante et non officielle. Certaines boutiques limitent les actions automatisées."
+  }
+}

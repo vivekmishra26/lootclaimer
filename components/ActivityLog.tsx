@@ -1,10 +1,13 @@
+import { useState } from 'react';
 import type { LogEntry } from '@/core/storage';
 import { PLATFORM_LABELS } from '@/core/gameView';
+import type { PlatformId } from '@/core/types';
 import { Icon } from './Icon.tsx';
 
 interface ActivityLogProps {
   log: LogEntry[];
   onClear: () => void;
+  onCopyReport?: () => Promise<void> | void;
   now?: number;
 }
 
@@ -18,7 +21,17 @@ function timeLabel(at: number, now: number): string {
   return `${Math.floor(hours / 24)} d ago`;
 }
 
-export function ActivityLog({ log, onClear, now = Date.now() }: ActivityLogProps) {
+export function ActivityLog({ log, onClear, onCopyReport, now = Date.now() }: ActivityLogProps) {
+  const [feedback, setFeedback] = useState('');
+  const copy = async () => {
+    try { await onCopyReport?.(); setFeedback('Copied problem report.'); }
+    catch { setFeedback('Copy failed. Check clipboard access and try again.'); }
+  };
+  const [filter, setFilter] = useState<PlatformId | 'all'>('all');
+  const stores = [...new Set(log.map((e) => e.platform).filter((p): p is PlatformId => Boolean(p)))];
+  const activeFilter: PlatformId | 'all' = filter !== 'all' && stores.includes(filter) ? filter : 'all';
+  const visible = activeFilter === 'all' ? log : log.filter((e) => e.platform === activeFilter);
+
   if (log.length === 0) {
     return (
       <section className="empty" aria-label="Activity">
@@ -31,12 +44,34 @@ export function ActivityLog({ log, onClear, now = Date.now() }: ActivityLogProps
     <section className="activity" aria-label="Activity">
       <div className="activity-head">
         <h2 className="section-title">Recent activity</h2>
-        <button type="button" className="btn btn-small" onClick={onClear}>
-          <Icon name="trash" size={14} /> Clear
-        </button>
+        <div className="activity-tools">
+          {stores.length > 0 ? (
+            <select
+              value={activeFilter}
+              onChange={(e) => setFilter(e.target.value as PlatformId | 'all')}
+              aria-label="Filter activity by store"
+            >
+              <option value="all">All stores</option>
+              {stores.map((p) => (
+                <option key={p} value={p}>
+                  {PLATFORM_LABELS[p]}
+                </option>
+              ))}
+            </select>
+          ) : null}
+          {onCopyReport ? (
+            <button type="button" className="btn btn-small" onClick={() => void copy()}>
+              <Icon name="copy" size={13} /> Copy problem report
+            </button>
+          ) : null}
+          <button type="button" className="btn btn-small" onClick={onClear}>
+            <Icon name="trash" size={13} /> Clear
+          </button>
+        </div>
       </div>
+      {feedback ? <p role="status">{feedback}</p> : null}
       <ul className="log">
-        {[...log].reverse().map((entry, i) => (
+        {[...visible].reverse().map((entry, i) => (
           <li key={`${entry.at}-${i}`} className={`log-line log-${entry.level}`}>
             <span className="log-dot" aria-hidden="true" />
             <div className="log-body">
